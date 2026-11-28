@@ -2,7 +2,7 @@ export const TX2_ID = "kiem-tra-tx2-12";
 export const TX2_MC_COUNT = 16;
 export const TX2_TF_COUNT = 2;
 export const TX2_COUNT = TX2_MC_COUNT + TX2_TF_COUNT;
-export const TX2_MINUTES = 20;
+export const TX2_MINUTES = 15;
 export const TX2_TITLE = "Kiểm tra thường xuyên 2 — Tin học 12";
 export const TX2_SUBTITLE =
   "Phạm vi: Bài 7–11 · 16 câu TNKQ (8,0 điểm) + 2 câu Đúng/Sai (2,0 điểm)";

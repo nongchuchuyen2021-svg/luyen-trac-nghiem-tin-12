@@ -52,7 +52,7 @@ function validate(exam) {
 test('classified questions & TF produce 1,000 balanced exams covering lessons 7-11', () => {
   assert.equal(TX2_LESSONS.length, 5);
   assert.equal(TX2_COUNT, 18);
-  assert.equal(TX2_MINUTES, 20);
+  assert.equal(TX2_MINUTES, 15);
   assert.equal(new Set(mcBank.map(q => q.id)).size, mcBank.length);
   assert.equal(new Set(tfBank.map(q => q.id)).size, tfBank.length);
 
@@ -139,9 +139,9 @@ test('tab changes fire once per transition, clean up and use real deadlines', ()
   stop(); doc.hidden = true; emit();
   assert.equal(events.length, 2);
   assert.equal(listeners.size, 0);
-  assert.equal(soGiayTx2ConLai(1201000, 1000), 1200);
-  assert.equal(soGiayTx2ConLai(1201000, 61000), 1140);
-  assert.equal(soGiayTx2ConLai(1201000, 1201001), 0);
+  assert.equal(soGiayTx2ConLai(901000, 1000), 900);
+  assert.equal(soGiayTx2ConLai(901000, 61000), 840);
+  assert.equal(soGiayTx2ConLai(901000, 901001), 0);
 });
 
 test('missing difficulty pools fail before producing an incomplete exam', () => {
