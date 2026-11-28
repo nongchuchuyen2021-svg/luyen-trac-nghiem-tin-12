@@ -365,7 +365,7 @@ export default function KiemTraTx2Client() {
             <ul className="mt-2.5 space-y-1.5 text-xs text-ink-soft">
               {TX2_LESSONS.map((lesson) => (
                 <li key={lesson.id}>
-                  • <strong>{lesson.title}</strong>: 1 nhận biết + 1 thông hiểu; thêm 1 vận dụng nếu được chọn vào nhóm vận dụng, kèm câu Đúng/Sai.
+                  • <strong>{lesson.title}</strong>: 1 nhận biết + 1 thông hiểu + 1 vận dụng (1 bài ngẫu nhiên có thêm 1 nhận biết), kèm câu Đúng/Sai.
                 </li>
               ))}
             </ul>
@@ -382,7 +382,7 @@ export default function KiemTraTx2Client() {
                     Cấu trúc 2 phần: TNKQ & Trắc nghiệm Đúng/Sai
                   </h3>
                   <p className="font-mono text-[11px] text-ink-soft">
-                    Phần I: 12 câu TNKQ (6,0đ) · Phần II: 4 câu Đúng/Sai (4,0đ)
+                    Phần I: 16 câu TNKQ (8,0đ) · Phần II: 2 câu Đúng/Sai (2,0đ)
                   </p>
                 </div>
               </div>
@@ -392,8 +392,8 @@ export default function KiemTraTx2Client() {
             </div>
 
             <p className="mt-3 text-xs text-ink-soft leading-relaxed">
-              • <strong>Phần I (12 câu TNKQ — 0,5đ/câu):</strong> gồm 5 nhận biết, 5 thông hiểu và 2 vận dụng; thứ tự câu và đáp án A, B, C, D được đảo ngẫu nhiên.<br />
-              • <strong>Phần II (4 câu Đúng/Sai — tối đa 1,0đ/câu):</strong> chọn từ 4 bài khác nhau. Mỗi câu gồm 4 ý a, b, c, d: đúng 1 ý = 0,1đ; 2 ý = 0,25đ; 3 ý = 0,5đ; 4 ý = 1,0đ.
+              • <strong>Phần I (16 câu TNKQ — 0,5đ/câu):</strong> gồm 6 nhận biết, 5 thông hiểu và 5 vận dụng; thứ tự câu và đáp án A, B, C, D được đảo ngẫu nhiên.<br />
+              • <strong>Phần II (2 câu Đúng/Sai — tối đa 1,0đ/câu):</strong> chọn từ 2 bài khác nhau. Mỗi câu gồm 4 ý a, b, c, d: đúng 1 ý = 0,1đ; 2 ý = 0,25đ; 3 ý = 0,5đ; 4 ý = 1,0đ.
             </p>
           </div>
 
@@ -687,7 +687,7 @@ export default function KiemTraTx2Client() {
           {/* Bảng điều hướng câu hỏi */}
           <div className="h-fit rounded-3xl border border-ink/10 bg-white p-5 shadow-card md:sticky md:top-24">
             <h3 className="font-display text-sm font-bold text-ink">
-              Phần I · TNKQ (1–12)
+              Phần I · TNKQ (1–{de.mc.length})
             </h3>
             <div className="mt-2.5 grid grid-cols-4 gap-2">
               {de.mc.map((q, idx) => {
@@ -715,7 +715,7 @@ export default function KiemTraTx2Client() {
             </div>
 
             <h3 className="mt-5 font-display text-sm font-bold text-ink">
-              Phần II · Đúng/Sai (13–16)
+              Phần II · Đúng/Sai ({de.mc.length + 1}–{TX2_COUNT})
             </h3>
             <div className="mt-2.5 grid grid-cols-4 gap-2">
               {de.tf.map((q, tfIdx) => {
@@ -774,7 +774,7 @@ export default function KiemTraTx2Client() {
               <p className="mt-2 text-sm text-ink-soft">
                 {soCauChuaLam > 0
                   ? `Em vẫn còn ${soCauChuaLam} câu chưa hoàn thành hết. Em có chắc muốn nộp bài ngay bây giờ không?`
-                  : "Em đã hoàn thành tất cả 16 câu (12 TNKQ + 4 Đúng/Sai). Hãy bấm Nộp bài để chấm điểm và gửi lên bảng tính."}
+                  : `Em đã hoàn thành tất cả ${TX2_COUNT} câu (${TX2_MC_COUNT} TNKQ + ${TX2_TF_COUNT} Đúng/Sai). Hãy bấm Nộp bài để chấm điểm và gửi lên bảng tính.`}
               </p>
 
               <div className="mt-6 flex justify-end gap-3">
@@ -861,7 +861,7 @@ export default function KiemTraTx2Client() {
       {/* ĐÁP ÁN CHI TIẾT PHẦN I: TNKQ */}
       <div className="mt-8 space-y-4">
         <h3 className="font-display text-lg font-bold text-ink">
-          📋 Phần I · Chi tiết 12 câu Trắc nghiệm khách quan
+          📋 Phần I · Chi tiết {de.mc.length} câu Trắc nghiệm khách quan
         </h3>
 
         {de.mc.map((q, idx) => {
@@ -944,7 +944,7 @@ export default function KiemTraTx2Client() {
       {/* ĐÁP ÁN CHI TIẾT PHẦN II: TNĐS */}
       <div className="mt-10 space-y-4">
         <h3 className="font-display text-lg font-bold text-ink">
-          📋 Phần II · Chi tiết 4 câu Trắc nghiệm Đúng / Sai
+          📋 Phần II · Chi tiết {de.tf.length} câu Trắc nghiệm Đúng / Sai
         </h3>
 
         {de.tf.map((q, tfIdx) => {

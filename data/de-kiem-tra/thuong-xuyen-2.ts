@@ -53,8 +53,9 @@ function shuffle<T>(items: readonly T[], random: () => number): T[] {
 
 /**
  * Sinh đề TX2 (Bài 7–11):
- * - Phần I (12 TNKQ): mỗi bài 1 nhận biết + 1 thông hiểu (10 câu) và 2 câu vận dụng thuộc 2 bài khác nhau.
- * - Phần II (4 TNĐS): chọn 4 câu từ 4 bài học khác nhau trong 5 bài.
+ * - Phần I (16 TNKQ — 8,0đ): mỗi bài 1 nhận biết + 1 thông hiểu + 1 vận dụng (15 câu)
+ *   và thêm 1 câu nhận biết từ 1 bài ngẫu nhiên trong 5 bài.
+ * - Phần II (2 TNĐS — 2,0đ): chọn 2 câu từ 2 bài học khác nhau trong 5 bài.
  * Khi truyền previousIds, toàn bộ câu hỏi của đề vừa hủy sẽ bị loại khỏi lượt bốc mới.
  */
 export function taoDeTx2(
@@ -63,11 +64,7 @@ export function taoDeTx2(
 ): Tx2Exam {
   const previous = new Set(previousIds);
   const levels: QuestionDifficulty[] = ["nhan-biet", "thong-hieu", "van-dung"];
-  const applicationLessons = new Set(
-    shuffle(TX2_LESSONS, random)
-      .slice(0, 2)
-      .map((lesson) => lesson.id)
-  );
+  const extraNbLessonId = shuffle(TX2_LESSONS, random)[0].id;
 
   const mcSelected = TX2_LESSONS.flatMap((lesson) => {
     for (const level of levels) {
@@ -78,23 +75,22 @@ export function taoDeTx2(
     if (lesson.questions.some((q) => !q.difficulty || !levels.includes(q.difficulty))) {
       throw new Error(lesson.id + " chưa phân loại đầy đủ");
     }
-    return levels
-      .filter((level) => level !== "van-dung" || applicationLessons.has(lesson.id))
-      .map((level) => {
-        const pool = lesson.questions.filter(
-          (q) => q.difficulty === level && !previous.has(q.id)
-        );
-        if (!pool.length) {
-          throw new Error(lesson.id + " không đủ câu mới mức " + level);
-        }
-        const q = pool[Math.floor(random() * pool.length)];
-        return {
-          ...q,
-          lessonId: lesson.id,
-          lessonTitle: lesson.title,
-          ...tronPhuongAn(q, random),
-        };
-      });
+    return levels.flatMap((level) => {
+      const count = level === "nhan-biet" && lesson.id === extraNbLessonId ? 2 : 1;
+      const pool = shuffle(
+        lesson.questions.filter((q) => q.difficulty === level && !previous.has(q.id)),
+        random
+      );
+      if (pool.length < count) {
+        throw new Error(lesson.id + " không đủ câu mới mức " + level);
+      }
+      return pool.slice(0, count).map((q) => ({
+        ...q,
+        lessonId: lesson.id,
+        lessonTitle: lesson.title,
+        ...tronPhuongAn(q, random),
+      }));
+    });
   });
 
   const tfLessons = shuffle(TX2_LESSONS, random).slice(0, TX2_TF_COUNT);

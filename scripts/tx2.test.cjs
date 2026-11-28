@@ -28,15 +28,13 @@ function validate(exam) {
   assert.equal(new Set(exam.tf.map(q => q.id)).size, TX2_TF_COUNT);
   assert.equal(new Set(exam.tf.map(q => q.lessonId)).size, TX2_TF_COUNT);
 
-  for (const [level, count] of [['nhan-biet', 5], ['thong-hieu', 5], ['van-dung', 2]]) {
+  for (const [level, count] of [['nhan-biet', 6], ['thong-hieu', 5], ['van-dung', 5]]) {
     assert.equal(exam.mc.filter(q => q.difficulty === level).length, count);
   }
-  assert.equal(new Set(exam.mc.filter(q => q.difficulty === 'van-dung').map(q => q.lessonId)).size, 2);
-
   for (const lesson of TX2_LESSONS) {
-    for (const level of levels.slice(0, 2)) {
-      assert.equal(exam.mc.filter(q => q.lessonId === lesson.id && q.difficulty === level).length, 1);
-    }
+    assert.ok(exam.mc.filter(q => q.lessonId === lesson.id && q.difficulty === 'nhan-biet').length >= 1);
+    assert.equal(exam.mc.filter(q => q.lessonId === lesson.id && q.difficulty === 'thong-hieu').length, 1);
+    assert.equal(exam.mc.filter(q => q.lessonId === lesson.id && q.difficulty === 'van-dung').length, 1);
   }
   for (const q of exam.mc) {
     const original = mcBank.find(item => item.id === q.id);
@@ -53,7 +51,7 @@ function validate(exam) {
 
 test('classified questions & TF produce 1,000 balanced exams covering lessons 7-11', () => {
   assert.equal(TX2_LESSONS.length, 5);
-  assert.equal(TX2_COUNT, 16);
+  assert.equal(TX2_COUNT, 18);
   assert.equal(TX2_MINUTES, 20);
   assert.equal(new Set(mcBank.map(q => q.id)).size, mcBank.length);
   assert.equal(new Set(tfBank.map(q => q.id)).size, tfBank.length);
@@ -121,14 +119,14 @@ test('all 24 option permutations preserve answers; position references stay fixe
   }
 });
 
-test('scoring combines 12 MC (0.5 each) and 4 TF (0.1/0.25/0.5/1.0)', () => {
+test('scoring combines 16 MC (0.5 each) and 2 TF (0.1/0.25/0.5/1.0)', () => {
   assert.equal(tinhDiemMotCauTfTx2(0), 0);
   assert.equal(tinhDiemMotCauTfTx2(1), 0.1);
   assert.equal(tinhDiemMotCauTfTx2(2), 0.25);
   assert.equal(tinhDiemMotCauTfTx2(3), 0.5);
   assert.equal(tinhDiemMotCauTfTx2(4), 1.0);
-  assert.equal(diemTx2(12, [1, 1, 1, 1]), 10);
-  assert.equal(diemTx2(10, [1, 0.5, 0.25, 0.1]), 6.85);
+  assert.equal(diemTx2(16, [1, 1]), 10);
+  assert.equal(diemTx2(12, [0.5, 0.25]), 6.75);
 });
 
 test('tab changes fire once per transition, clean up and use real deadlines', () => {
@@ -156,7 +154,7 @@ test('missing difficulty pools fail before producing an incomplete exam', () => 
   }
 });
 
-const body = { hoTen: 'Học Sinh Test', lop: '12A1', baiId: TX2_ID, tenBai: 'TX2 Tin học 12', dang: 'Thường xuyên', tongSoCau: 16, soCauDung: 13, diem: 8.25 };
+const body = { hoTen: 'Học Sinh Test', lop: '12A1', baiId: TX2_ID, tenBai: 'TX2 Tin học 12', dang: 'Thường xuyên', tongSoCau: 18, soCauDung: 15, diem: 8.25 };
 
 test('TX2 accepts decimal /10 while preserving integer /100 practice scores', () => {
   assert.equal(docBaiNop(body).diem, 8.25);

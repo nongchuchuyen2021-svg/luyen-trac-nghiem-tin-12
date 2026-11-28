@@ -29,7 +29,7 @@ test('submission API blocks TX2 before opening and after grace without blocking 
  const savedNow=Date.now,savedFetch=global.fetch;let now=at('06:00:00'),writes=0;Date.now=()=>now;
  global.fetch=async()=>{writes++;return Response.json({ok:true})};
  const {POST}=require('../app/api/nop-bai/route.ts');
- const body={hoTen:'Kiểm Tra Lịch',lop:'12A1',baiId:'kiem-tra-tx2-12',tenBai:'Kiểm tra thường xuyên 2',dang:'Thường xuyên',diem:10,soCauDung:16,tongSoCau:16};
+ const body={hoTen:'Kiểm Tra Lịch',lop:'12A1',baiId:'kiem-tra-tx2-12',tenBai:'Kiểm tra thường xuyên 2',dang:'Thường xuyên',diem:10,soCauDung:18,tongSoCau:18};
  const call=async(b=body)=>POST(new Request('https://school.example/api/nop-bai',{method:'POST',headers:{origin:'https://school.example'},body:JSON.stringify(b)}));
  try{assert.equal((await call()).status,403);assert.equal(writes,0);now=at('08:00:00');assert.equal((await call()).status,200);assert.equal(writes,1);now=at('10:30:01');assert.equal((await call()).status,200);now=at('10:31:30');assert.equal((await call()).status,403);assert.equal(writes,2);now=at('22:00:00');assert.equal((await call({...body,baiId:'bai-01',dang:'Trắc nghiệm',diem:100})).status,200);assert.equal(writes,3);}finally{Date.now=savedNow;global.fetch=savedFetch;}
 });
