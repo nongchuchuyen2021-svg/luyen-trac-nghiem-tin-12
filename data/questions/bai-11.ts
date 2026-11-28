@@ -16,6 +16,7 @@ import type { Question } from "@/lib/types";
 const questions: Question[] = [
   {
     id: "b11-01",
+    difficulty: "nhan-biet",
     q: "Để chèn ảnh vào trang web, ta dùng thẻ nào và thuộc tính nào là bắt buộc?",
     options: [
       "Thẻ <img> — thẻ đơn, thuộc tính src là bắt buộc để chỉ đường dẫn tới tệp ảnh",
@@ -29,6 +30,7 @@ const questions: Question[] = [
   },
   {
     id: "b11-02",
+    difficulty: "nhan-biet",
     q: "Thuộc tính alt trong thẻ <img> có tác dụng gì?",
     options: [
       "Cung cấp văn bản thay thế hiển thị khi ảnh bị lỗi, giúp người đọc hình dung nội dung ảnh",
@@ -42,6 +44,7 @@ const questions: Question[] = [
   },
   {
     id: "b11-03",
+    difficulty: "nhan-biet",
     q: "Những định dạng tệp ảnh nào phổ biến và được trình duyệt web hỗ trợ theo SGK?",
     options: [
       "PNG, JPEG, GIF và một số định dạng mới phổ biến cho web như JPEG-XR hay WebP",
@@ -55,6 +58,7 @@ const questions: Question[] = [
   },
   {
     id: "b11-04",
+    difficulty: "thong-hieu",
     q: "Khi chỉ thiết lập một trong hai thuộc tính width hoặc height cho thẻ <img>, chiều còn lại sẽ ra sao?",
     options: [
       "Chiều còn lại được tính toán tự động để hiển thị theo đúng tỉ lệ của ảnh gốc",
@@ -68,6 +72,7 @@ const questions: Question[] = [
   },
   {
     id: "b11-05",
+    difficulty: "thong-hieu",
     q: "Lợi ích của việc thiết lập cả hai thuộc tính width và height cho thẻ <img> là gì?",
     options: [
       "Trình duyệt giữ đúng không gian trong bố cục khi hình ảnh đang tải, giúp trang hiển thị nhanh hơn",
@@ -81,6 +86,7 @@ const questions: Question[] = [
   },
   {
     id: "b11-06",
+    difficulty: "nhan-biet",
     q: "Để chèn video vào trang web HTML5, ta dùng thẻ nào?",
     options: [
       "Thẻ <video> với thuộc tính src chỉ đường dẫn, width và height chỉ kích thước",
@@ -94,6 +100,7 @@ const questions: Question[] = [
   },
   {
     id: "b11-07",
+    difficulty: "nhan-biet",
     q: "Thuộc tính controls trong thẻ <video> có tác dụng gì?",
     options: [
       "Hiển thị các thành phần điều khiển như nút phát/tạm dừng, điều khiển âm lượng,...",
@@ -107,6 +114,7 @@ const questions: Question[] = [
   },
   {
     id: "b11-08",
+    difficulty: "thong-hieu",
     q: "Thuộc tính autoplay trong thẻ <video> có đặc điểm gì theo SGK?",
     options: [
       "Là thuộc tính boolean, cho phép trình duyệt chạy video ngay khi hiển thị, nhưng một số trình duyệt sẽ chặn",
@@ -120,6 +128,7 @@ const questions: Question[] = [
   },
   {
     id: "b11-09",
+    difficulty: "nhan-biet",
     q: "Thuộc tính poster trong thẻ <video> dùng để làm gì?",
     options: [
       "Cung cấp đường dẫn tới tệp ảnh dùng để hiển thị khi chưa chạy video",
@@ -133,6 +142,7 @@ const questions: Question[] = [
   },
   {
     id: "b11-10",
+    difficulty: "thong-hieu",
     q: "Điểm khác biệt giữa thẻ <audio> và thẻ <video> là gì theo SGK Tin học 12?",
     options: [
       "Thẻ <audio> không có các thuộc tính width, height và poster như thẻ <video>",
@@ -146,6 +156,7 @@ const questions: Question[] = [
   },
   {
     id: "b11-11",
+    difficulty: "nhan-biet",
     q: "Ba định dạng tệp âm thanh phổ biến được hỗ trợ bởi hầu hết trình duyệt là gì?",
     options: [
       "mp3, wav và ogg",
@@ -159,6 +170,7 @@ const questions: Question[] = [
   },
   {
     id: "b11-12",
+    difficulty: "thong-hieu",
     q: "Thẻ <source> trong cặp thẻ <video> hoặc <audio> có tác dụng gì?",
     options: [
       "Chỉ định các tệp đa phương tiện với định dạng khác nhau để trình duyệt tự chọn định dạng hỗ trợ",
@@ -172,6 +184,7 @@ const questions: Question[] = [
   },
   {
     id: "b11-13",
+    difficulty: "nhan-biet",
     q: "Khung nội tuyến (inline frame) trong HTML là gì và được tạo bằng thẻ nào?",
     options: [
       "Một khung nhìn chứa tài nguyên web khác trong trang hiện tại, tạo bằng thẻ <iframe>",
@@ -185,6 +198,7 @@ const questions: Question[] = [
   },
   {
     id: "b11-14",
+    difficulty: "thong-hieu",
     q: "Thuộc tính target trong thẻ <a> kết hợp với <iframe> có tác dụng gì?",
     options: [
       "Chỉ định nơi mở tài liệu liên kết — đặt target bằng id của iframe để mở nội dung vào trong khung đó",
@@ -198,6 +212,7 @@ const questions: Question[] = [
   },
   {
     id: "b11-15",
+    difficulty: "van-dung",
     q: "Ảnh có kích thước gốc 262×257 pixel. Câu lệnh <img src=\"heart.png\" alt=\"Trái tim\" width=\"131\"> sẽ hiển thị ảnh với kích thước bao nhiêu?",
     options: [
       "Khoảng 131×128 pixel — chiều cao tự tính theo tỉ lệ ảnh gốc khi chỉ đặt width",
@@ -211,6 +226,7 @@ const questions: Question[] = [
   },
   {
     id: "b11-16",
+    difficulty: "thong-hieu",
     q: "Tại sao SGK khuyến nghị nên chèn ảnh vào trang web bằng đường dẫn tương đối?",
     options: [
       "Để tránh lỗi khi ảnh trên mạng bị thay đổi vị trí hoặc địa chỉ URL bị thay đổi",
@@ -221,6 +237,20 @@ const questions: Question[] = [
     answer: 0,
     explain:
       "SGK lưu ý: khi chèn ảnh, nên chèn bằng đường dẫn tương đối để tránh trường hợp xảy ra lỗi khi ảnh trên mạng bị thay đổi (địa chỉ URL thay đổi hoặc ảnh bị xóa). Khi dùng đường dẫn tương đối, ảnh nằm cùng cấu trúc thư mục với trang web và luôn được tìm thấy.",
+  },
+  {
+    id: "b11-17",
+    difficulty: "van-dung",
+    q: "Để tạo liên kết khi bấm vào chữ \"Xem video\" sẽ mở trang video.html bên trong khung nội tuyến <iframe id=\"khung_xem\">, ta viết cặp thẻ nào?",
+    options: [
+      "<a href=\"video.html\" target=\"khung_xem\">Xem video</a>",
+      "<a href=\"video.html\" id=\"khung_xem\">Xem video</a>",
+      "<a src=\"video.html\" target=\"#khung_xem\">Xem video</a>",
+      "<a href=\"#khung_xem\" target=\"video.html\">Xem video</a>",
+    ],
+    answer: 0,
+    explain:
+      "Thuộc tính target của thẻ <a> chỉ định nơi mở tài liệu liên kết. Khi gán target=\"khung_xem\" (trùng với id hoặc name của <iframe>) và href=\"video.html\", trình duyệt sẽ mở nội dung video.html ngay bên trong khung nội tuyến đó.",
   },
 ];
 

@@ -10,6 +10,7 @@ import type { Question } from "@/lib/types";
 const questions: Question[] = [
   {
     id: "b10-01",
+    difficulty: "nhan-biet",
     q: "Siêu văn bản (hypertext) khác văn bản thông thường ở điểm gì?",
     options: [
       "Chứa nhiều loại dữ liệu và đặc biệt có các siêu liên kết tới siêu văn bản khác",
@@ -23,6 +24,7 @@ const questions: Question[] = [
   },
   {
     id: "b10-02",
+    difficulty: "nhan-biet",
     q: "Trong HTML, thẻ nào được dùng để tạo liên kết?",
     options: [
       "Thẻ <a> với thuộc tính href chứa đường dẫn tới tài liệu được liên kết",
@@ -36,6 +38,7 @@ const questions: Question[] = [
   },
   {
     id: "b10-03",
+    difficulty: "thong-hieu",
     q: "Đường dẫn URL tuyệt đối khác đường dẫn URL tương đối ở điểm nào?",
     options: [
       "URL tuyệt đối có đầy đủ giao thức, tên miền và đường dẫn; URL tương đối chỉ cần tên tệp hoặc thư mục",
@@ -49,6 +52,7 @@ const questions: Question[] = [
   },
   {
     id: "b10-04",
+    difficulty: "thong-hieu",
     q: "Khi nào cần dùng đường dẫn tuyệt đối để liên kết?",
     options: [
       "Khi liên kết tới tài liệu không nằm trên cùng máy chủ, tức là liên kết ra Internet",
@@ -62,6 +66,7 @@ const questions: Question[] = [
   },
   {
     id: "b10-05",
+    difficulty: "van-dung",
     q: "Trong cấu trúc website, để liên kết từ trang index.html tới trang thong_tin.html nằm cùng thư mục, ta viết thuộc tính href như thế nào?",
     options: [
       'href="thong_tin.html"',
@@ -75,6 +80,7 @@ const questions: Question[] = [
   },
   {
     id: "b10-06",
+    difficulty: "van-dung",
     q: "Trong website có cấu trúc thư mục, để liên kết từ trang index.html tới trang bai_tap_1.html nằm trong thư mục con bai_tap/, ta viết href như thế nào?",
     options: [
       'href="bai_tap/bai_tap_1.html"',
@@ -88,6 +94,7 @@ const questions: Question[] = [
   },
   {
     id: "b10-07",
+    difficulty: "nhan-biet",
     q: "Ký tự \"../\" trong đường dẫn tương đối có ý nghĩa gì?",
     options: [
       "Quay trở lại thư mục ở mức trên — một cấp so với thư mục chứa tệp hiện tại",
@@ -101,6 +108,7 @@ const questions: Question[] = [
   },
   {
     id: "b10-08",
+    difficulty: "van-dung",
     q: "Đoạn mã <a href=\"../index.html\">Quay lại trang chủ</a> được viết trong tệp bai_tap_1.html nằm trong thư mục bai_tap/. Liên kết này dẫn tới đâu?",
     options: [
       "Tệp index.html nằm ở thư mục cha (web/) — thư mục mức trên của bai_tap/",
@@ -114,6 +122,7 @@ const questions: Question[] = [
   },
   {
     id: "b10-09",
+    difficulty: "thong-hieu",
     q: "Để tạo liên kết tới một vị trí cụ thể trong cùng trang web, cần thực hiện mấy bước?",
     options: [
       "Hai bước: tạo phần tử có thuộc tính id tại vị trí đích, rồi tạo liên kết với href=\"#id\"",
@@ -127,6 +136,7 @@ const questions: Question[] = [
   },
   {
     id: "b10-10",
+    difficulty: "thong-hieu",
     q: "Thuộc tính id trong HTML có yêu cầu gì?",
     options: [
       "Phải là tên duy nhất, chỉ xuất hiện duy nhất một lần trong toàn bộ trang web",
@@ -140,6 +150,7 @@ const questions: Question[] = [
   },
   {
     id: "b10-11",
+    difficulty: "van-dung",
     q: "Đoạn mã nào sau đây đúng để tạo liên kết dẫn tới phần có id=\"Thong_tin\" trong cùng trang?",
     options: [
       '<a href="#Thong_tin">Thông tin chi tiết</a>',
@@ -153,6 +164,7 @@ const questions: Question[] = [
   },
   {
     id: "b10-12",
+    difficulty: "nhan-biet",
     q: "Để hiển thị một hình ảnh trong trang web HTML, ta dùng thẻ nào?",
     options: [
       '<img src="đường_dẫn_tới_tệp_ảnh">',
@@ -166,6 +178,7 @@ const questions: Question[] = [
   },
   {
     id: "b10-13",
+    difficulty: "thong-hieu",
     q: "Để tạo liên kết cho một hình ảnh (nhấn vào ảnh thì chuyển sang trang khác), ta viết mã HTML như thế nào?",
     options: [
       'Đặt thẻ <img src="..."> bên trong cặp thẻ <a href="...">…</a>',
@@ -179,6 +192,7 @@ const questions: Question[] = [
   },
   {
     id: "b10-14",
+    difficulty: "thong-hieu",
     q: "Đường dẫn nào sau đây là đường dẫn tuyệt đối?",
     options: [
       "https://hanhtrangso.nxbgd.vn/sach-dien-tu?book_active=0",
@@ -192,6 +206,7 @@ const questions: Question[] = [
   },
   {
     id: "b10-15",
+    difficulty: "nhan-biet",
     q: "Siêu liên kết (hyperlink) được định nghĩa là gì?",
     options: [
       "Một tham chiếu để liên kết tới siêu văn bản khác, người dùng truy cập bằng cách nháy chuột vào vị trí đặt liên kết",
@@ -205,6 +220,7 @@ const questions: Question[] = [
   },
   {
     id: "b10-16",
+    difficulty: "van-dung",
     q: "Trong website có thư mục web/ chứa index.html và bai_tap/ chứa bai_tap_1.html. Bên trong bai_tap/ còn có on_tap/ chứa bai_tap_on_tap.html. Để liên kết từ bai_tap_on_tap.html về index.html, ta viết href như thế nào?",
     options: [
       'href="../../index.html"',

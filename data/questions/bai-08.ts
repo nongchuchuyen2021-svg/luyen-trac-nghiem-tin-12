@@ -9,6 +9,7 @@ import type { Question } from "@/lib/types";
 const questions: Question[] = [
   {
     id: "b8-01",
+    difficulty: "nhan-biet",
     q: "Thuộc tính của thẻ HTML có tác dụng gì?",
     options: [
       "Bổ sung thông tin, làm rõ cách xử lí mà thẻ chỉ định",
@@ -22,6 +23,7 @@ const questions: Question[] = [
   },
   {
     id: "b8-02",
+    difficulty: "nhan-biet",
     q: "Thuộc tính của thẻ HTML được đặt ở vị trí nào trong câu lệnh?",
     options: [
       "Nằm trong thẻ bắt đầu, sau tên thẻ",
@@ -35,6 +37,7 @@ const questions: Question[] = [
   },
   {
     id: "b8-03",
+    difficulty: "nhan-biet",
     q: "Cú pháp xác định một thuộc tính HTML (trừ trường hợp đặc biệt chỉ cần tên thuộc tính) là gì?",
     options: [
       'tên_thuộc_tính="giá_trị"',
@@ -48,6 +51,7 @@ const questions: Question[] = [
   },
   {
     id: "b8-04",
+    difficulty: "nhan-biet",
     q: "Thuộc tính nào của HTML được dùng để thiết lập định dạng văn bản như màu sắc, phông chữ, cỡ chữ ngay tại vị trí phần tử được viết?",
     options: [
       "Thuộc tính style",
@@ -61,6 +65,7 @@ const questions: Question[] = [
   },
   {
     id: "b8-05",
+    difficulty: "nhan-biet",
     q: "Khi muốn thực hiện nhiều định dạng phông đồng thời trong thuộc tính style, các cặp tên:giá_trị được ngăn cách với nhau bằng dấu gì?",
     options: [
       "Dấu chấm phẩy (;)",
@@ -74,6 +79,7 @@ const questions: Question[] = [
   },
   {
     id: "b8-06",
+    difficulty: "nhan-biet",
     q: "Thẻ <h1> đến <h6> dùng để làm gì, và độ quan trọng thay đổi như thế nào?",
     options: [
       "Định dạng tiêu đề, độ quan trọng giảm dần từ <h1> tới <h6>",
@@ -87,6 +93,7 @@ const questions: Question[] = [
   },
   {
     id: "b8-07",
+    difficulty: "nhan-biet",
     q: "Thẻ <p> trong HTML được dùng để làm gì?",
     options: [
       "Xác định một đoạn văn bản, trình duyệt hiển thị trên dòng mới với khoảng trống nhỏ trước và sau",
@@ -100,6 +107,7 @@ const questions: Question[] = [
   },
   {
     id: "b8-08",
+    difficulty: "thong-hieu",
     q: "Điểm khác biệt chính giữa phần tử <div> và phần tử <span> là gì?",
     options: [
       "<div> là khối bắt đầu trên dòng mới, <span> dùng cho quy mô nhỏ hơn, nội dung hiển thị trên cùng dòng đang viết",
@@ -113,6 +121,7 @@ const questions: Question[] = [
   },
   {
     id: "b8-09",
+    difficulty: "van-dung",
     q: "Đoạn mã dưới đây hiển thị trên trình duyệt thành mấy dòng?",
     code: "<p>Thẻ p tạo đoạn nội dung.</p><p>Thẻ div tạo khối chứa dữ liệu.</p><p>Các thẻ này <br> không có hình thức trình bày riêng.</p>",
     options: [
@@ -127,6 +136,7 @@ const questions: Question[] = [
   },
   {
     id: "b8-10",
+    difficulty: "nhan-biet",
     q: "Trong HTML, để in đậm một cụm từ, ta nên dùng thẻ nào trong số các thẻ sau?",
     options: [
       "<strong> hoặc <b>",
@@ -140,6 +150,7 @@ const questions: Question[] = [
   },
   {
     id: "b8-11",
+    difficulty: "van-dung",
     q: "Đoạn mã dưới đây hiển thị kết quả như thế nào trên trình duyệt?",
     code: "<p>Môn <em>Tin học</em> rất hay.</p>",
     options: [
@@ -154,6 +165,7 @@ const questions: Question[] = [
   },
   {
     id: "b8-12",
+    difficulty: "nhan-biet",
     q: "Thẻ nào dùng để đánh dấu xoá (hiển thị chữ bị gạch ngang giữa)?",
     options: [
       "<del>",
@@ -167,6 +179,7 @@ const questions: Question[] = [
   },
   {
     id: "b8-13",
+    difficulty: "nhan-biet",
     q: "Để viết số mũ (ví dụ: x²) trong HTML, ta dùng thẻ nào?",
     options: [
       "<sup>",
@@ -180,6 +193,7 @@ const questions: Question[] = [
   },
   {
     id: "b8-14",
+    difficulty: "thong-hieu",
     q: "Điểm khác nhau giữa thẻ <strong> và thẻ <b> là gì theo SGK Tin học 12?",
     options: [
       "<strong> nhấn mạnh vào ngữ nghĩa nội dung, <b> chỉ in đậm về mặt hiển thị",
@@ -193,6 +207,7 @@ const questions: Question[] = [
   },
   {
     id: "b8-15",
+    difficulty: "van-dung",
     q: "Để đặt màu chữ đỏ cho một đoạn văn bản qua thuộc tính style, ta viết như thế nào?",
     options: [
       '<p style="color:red">Nội dung.</p>',
@@ -206,6 +221,7 @@ const questions: Question[] = [
   },
   {
     id: "b8-16",
+    difficulty: "van-dung",
     q: "Để thiết lập phông chữ Tahoma, cỡ chữ 15px, màu xanh lam cho một đoạn văn, ta viết thuộc tính style như thế nào?",
     options: [
       'style="font-family:Tahoma;font-size:15px;color:blue"',
@@ -219,6 +235,7 @@ const questions: Question[] = [
   },
   {
     id: "b8-17",
+    difficulty: "thong-hieu",
     q: "Lưu ý nào sau đây về thẻ <u> là đúng theo SGK Tin học 12?",
     options: [
       "HTML5 không hỗ trợ thẻ <u>, nên dùng text-decoration trong thuộc tính style thay thế",
@@ -232,6 +249,7 @@ const questions: Question[] = [
   },
   {
     id: "b8-18",
+    difficulty: "van-dung",
     q: "Đoạn mã dưới đây khi chạy trên trình duyệt sẽ hiển thị chữ \"Tin học\" ở dạng nào?",
     code: '<p>Môn Tin học <em>rất</em> hay.</p>',
     options: [

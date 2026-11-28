@@ -10,6 +10,7 @@ import type { Question } from "@/lib/types";
 const questions: Question[] = [
   {
     id: "b9-01",
+    difficulty: "nhan-biet",
     q: "Ba dạng danh sách cơ bản trong HTML là gì?",
     options: [
       "Danh sách không có thứ tự, danh sách có thứ tự và danh sách mô tả",
@@ -23,6 +24,7 @@ const questions: Question[] = [
   },
   {
     id: "b9-02",
+    difficulty: "nhan-biet",
     q: "Để tạo danh sách có thứ tự trong HTML, ta dùng cặp thẻ nào?",
     options: [
       "<ol>…</ol> bao ngoài các mục, mỗi mục là một cặp <li>…</li>",
@@ -36,6 +38,7 @@ const questions: Question[] = [
   },
   {
     id: "b9-03",
+    difficulty: "nhan-biet",
     q: "Thuộc tính type=\"i\" trong thẻ <ol> xác định kiểu đánh số nào?",
     options: [
       "Chữ số La Mã viết thường: i, ii, iii, iv,...",
@@ -49,6 +52,7 @@ const questions: Question[] = [
   },
   {
     id: "b9-04",
+    difficulty: "nhan-biet",
     q: "Thuộc tính start trong thẻ <ol> có tác dụng gì?",
     options: [
       "Xác định giá trị bắt đầu đánh số, nhận giá trị là các số thực",
@@ -62,6 +66,7 @@ const questions: Question[] = [
   },
   {
     id: "b9-05",
+    difficulty: "van-dung",
     q: "Để tạo danh sách không có thứ tự với ký tự đầu dòng là hình vuông, ta viết thẻ <ul> thế nào?",
     options: [
       '<ul style="list-style-type:square">',
@@ -75,6 +80,7 @@ const questions: Question[] = [
   },
   {
     id: "b9-06",
+    difficulty: "nhan-biet",
     q: "Danh sách mô tả trong HTML dùng để làm gì và được tạo bằng những thẻ nào?",
     options: [
       "Liệt kê các mục kèm mô tả cho từng mục, dùng thẻ <dl>, <dt> và <dd>",
@@ -88,6 +94,7 @@ const questions: Question[] = [
   },
   {
     id: "b9-07",
+    difficulty: "thong-hieu",
     q: "Để tạo danh sách lồng nhau trong HTML, ta đặt danh sách con ở vị trí nào?",
     options: [
       "Bên trong cặp thẻ <li></li> của mục tương ứng trong danh sách cha",
@@ -101,6 +108,7 @@ const questions: Question[] = [
   },
   {
     id: "b9-08",
+    difficulty: "nhan-biet",
     q: "Phần tử bảng trong HTML được tạo bởi những thẻ chính nào?",
     options: [
       "<table> tạo bảng, <tr> tạo hàng, <td> tạo ô dữ liệu, <th> tạo ô tiêu đề",
@@ -114,6 +122,7 @@ const questions: Question[] = [
   },
   {
     id: "b9-09",
+    difficulty: "nhan-biet",
     q: "Thẻ <caption> trong bảng HTML được đặt ở vị trí nào?",
     options: [
       "Ngay sau thẻ <table> và trước thẻ <tr> đầu tiên",
@@ -127,6 +136,7 @@ const questions: Question[] = [
   },
   {
     id: "b9-10",
+    difficulty: "thong-hieu",
     q: "Để tạo khung viền cho bảng HTML5, cách làm nào được SGK Tin học 12 hướng dẫn?",
     options: [
       "Dùng thuộc tính con border trong thuộc tính style với cú pháp \"độ_dày_px kiểu_viền [màu_viền]\"",
@@ -140,6 +150,7 @@ const questions: Question[] = [
   },
   {
     id: "b9-11",
+    difficulty: "nhan-biet",
     q: "Trong HTML, kiểu viền bảng nào là không hợp lệ theo SGK Tin học 12?",
     options: [
       "dashed — viền nét đứt đoạn ngắt quãng",
@@ -153,6 +164,7 @@ const questions: Question[] = [
   },
   {
     id: "b9-12",
+    difficulty: "van-dung",
     q: "Thuộc tính colspan=\"3\" trong thẻ <td> có tác dụng gì?",
     options: [
       "Ô đó được mở rộng chiếm 3 cột liền kề trong cùng hàng",
@@ -166,6 +178,7 @@ const questions: Question[] = [
   },
   {
     id: "b9-13",
+    difficulty: "van-dung",
     q: "Khi dùng rowspan=\"2\" cho một ô ở hàng đầu tiên, cần xử lí hàng tiếp theo thế nào?",
     options: [
       "Bỏ qua thẻ <th> hoặc <td> tại vị trí tương ứng của hàng tiếp theo",
@@ -179,6 +192,7 @@ const questions: Question[] = [
   },
   {
     id: "b9-14",
+    difficulty: "van-dung",
     q: "Để thiết lập chiều rộng của bảng bằng 80% phần hiển thị chữ và chiều cao 400px, ta viết thuộc tính style của thẻ <table> như thế nào?",
     options: [
       'style="width:80%;height:400px"',
@@ -192,6 +206,7 @@ const questions: Question[] = [
   },
   {
     id: "b9-15",
+    difficulty: "thong-hieu",
     q: "Lưu ý nào sau đây về kích thước bảng HTML là đúng theo SGK?",
     options: [
       "Không nên dùng kích thước theo px vì thiết bị khác nhau có số điểm ảnh khác nhau, dễ hiển thị sai",
@@ -205,6 +220,7 @@ const questions: Question[] = [
   },
   {
     id: "b9-16",
+    difficulty: "thong-hieu",
     q: "Điểm khác biệt giữa thẻ <td> và thẻ <th> trong bảng HTML là gì?",
     options: [
       "<th> tạo ô tiêu đề — thường in đậm và căn giữa, <td> tạo ô dữ liệu thông thường",
@@ -218,6 +234,7 @@ const questions: Question[] = [
   },
   {
     id: "b9-17",
+    difficulty: "van-dung",
     q: "Đoạn mã dưới đây tạo ra bảng có bao nhiêu hàng và bao nhiêu cột hiển thị?",
     code: "<table>\n  <tr><th>Tên</th><th>Điểm</th></tr>\n  <tr><td>An</td><td>9</td></tr>\n  <tr><td>Bình</td><td>8</td></tr>\n</table>",
     options: [
@@ -232,6 +249,7 @@ const questions: Question[] = [
   },
   {
     id: "b9-18",
+    difficulty: "nhan-biet",
     q: "Trong danh sách mô tả, thẻ <dt> và thẻ <dd> có vai trò gì?",
     options: [
       "<dt> là tên mục, <dd> là phần mô tả hoặc định nghĩa của mục đó",

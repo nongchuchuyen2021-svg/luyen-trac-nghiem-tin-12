@@ -8,6 +8,7 @@ import type { Question } from "@/lib/types";
 const questions: Question[] = [
   {
     id: "b7-01",
+    difficulty: "nhan-biet",
     q: "HTML là viết tắt của cụm từ nào?",
     options: [
       "HyperText Markup Language — ngôn ngữ đánh dấu siêu văn bản",
@@ -21,6 +22,7 @@ const questions: Question[] = [
   },
   {
     id: "b7-02",
+    difficulty: "nhan-biet",
     q: "HTML được hiểu là gì?",
     options: [
       "Bộ quy tắc dùng để thiết lập cấu trúc và hiển thị nội dung trang web",
@@ -34,6 +36,7 @@ const questions: Question[] = [
   },
   {
     id: "b7-03",
+    difficulty: "nhan-biet",
     q: "Tệp văn bản tạo nên trang web thường có phần mở rộng là gì?",
     options: [
       "Phần mở rộng .html hoặc .htm, gọi là trang html",
@@ -47,6 +50,7 @@ const questions: Question[] = [
   },
   {
     id: "b7-04",
+    difficulty: "nhan-biet",
     q: "Thẻ đánh dấu HTML (tag) là gì?",
     options: [
       "Các kí tự đánh dấu đặc biệt nằm trong hai dấu < và >",
@@ -60,6 +64,7 @@ const questions: Question[] = [
   },
   {
     id: "b7-05",
+    difficulty: "thong-hieu",
     q: "Tên thẻ HTML có phân biệt chữ hoa và chữ thường không?",
     options: [
       "Không phân biệt, nhưng mặc định tên thẻ được viết chữ thường",
@@ -73,6 +78,7 @@ const questions: Question[] = [
   },
   {
     id: "b7-06",
+    difficulty: "nhan-biet",
     q: "Thẻ nào sau đây là thẻ đơn, tức là chỉ có thẻ bắt đầu?",
     options: [
       "Thẻ <hr/> tạo dòng kẻ ngang trên trang web",
@@ -86,6 +92,7 @@ const questions: Question[] = [
   },
   {
     id: "b7-07",
+    difficulty: "nhan-biet",
     q: "Một phần tử HTML thông thường được định nghĩa bởi những thành phần nào?",
     options: [
       "Thẻ bắt đầu, thẻ kết thúc và phần nội dung nằm giữa cặp thẻ đó",
@@ -99,6 +106,7 @@ const questions: Question[] = [
   },
   {
     id: "b7-08",
+    difficulty: "nhan-biet",
     q: "Dòng <!DOCTYPE html> ở đầu tệp có vai trò gì?",
     options: [
       "Thông báo cho trình duyệt biết đây là tệp có định dạng html",
@@ -112,6 +120,7 @@ const questions: Question[] = [
   },
   {
     id: "b7-09",
+    difficulty: "nhan-biet",
     q: "Phần tử gốc (root) của cây HTML là phần tử nào?",
     options: [
       "Phần tử <html>, chứa tất cả các phần tử HTML còn lại",
@@ -125,6 +134,7 @@ const questions: Question[] = [
   },
   {
     id: "b7-10",
+    difficulty: "nhan-biet",
     q: "Phần tử <head> chứa những gì?",
     options: [
       "Các phần tử liên quan chung đến toàn bộ trang web như <title>",
@@ -138,6 +148,7 @@ const questions: Question[] = [
   },
   {
     id: "b7-11",
+    difficulty: "thong-hieu",
     q: "Khai báo <meta charset = \"utf-8\"> có ý nghĩa gì?",
     options: [
       "Mô tả cách mã hoá văn bản trên trang web theo mã UTF-8",
@@ -151,6 +162,7 @@ const questions: Question[] = [
   },
   {
     id: "b7-12",
+    difficulty: "thong-hieu",
     q: "Phần tử <title> có đặc điểm nào sau đây?",
     options: [
       "Nằm trong <head>, mô tả tên trang web, không chứa phần tử con",
@@ -164,6 +176,7 @@ const questions: Question[] = [
   },
   {
     id: "b7-13",
+    difficulty: "nhan-biet",
     q: "Nhóm các thẻ tiêu đề văn bản trong HTML gồm những thẻ nào?",
     options: [
       "<h1> đến <h6>, giảm cấp dần từ <h1> tới <h6>",
@@ -177,6 +190,7 @@ const questions: Question[] = [
   },
   {
     id: "b7-14",
+    difficulty: "thong-hieu",
     q: "Nếu gõ nhiều dấu cách liên tiếp và nhấn Enter xuống dòng khi soạn HTML thì trình duyệt hiển thị thế nào?",
     options: [
       "Chỉ hiểu là một dấu cách và không nhận biết dấu xuống dòng",
@@ -190,6 +204,7 @@ const questions: Question[] = [
   },
   {
     id: "b7-15",
+    difficulty: "van-dung",
     q: "Trong đoạn mã dưới đây, phần tử <em> có quan hệ thế nào với phần tử <p>?",
     code: "<p> Trang này được lập bởi <em>nhóm bạn bè</em> thân thiết </p>",
     options: [
@@ -204,6 +219,7 @@ const questions: Question[] = [
   },
   {
     id: "b7-16",
+    difficulty: "van-dung",
     q: "Đoạn mã dưới đây cho kết quả hiển thị như thế nào trên trình duyệt?",
     code: "<p style = \"color : red\">This is a paragraph.</p>",
     options: [
@@ -218,6 +234,7 @@ const questions: Question[] = [
   },
   {
     id: "b7-17",
+    difficulty: "nhan-biet",
     q: "Dòng chú thích trong tệp HTML được viết theo dạng nào?",
     options: [
       "<!-- đây là dòng chú thích -->",
@@ -231,6 +248,7 @@ const questions: Question[] = [
   },
   {
     id: "b7-18",
+    difficulty: "nhan-biet",
     q: "Nhóm nào sau đây gồm toàn phần mềm soạn thảo HTML?",
     options: [
       "Notepad, Notepad++ và Sublime Text",
@@ -244,6 +262,7 @@ const questions: Question[] = [
   },
   {
     id: "b7-19",
+    difficulty: "thong-hieu",
     q: "Trong Notepad++, cần thực hiện lệnh nào để phần mềm hỗ trợ soạn thảo đúng HTML?",
     options: [
       "Language → H → HTML trên thanh bảng chọn",
