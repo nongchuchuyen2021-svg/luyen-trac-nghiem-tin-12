@@ -447,7 +447,7 @@ export default function KiemTraTx2Client() {
               {accessError || access?.message || "Đang kiểm tra giờ mở bài từ máy chủ…"}
             </p>
             <p className="mt-2 text-xs text-ink-soft">
-              Tối đa {TX2_MINUTES} phút, bài kết thúc chậm nhất lúc 10:30. Trang tự cập nhật trạng thái mở bài mỗi 15 giây.
+              Thời gian làm bài tối đa {TX2_MINUTES} phút tính từ lúc bấm bắt đầu.
             </p>
           </div>
 
