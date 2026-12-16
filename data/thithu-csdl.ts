@@ -1032,4 +1032,58 @@ export const CSDL_TF_THUC_HANH: TFQuestion[] = [
       },
     ],
   },
+  {
+    id: "csdl-tf-21",
+    context:
+      "Cục Thống kê xây dựng CSDL quản lí sản lượng lúa theo vùng với 3 bảng:\n• VUNG (maVung, tenVung): mỗi vùng có một mã vùng duy nhất.\n• TINH (maTinh, tenTinh, maVung): mỗi tỉnh thuộc một vùng, một vùng có nhiều tỉnh.\n• SANLUONG (maTinh, nam, sanLuongTan): sản lượng lúa (tấn) của tỉnh theo từng năm.\nMột nhóm học sinh thảo luận về thiết kế và truy vấn CSDL trên:",
+    statements: [
+      {
+        text: "Phần mềm bảng tính có thể lưu toàn bộ dữ liệu trên trong một trang tính duy nhất gồm các cột: maVung, tenVung, maTinh, tenTinh, nam, sanLuongTan.",
+        answer: true,
+        explain: "Đúng. Bảng tính hoàn toàn có thể lưu dữ liệu dạng phẳng trên 1 trang tính (dù sẽ bị lặp lại tên vùng, tên tỉnh nhiều lần).",
+      },
+      {
+        text: "Khi tạo bảng SANLUONG trong hệ QTCSDL, chỉ cần chọn riêng trường maTinh làm khoá chính của bảng.",
+        answer: false,
+        explain: "Sai. Một tỉnh có số liệu sản lượng qua nhiều năm nên maTinh bị lặp lại; khoá chính phải là khoá ghép (maTinh, nam).",
+      },
+      {
+        text: "Mối liên kết giữa 3 bảng được thiết lập từ VUNG đến TINH (qua maVung) và từ TINH đến SANLUONG (qua maTinh).",
+        answer: true,
+        explain: "Đúng. Bảng TINH đóng vai trò trung gian nối VUNG với SANLUONG theo đúng cặp khoá chính – khoá ngoài.",
+      },
+      {
+        text: "Để lấy tên vùng, tên tỉnh, năm và sản lượng, có thể dùng truy vấn:\nSELECT VUNG.tenVung, TINH.tenTinh, SANLUONG.nam, SANLUONG.sanLuongTan\nFROM VUNG INNER JOIN (TINH INNER JOIN SANLUONG ON TINH.maTinh = SANLUONG.maTinh) ON VUNG.maVung = TINH.maVung",
+        answer: true,
+        explain: "Đúng. Phép INNER JOIN lồng nhau nối TINH với SANLUONG theo maTinh, sau đó nối tiếp với VUNG theo maVung để lấy đủ 4 cột yêu cầu.",
+      },
+    ],
+  },
+  {
+    id: "csdl-tf-22",
+    context:
+      "Hệ thống quản lí bán lẻ toàn quốc lưu trữ doanh thu theo chi nhánh với 3 bảng:\n• KHUVUC (maKV, tenKV): thông tin mã và tên khu vực (Bắc, Trung, Nam).\n• CHINHANH (maCN, tenCN, maKV): mỗi chi nhánh thuộc một khu vực duy nhất.\n• DOANHTHU (maCN, quy, doanhThuTy): doanh thu (tỉ đồng) của chi nhánh theo từng quý trong năm.\nSau khi tìm hiểu lược đồ CSDL, các nhận định sau được đưa ra:",
+    statements: [
+      {
+        text: "Trong bảng CHINHANH, trường maKV là khoá ngoài tham chiếu tới khoá chính maKV của bảng KHUVUC.",
+        answer: true,
+        explain: "Đúng. maKV là khoá chính ở KHUVUC nên khi xuất hiện trong CHINHANH nó đóng vai trò khoá ngoài.",
+      },
+      {
+        text: "Nhóm hai trường (maCN, quy) là khoá chính phù hợp cho bảng DOANHTHU.",
+        answer: true,
+        explain: "Đúng. Mỗi chi nhánh có duy nhất một con số doanh thu cho mỗi quý, nên cặp (maCN, quy) không trùng lặp.",
+      },
+      {
+        text: "Chỉ cần liên kết trực tiếp hai bảng KHUVUC và DOANHTHU là lấy được đầy đủ tên khu vực, tên chi nhánh và doanh thu.",
+        answer: false,
+        explain: "Sai. KHUVUC và DOANHTHU không có trường chung để liên kết trực tiếp; phải nối qua bảng trung gian CHINHANH.",
+      },
+      {
+        text: "Câu lệnh SELECT CHINHANH.tenCN, DOANHTHU.doanhThuTy FROM CHINHANH INNER JOIN DOANHTHU ON CHINHANH.maCN = DOANHTHU.maCN WHERE DOANHTHU.quy = 4; lọc đúng doanh thu quý 4 của từng chi nhánh.",
+        answer: true,
+        explain: "Đúng. Câu lệnh nối hai bảng theo maCN và lọc đúng điều kiện `DOANHTHU.quy = 4`.",
+      },
+    ],
+  },
 ];

@@ -8,6 +8,7 @@ import { scrollIntoViewIfNeeded } from "@/components/QuizClient";
 import NopBai from "@/components/NopBai";
 import {
   BO_DE_TOT_NGHIEP,
+  NHAN_CAU_D2,
   taoDeTheoMa,
   taoDeThiThu,
   thongKeNganHangThiThu,
@@ -539,19 +540,25 @@ export default function ThiThuClient() {
           </div>
 
           <div className="mt-2.5 border-t border-ink/5 pt-2.5">
-            <div className="mb-1.5 font-mono text-[11px] font-semibold uppercase tracking-wide text-coral">
-              Phần II · Đúng / Sai (4 câu)
+            <div className="mb-1.5 flex flex-wrap items-center justify-between gap-1">
+              <span className="font-mono text-[11px] font-semibold uppercase tracking-wide text-coral">
+                Phần II · Đúng / Sai (4 câu — đúng số phiếu tô thật)
+              </span>
+              <span className="font-mono text-[10px] text-ink-soft/65">
+                Thi thật: bỏ Câu 3–4 (CS), tô Câu 5–6 (ICT)
+              </span>
             </div>
-            <div className="grid grid-cols-4 gap-1.5">
+            <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
               {de.d2.map((_, i) => {
                 const daLam = dapAnD2[i]?.every((a) => a !== null);
                 const idx = de.d1.length + i;
                 const dangXem = cauHienTai === idx;
+                const nhan = NHAN_CAU_D2[i];
                 return (
                   <button
                     key={`d2-${i}`}
                     onClick={() => setCauHienTai(idx)}
-                    className={`flex h-8 items-center justify-center rounded-lg font-mono text-xs font-semibold transition ${
+                    className={`flex h-9 items-center justify-center rounded-lg font-mono text-xs font-semibold transition ${
                       dangXem
                         ? "bg-coral text-white ring-2 ring-coral/30"
                         : daLam
@@ -559,7 +566,7 @@ export default function ThiThuClient() {
                           : "bg-ink/[0.06] text-ink-soft hover:bg-ink/10"
                     }`}
                   >
-                    ĐS {i + 1}
+                    {nhan ? `${nhan.ngan} (${nhan.nhom === "Phần chung" ? "Chung" : "ICT"})` : `ĐS ${i + 1}`}
                   </button>
                 );
               })}
@@ -615,8 +622,8 @@ export default function ThiThuClient() {
           ) : (
             <>
               <div className="rounded-2xl border border-ink/5 bg-white p-3.5 shadow-card sm:p-6">
-                <p className="font-mono text-[11px] text-ink-soft/60 sm:text-xs">
-                  Phần II · Câu Đúng/Sai {chiSoD2 + 1}/{de.d2.length}
+                <p className="font-mono text-[11px] font-semibold text-coral sm:text-xs">
+                  Phần II · {NHAN_CAU_D2[chiSoD2]?.ten ?? `Câu Đúng/Sai ${chiSoD2 + 1}/${de.d2.length}`}
                 </p>
                 <p className="mt-1 whitespace-pre-wrap text-xs leading-snug text-ink sm:mt-1.5 sm:text-[15px] sm:leading-relaxed">
                   {de.d2[chiSoD2].context}

@@ -2,51 +2,68 @@ import type { Question, TFQuestion } from "./types";
 import { CURRICULUM } from "@/data/curriculum";
 import { QUESTION_BANK } from "./questions";
 import { EXTRA_BANK } from "./extras";
-import { CSDL_MCQ, CSDL_TF_LY_THUYET, CSDL_TF_THUC_HANH } from "@/data/thithu-csdl";
+import { CSDL_TF_LY_THUYET, CSDL_TF_THUC_HANH } from "@/data/thithu-csdl";
+import { LAP_TRINH_MCQ } from "@/data/thithu-laptrinh";
 
-// Chế độ Thi thử — mô phỏng đúng cấu trúc đề tốt nghiệp THPT môn Tin học
-// theo Quyết định 764/QĐ-BGDĐT (24 câu D1 + 4 câu D2), định hướng Tin học
-// ứng dụng (ICT).
+// Chế độ Thi thử — mô phỏng CHUẨN 100% ma trận đề thi chính thức tốt nghiệp THPT
+// môn Tin học theo Quyết định 764/QĐ-BGDĐT (đối chiếu trực tiếp đề chính thức mã 0501),
+// định hướng Tin học ứng dụng (ICT).
+//
+// Ma trận Phần I (24 câu × 0,25đ = 6,0đ):
+//   - 8 câu Tạo trang web (HTML & CSS)        [Chủ đề 4]
+//   - 4 câu Trí tuệ nhân tạo (AI)             [Chủ đề 1]
+//   - 4 câu Mạng máy tính & Thiết bị số       [Chủ đề 2 & 6]
+//   - 3 câu Đạo đức, pháp luật, văn hoá số    [Chủ đề 3]
+//   - 3 câu Hướng nghiệp CNTT                 [Chủ đề 5]
+//   - 2 câu Đọc hiểu chương trình Python/C++  [Lập trình lớp 10]
+//
+// Ma trận Phần II (4 câu Đúng/Sai × 1,0đ = 4,0đ — đúng vị trí phiếu tô thật):
+//   - Câu 1 (Phần chung): Mạng máy tính       [Chủ đề 2 & 6]
+//   - Câu 2 (Phần chung): Cơ sở dữ liệu       [CSDL 11E lý thuyết]
+//   - Câu 5 (Phần riêng ICT): Phần mềm tạo web [Chủ đề 7]
+//   - Câu 6 (Phần riêng ICT): Quản trị CSDL & SQL [CSDL 11E thực hành]
 
 export const THOI_GIAN_GIAY = 50 * 60; // 50 phút, đúng theo QĐ 764
 export const SO_CAU_D1 = 24;
 export const SO_CAU_D2 = 4;
 
-export const DIEM_MOI_CAU_D1 = 0.25; // 24 × 0,25 = 6,0đ, đúng chuẩn Bộ
+export const DIEM_MOI_CAU_D1 = 0.25; // 24 × 0,25 = 6,0đ
 export const DIEM_TOI_DA_D1 = SO_CAU_D1 * DIEM_MOI_CAU_D1;
 
-// Công thức gốc của Bộ: 1 ý đúng = 0,1đ · 2 ý = 0,25đ · 3 ý = 0,5đ · cả 4 ý
-// = 1,0đ (tối đa). 4 câu × 1,0đ = 4,0đ, đúng thang điểm đề thật.
 export const DIEM_D2_THEO_SO_Y_DUNG = [0, 0.1, 0.25, 0.5, 1.0] as const;
 export const DIEM_TOI_DA_D2 = SO_CAU_D2 * 1.0;
 export const DIEM_TOI_DA = DIEM_TOI_DA_D1 + DIEM_TOI_DA_D2; // 10,0đ
 
 type NguonChuDe =
-  | { ma: string; ten: string; chuDeIds: string[] }
-  | { ma: string; ten: string; nguon: "csdl" };
+  | { ma: string; ten: string; soCau: number; chuDeIds: string[] }
+  | { ma: string; ten: string; soCau: number; nguon: "lap-trinh" };
 
 const CHU_DE_D1: NguonChuDe[] = [
-  { ma: "12A", ten: "Trí tuệ nhân tạo", chuDeIds: ["chu-de-1"] },
-  { ma: "12B", ten: "Kết nối mạng & Thiết bị số", chuDeIds: ["chu-de-2", "chu-de-6"] },
-  { ma: "12D", ten: "Đạo đức, ứng xử trong môi trường số", chuDeIds: ["chu-de-3"] },
-  { ma: "12E", ten: "Tạo trang web (HTML, CSS)", chuDeIds: ["chu-de-4", "chu-de-7"] },
-  { ma: "12G", ten: "Hướng nghiệp CNTT", chuDeIds: ["chu-de-5"] },
-  { ma: "11E", ten: "Giới thiệu các hệ cơ sở dữ liệu", nguon: "csdl" },
+  { ma: "12E", ten: "HTML & CSS (8 câu)", soCau: 8, chuDeIds: ["chu-de-4"] },
+  { ma: "12A", ten: "Trí tuệ nhân tạo (4 câu)", soCau: 4, chuDeIds: ["chu-de-1"] },
+  { ma: "12B", ten: "Mạng máy tính (4 câu)", soCau: 4, chuDeIds: ["chu-de-2", "chu-de-6"] },
+  { ma: "12D", ten: "Đạo đức số (3 câu)", soCau: 3, chuDeIds: ["chu-de-3"] },
+  { ma: "12G", ten: "Hướng nghiệp CNTT (3 câu)", soCau: 3, chuDeIds: ["chu-de-5"] },
+  { ma: "10F", ten: "Lập trình Python/C++ (2 câu)", soCau: 2, nguon: "lap-trinh" },
 ];
 
-// Phần II — đúng 4 vị trí của đề thật: Câu 1–2 là phần chung, Câu 5–6 là phần riêng ICT.
+export const NHAN_CAU_D2 = [
+  { soPhieu: 1, ngan: "Câu 1", nhom: "Phần chung", ten: "Câu 1 (Chung) · Mạng máy tính" },
+  { soPhieu: 2, ngan: "Câu 2", nhom: "Phần chung", ten: "Câu 2 (Chung) · Cơ sở dữ liệu" },
+  { soPhieu: 5, ngan: "Câu 5", nhom: "Riêng ICT", ten: "Câu 5 (ICT) · Phần mềm tạo trang web" },
+  { soPhieu: 6, ngan: "Câu 6", nhom: "Riêng ICT", ten: "Câu 6 (ICT) · Quản trị CSDL & SQL" },
+] as const;
+
 const CHU_DE_D2: (
-  | { ten: string; nhom: "chung"; chuDeIds: string[] }
+  | { ten: string; nhom: "chung" | "rieng"; chuDeIds: string[] }
   | { ten: string; nhom: "chung" | "rieng"; nguon: "csdl-ly-thuyet" | "csdl-thuc-hanh" }
-  | { ten: string; nhom: "rieng"; chuDeIds: string[] }
 )[] = [
-  { ten: "Kết nối mạng (Câu 1, phần chung)", nhom: "chung", chuDeIds: ["chu-de-2", "chu-de-6"] },
-  { ten: "Cơ sở dữ liệu (Câu 2, phần chung)", nhom: "chung", nguon: "csdl-ly-thuyet" },
-  { ten: "Tạo trang web (Câu 5, nhánh ICT)", nhom: "rieng", chuDeIds: ["chu-de-4", "chu-de-7"] },
-  { ten: "Thực hành CSDL — SQL (Câu 6, nhánh ICT)", nhom: "rieng", nguon: "csdl-thuc-hanh" },
+  { ten: "Câu 1 (Chung) · Mạng máy tính", nhom: "chung", chuDeIds: ["chu-de-2", "chu-de-6"] },
+  { ten: "Câu 2 (Chung) · Cơ sở dữ liệu", nhom: "chung", nguon: "csdl-ly-thuyet" },
+  { ten: "Câu 5 (ICT) · Phần mềm tạo trang web", nhom: "rieng", chuDeIds: ["chu-de-7"] },
+  { ten: "Câu 6 (ICT) · Quản trị CSDL & SQL", nhom: "rieng", nguon: "csdl-thuc-hanh" },
 ];
 
-// Bộ sinh số giả ngẫu nhiên có hạt giống (Mulberry32) để mỗi Đề số 01..10 cố định, nhất quán.
 function seededRandom(seed: number): () => number {
   let a = seed >>> 0;
   return () => {
@@ -79,7 +96,7 @@ function baiIdsCuaChuDe(chuDeIds: string[]): string[] {
 }
 
 function goMcqCuaChuDe(cd: NguonChuDe): Question[] {
-  if ("nguon" in cd) return CSDL_MCQ;
+  if ("nguon" in cd) return LAP_TRINH_MCQ;
   return baiIdsCuaChuDe(cd.chuDeIds).flatMap((id) => QUESTION_BANK[id] ?? []);
 }
 
@@ -89,9 +106,9 @@ function goTfCuaChuDe(cd: (typeof CHU_DE_D2)[number]): TFQuestion[] {
 }
 
 export type ThongTinDeThi = {
-  id: string; // "de-01" .. "de-10"
+  id: string;
   soDe: number;
-  maDe: string; // "0101" .. "0110"
+  maDe: string;
   ten: string;
   moTa: string;
   mucDo: "Cơ bản" | "Chuẩn Bộ" | "Khá – Giỏi" | "Vận dụng cao";
@@ -104,7 +121,7 @@ export const BO_DE_TOT_NGHIEP: ThongTinDeThi[] = [
     soDe: 1,
     maDe: "0101",
     ten: "Đề số 01",
-    moTa: "Đề chuẩn minh hoạ tốt nghiệp THPT — bám sát cấu trúc QĐ 764",
+    moTa: "Chuẩn ma trận đề chính thức Bộ GDĐT (8 HTML/CSS · 4 AI · 4 Mạng · 3 Đạo đức · 3 Hướng nghiệp · 2 Python/C++)",
     mucDo: "Chuẩn Bộ",
     seed: 202601,
   },
@@ -113,7 +130,7 @@ export const BO_DE_TOT_NGHIEP: ThongTinDeThi[] = [
     soDe: 2,
     maDe: "0102",
     ten: "Đề số 02",
-    moTa: "Tổng ôn kiến thức nền tảng cả 6 chủ đề trọng tâm",
+    moTa: "Tổng ôn kiến thức nền tảng toàn chương trình THPT (định hướng ICT)",
     mucDo: "Cơ bản",
     seed: 202602,
   },
@@ -122,7 +139,7 @@ export const BO_DE_TOT_NGHIEP: ThongTinDeThi[] = [
     soDe: 3,
     maDe: "0103",
     ten: "Đề số 03",
-    moTa: "Trọng tâm Mạng máy tính, giao thức & Hệ CSDL quan hệ",
+    moTa: "Trọng tâm đọc hiểu code HTML/CSS, Python/C++ & Hệ CSDL quan hệ",
     mucDo: "Chuẩn Bộ",
     seed: 202603,
   },
@@ -131,7 +148,7 @@ export const BO_DE_TOT_NGHIEP: ThongTinDeThi[] = [
     soDe: 4,
     maDe: "0104",
     ten: "Đề số 04",
-    moTa: "Trọng tâm Thiết kế web HTML/CSS & Thực hành truy vấn SQL",
+    moTa: "Trọng tâm Phần mềm tạo trang web (Câu 5) & SQL INNER JOIN (Câu 6)",
     mucDo: "Chuẩn Bộ",
     seed: 202604,
   },
@@ -140,7 +157,7 @@ export const BO_DE_TOT_NGHIEP: ThongTinDeThi[] = [
     soDe: 5,
     maDe: "0105",
     ten: "Đề số 05",
-    moTa: "Rèn tốc độ làm bài chuẩn 50 phút — hạn chế bẫy Đúng/Sai",
+    moTa: "Rèn tốc độ phòng thi 50 phút — hạn chế bẫy câu Đúng/Sai",
     mucDo: "Chuẩn Bộ",
     seed: 202605,
   },
@@ -149,7 +166,7 @@ export const BO_DE_TOT_NGHIEP: ThongTinDeThi[] = [
     soDe: 6,
     maDe: "0106",
     ten: "Đề số 06",
-    moTa: "Đề khảo sát chất lượng lần 1 — phủ đều AI, Mạng, Web, CSDL",
+    moTa: "Đề khảo sát chất lượng lần 1 — phủ đều 6 mạch Phần I & 4 câu Phần II",
     mucDo: "Khá – Giỏi",
     seed: 202606,
   },
@@ -167,7 +184,7 @@ export const BO_DE_TOT_NGHIEP: ThongTinDeThi[] = [
     soDe: 8,
     maDe: "0108",
     ten: "Đề số 08",
-    moTa: "Đề phân hoá 8+ — xoáy sâu liên kết bảng SQL & bố cục CSS",
+    moTa: "Đề phân hoá 8+ — xoáy sâu liên kết CSDL 3 bảng & đọc hiểu mã lệnh",
     mucDo: "Vận dụng cao",
     seed: 202608,
   },
@@ -176,7 +193,7 @@ export const BO_DE_TOT_NGHIEP: ThongTinDeThi[] = [
     soDe: 9,
     maDe: "0109",
     ten: "Đề số 09",
-    moTa: "Đề tổng duyệt trước kì thi — kiểm tra toàn diện 4 năng lực",
+    moTa: "Đề tổng duyệt trước kì thi — bấm giờ chuẩn phòng thi thật",
     mucDo: "Chuẩn Bộ",
     seed: 202609,
   },
@@ -192,38 +209,31 @@ export const BO_DE_TOT_NGHIEP: ThongTinDeThi[] = [
 ];
 
 export type DeThiThu = {
-  id: string; // "de-01".."de-10" hoặc "ngau-nhien"
+  id: string;
   maDe: string;
   tenDe: string;
-  d1: Question[]; // 24 câu, đã trộn thứ tự
-  d2: TFQuestion[]; // 4 câu — đúng thứ tự Câu 1, 2 (chung), 5, 6 (riêng ICT)
+  d1: Question[]; // 24 câu đúng tỉ trọng 8-4-4-3-3-2
+  d2: TFQuestion[]; // 4 câu đúng thứ tự phiếu tô: Câu 1, Câu 2, Câu 5, Câu 6
 };
 
-// Tạo đề cố định theo mã (de-01 .. de-10):
-// - Phần II (4 câu Đúng/Sai): phân bổ KHÔNG TRÙNG NHAU giữa cả 10 đề!
-// - Phần I (24 câu MCQ): lấy 4 câu/chủ đề theo lát cắt xoay vòng có seed, hạn chế tối đa trùng lặp.
 export function taoDeTheoMa(deId: string): DeThiThu {
   const info = BO_DE_TOT_NGHIEP.find((d) => d.id === deId);
   if (!info) return taoDeThiThu();
 
-  const idx = info.soDe - 1; // 0..9
+  const idx = info.soDe - 1;
   const rand = seededRandom(info.seed);
-  const soChuDe = CHU_DE_D1.length;
-  const coBan = Math.floor(SO_CAU_D1 / soChuDe); // 4 câu / chủ đề
 
   const d1: Question[] = [];
   CHU_DE_D1.forEach((cd, topicIdx) => {
     const rawPool = goMcqCuaChuDe(cd);
-    // Trộn cố định toàn bộ pool của chủ đề bằng 1 seed cố định theo chủ đề,
-    // sau đó cắt từng lát 4 câu theo chỉ số đề để các đề liên tiếp không bị lặp câu.
     const orderedPool = shuffleWith(rawPool, seededRandom(9900 + topicIdx * 37));
-    const start = (idx * coBan) % orderedPool.length;
-    for (let k = 0; k < coBan; k++) {
+    const start = (idx * cd.soCau) % orderedPool.length;
+    for (let k = 0; k < cd.soCau; k++) {
       d1.push(orderedPool[(start + k) % orderedPool.length]);
     }
   });
 
-  // Phần II: lấy đúng vị trí idx % pool.length từ pool đã trộn cố định -> 10 đề hoàn toàn khác nhau ở cả 4 câu!
+  // Phần II: 10 đề hoàn toàn khác nhau ở cả 4 câu (Câu 1, Câu 2, Câu 5, Câu 6)!
   const d2: TFQuestion[] = CHU_DE_D2.map((cd, d2Idx) => {
     const rawPool = goTfCuaChuDe(cd);
     const orderedPool = shuffleWith(rawPool, seededRandom(7700 + d2Idx * 53));
@@ -239,18 +249,11 @@ export function taoDeTheoMa(deId: string): DeThiThu {
   };
 }
 
-// Trộn ngẫu nhiên vô hạn một đề mới mỗi lần bấm.
 export function taoDeThiThu(): DeThiThu {
-  const soChuDe = CHU_DE_D1.length;
-  const coBan = Math.floor(SO_CAU_D1 / soChuDe);
-  const du = SO_CAU_D1 - coBan * soChuDe;
-  const chiSoDuocDu = new Set(shuffle(CHU_DE_D1.map((_, i) => i)).slice(0, du));
-
   const d1: Question[] = [];
-  CHU_DE_D1.forEach((cd, i) => {
-    const soLuong = coBan + (chiSoDuocDu.has(i) ? 1 : 0);
+  CHU_DE_D1.forEach((cd) => {
     const pool = shuffle(goMcqCuaChuDe(cd));
-    d1.push(...pool.slice(0, soLuong));
+    d1.push(...pool.slice(0, cd.soCau));
   });
 
   const d2 = CHU_DE_D2.map((cd) => shuffle(goTfCuaChuDe(cd))[0]).filter(
