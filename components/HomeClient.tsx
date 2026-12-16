@@ -97,10 +97,10 @@ export default function HomeClient({ counts }: { counts: Record<string, LessonCo
         >
           <div>
             <p className="font-display text-lg font-bold text-ink">
-              🎯 Thi thử theo cấu trúc đề tốt nghiệp THPT
+              🎯 Bộ 10 Đề Thi Thử Tốt Nghiệp THPT (QĐ 764)
             </p>
             <p className="mt-1 text-sm text-ink-soft">
-              Bấm giờ 50 phút, đúng cấu trúc QĐ 764 — trộn đề mới mỗi lần làm
+              10 đề cố định có mã đề, lưu điểm từng đề + Trộn đề ngẫu nhiên vô hạn · Bấm giờ 50 phút
             </p>
           </div>
           <span className="shrink-0 rounded-full bg-gradient-to-r from-sea to-coral px-4 py-2 text-sm font-medium text-white">
