@@ -483,7 +483,7 @@ export default function ThiThuClient() {
   return (
     <main className="playground min-h-screen pb-24">
       <div className="sticky top-0 z-20 border-b border-ink/5 bg-cream/95 backdrop-blur">
-        <div className="mx-auto flex max-w-2xl items-center justify-between gap-3 px-3 py-2 sm:px-8 sm:py-3">
+        <div className="mx-auto flex max-w-3xl items-center justify-between gap-3 px-3 py-2 sm:px-8 sm:py-3">
           <div className="flex items-center gap-2.5 min-w-0">
             <p
               className={`shrink-0 font-mono text-base font-bold tabular-nums sm:text-lg ${
@@ -505,58 +505,70 @@ export default function ThiThuClient() {
         </div>
       </div>
 
-      <div className="mx-auto max-w-2xl px-3 pt-2.5 sm:px-8 sm:pt-5">
-        {/* Lưới điều hướng */}
-        <div className="flex gap-1 overflow-x-auto pb-1 no-scrollbar sm:grid sm:grid-cols-14 sm:gap-1.5">
-          {de.d1.map((_, i) => {
-            const daLam = dapAnD1[i] !== null;
-            const dangXem = cauHienTai === i;
-            return (
-              <button
-                key={i}
-                onClick={() => setCauHienTai(i)}
-                className={`flex h-7 min-w-[28px] shrink-0 items-center justify-center rounded-lg font-mono text-[11px] font-semibold transition sm:h-auto sm:min-w-0 sm:py-1.5 sm:text-xs ${
-                  dangXem
-                    ? "bg-sea text-white"
-                    : daLam
-                      ? "bg-leaf/20 text-leaf-deep"
-                      : "bg-ink/5 text-ink-soft"
-                }`}
-              >
-                {i + 1}
-              </button>
-            );
-          })}
-          {de.d2.map((_, i) => {
-            const daLam = dapAnD2[i]?.every((a) => a !== null);
-            const idx = de.d1.length + i;
-            const dangXem = cauHienTai === idx;
-            return (
-              <button
-                key={`d2-${i}`}
-                onClick={() => setCauHienTai(idx)}
-                className={`flex h-7 min-w-[34px] shrink-0 items-center justify-center rounded-lg font-mono text-[11px] font-semibold transition sm:h-auto sm:min-w-0 sm:py-1.5 sm:text-xs ${
-                  dangXem
-                    ? "bg-coral text-white"
-                    : daLam
-                      ? "bg-leaf/20 text-leaf-deep"
-                      : "bg-ink/5 text-ink-soft"
-                }`}
-              >
-                ĐS{i + 1}
-              </button>
-            );
-          })}
+      <div className="mx-auto max-w-3xl px-3 pt-2.5 sm:px-8 sm:pt-5">
+        {/* Bảng điều hướng câu hỏi gọn gàng theo chuẩn Phần I (12 cột x 2 hàng) & Phần II (4 ô) */}
+        <div className="rounded-2xl border border-ink/10 bg-white/90 p-3 shadow-card">
+          <div className="flex items-center justify-between gap-2 pb-2">
+            <span className="font-mono text-[11px] font-semibold uppercase tracking-wide text-sea-deep">
+              Phần I · Trắc nghiệm (24 câu)
+            </span>
+            <span className="font-mono text-[11px] text-ink-soft/75">
+              {soCauChuaLam > 0 ? `Còn ${soCauChuaLam} câu chưa làm` : "✔ Đã làm đủ 28 câu"}
+            </span>
+          </div>
+          <div className="grid grid-cols-6 gap-1.5 sm:grid-cols-12">
+            {de.d1.map((_, i) => {
+              const daLam = dapAnD1[i] !== null;
+              const dangXem = cauHienTai === i;
+              return (
+                <button
+                  key={i}
+                  onClick={() => setCauHienTai(i)}
+                  className={`flex h-8 items-center justify-center rounded-lg font-mono text-xs font-semibold transition ${
+                    dangXem
+                      ? "bg-sea text-white ring-2 ring-sea/30"
+                      : daLam
+                        ? "bg-leaf/20 text-leaf-deep hover:bg-leaf/30"
+                        : "bg-ink/[0.06] text-ink-soft hover:bg-ink/10"
+                  }`}
+                >
+                  {i + 1}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="mt-2.5 border-t border-ink/5 pt-2.5">
+            <div className="mb-1.5 font-mono text-[11px] font-semibold uppercase tracking-wide text-coral">
+              Phần II · Đúng / Sai (4 câu)
+            </div>
+            <div className="grid grid-cols-4 gap-1.5">
+              {de.d2.map((_, i) => {
+                const daLam = dapAnD2[i]?.every((a) => a !== null);
+                const idx = de.d1.length + i;
+                const dangXem = cauHienTai === idx;
+                return (
+                  <button
+                    key={`d2-${i}`}
+                    onClick={() => setCauHienTai(idx)}
+                    className={`flex h-8 items-center justify-center rounded-lg font-mono text-xs font-semibold transition ${
+                      dangXem
+                        ? "bg-coral text-white ring-2 ring-coral/30"
+                        : daLam
+                          ? "bg-leaf/20 text-leaf-deep hover:bg-leaf/30"
+                          : "bg-ink/[0.06] text-ink-soft hover:bg-ink/10"
+                    }`}
+                  >
+                    ĐS {i + 1}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
         </div>
 
-        {soCauChuaLam > 0 && (
-          <p className="mt-1.5 text-center font-mono text-[11px] text-ink-soft/70 sm:mt-2 sm:text-xs">
-            Còn {soCauChuaLam} câu chưa làm
-          </p>
-        )}
-
         {/* Câu hỏi hiện tại */}
-        <div ref={cauHoiRef} key={cauHienTai} className="mt-3 animate-pop-in sm:mt-5">
+        <div ref={cauHoiRef} key={cauHienTai} className="mt-4 animate-pop-in sm:mt-5">
           {laD1 ? (
             <>
               <div className="rounded-2xl border border-ink/5 bg-white p-3.5 shadow-card sm:p-6">
