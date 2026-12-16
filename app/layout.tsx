@@ -1,6 +1,11 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Baloo_2, Inter, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+};
 
 const display = Baloo_2({
   subsets: ["latin", "vietnamese"],
@@ -23,7 +28,7 @@ const mono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   title: "Ôn luyện Tin học 12 — THPT Na Rì",
   description:
-    "Web ôn luyện Tin học 12 (Kết nối tri thức, định hướng Tin học ứng dụng) của Trường THPT Na Rì, tỉnh Thái Nguyên — lý thuyết tự học có hình minh hoạ, luyện trắc nghiệm tự chấm, xem giải thích, theo dõi tiến độ theo từng bài.",
+    "Web ôn luyện Tin học 12 (định hướng Tin học ứng dụng, bám sát Chương trình GDPT 2018) của Trường THPT Na Rì, tỉnh Thái Nguyên — học liệu tự biên soạn, lý thuyết tự học có hình minh hoạ, luyện trắc nghiệm tự chấm, xem giải thích, theo dõi tiến độ theo từng bài.",
   icons: {
     icon: "/icon.svg",
   },

@@ -1,15 +1,14 @@
-# Local credentials and development tools are not deployment inputs.
-.env*
-Key JSon/
-*service-account*.json
-*-key.json
-khoa-google*.json
-*.json.key
-.agents/
-.claude/
-skills-lock.json
-tai-lieu/
-*.docx
-*.zip
-*.tsbuildinfo
-/tmp/
+# Loại trừ toàn bộ file SGK, tài liệu nội bộ và file nhạy cảm khi deploy lên Vercel
+public/sgk
+public/sgk/**
+tai-lieu
+tai-lieu/**
+scripts/generate_sgk_ebooks.mjs
+*.pdf
+Key JSon
+.next
+.claude
+.agents
+out
+output
+tmp

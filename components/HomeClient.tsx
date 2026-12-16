@@ -87,7 +87,7 @@ export default function HomeClient({ counts }: { counts: Record<string, LessonCo
           </span>
         </Link>
         <Link href="/kiem-tra/thuong-xuyen-2" className="mt-4 flex items-center justify-between gap-4 rounded-2xl border-2 border-sea/30 bg-gradient-to-r from-sea/10 to-coral/10 p-5 shadow-card transition hover:-translate-y-0.5 sm:p-6">
-          <div><p className="font-display text-lg font-bold text-ink">📝 Kiểm tra thường xuyên 2 — Bài 7–11</p><p className="mt-1 text-sm text-ink-soft">16 TNKQ + 2 Đúng/Sai · Tối đa 15 phút · Đang mở làm bài · Lưu điểm Google Sheets</p></div>
+          <div><p className="font-display text-lg font-bold text-ink">📝 Kiểm tra thường xuyên 2 — Bài 1–6</p><p className="mt-1 text-sm text-ink-soft">15 câu · Tối đa 16 phút · Mở hằng ngày 7:10–10:30 · Lưu điểm Google Sheets</p></div>
           <span className="shrink-0 rounded-full bg-sea px-4 py-2 text-sm font-medium text-white">Làm bài →</span>
         </Link>
 
@@ -208,9 +208,22 @@ export default function HomeClient({ counts }: { counts: Record<string, LessonCo
           })}
         </div>
 
-        <footer className="mt-12 space-y-1 text-center font-mono text-xs text-ink-soft/50">
+        <footer className="mt-12 space-y-1.5 text-center font-mono text-xs text-ink-soft/55">
           <p>Tổ Toán - Tin, trường THPT Na Rì, tỉnh Thái Nguyên</p>
-          <p>SGK Kết nối tri thức với cuộc sống · Tiến độ lưu trên trình duyệt của bạn</p>
+          <p>
+            Học liệu tương tác tự biên soạn bám sát Chương trình GDPT 2018 · Phục vụ dạy học phi thương mại, không lưu trữ nguyên văn SGK.
+          </p>
+          <p>
+            Tiến độ lưu trên trình duyệt của bạn ·{" "}
+            <a
+              href="https://hanhtrangso.nxbgd.vn/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline decoration-ink/20 underline-offset-2 hover:text-sea-deep"
+            >
+              Xem SGK chính thức tại Hành Trang Số (NXBGD) ↗
+            </a>
+          </p>
         </footer>
       </div>
     </main>

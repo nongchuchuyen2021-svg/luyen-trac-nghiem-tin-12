@@ -10,13 +10,17 @@ import EssayViewer from "@/components/EssayViewer";
 import TheoryViewer from "@/components/TheoryViewer";
 import GameHub from "@/components/GameHub";
 import ReviewViewer from "@/components/ReviewViewer";
+import ClassroomWorkshop from "@/components/ClassroomWorkshop";
+import { CLASSROOM_ACTIVITIES } from "@/data/classroom";
 
-type Mode = "menu" | "theory" | "mcq" | "tf" | "essay" | "sgk" | "games" | "review" | "slides";
+type Mode = "menu" | "theory" | "mcq" | "tf" | "essay" | "sgk" | "games" | "review" | "slides" | "activities";
 
 // Số "thẻ chơi" của 1 game, dùng chung để hiện gợi ý ở màn menu — mỗi loại
 // game lưu danh sách nội dung dưới tên trường khác nhau (items/nodes/questions).
 function gameItemCount(g: LessonGame): number {
   switch (g.kind) {
+    case "mission":
+      return g.rounds.length;
     case "sort":
     case "timeline":
       return g.items.length;
@@ -66,6 +70,8 @@ export default function LessonClient({
   const [bestMcq, setBestMcq] = useState<number | null>(null);
   const [bestTf, setBestTf] = useState<number | null>(null);
   const [readTheory, setReadTheory] = useState(false);
+  const [showActivities, setShowActivities] = useState(false);
+  const activities = CLASSROOM_ACTIVITIES[lessonId] ?? [];
 
   useEffect(() => {
     if (mode === "menu") {
@@ -82,28 +88,10 @@ export default function LessonClient({
     setMode(next);
   }
 
-  if (mode === "sgk" && sgkUrl) {
-    return (
-      <div className="fixed inset-0 z-50 bg-[#05070b]">
-        <button
-          onClick={() => setMode("menu")}
-          className="fixed left-3 top-3 z-10 rounded-full border border-white/20 bg-black/60 px-3 py-1.5 font-mono text-xs text-white backdrop-blur transition hover:border-white/40"
-        >
-          ← Quay lại
-        </button>
-        <iframe
-          src={sgkUrl}
-          title={`SGK · ${lessonTitle}`}
-          className="h-full w-full border-0"
-        />
-      </div>
-    );
-  }
-
   if (mode === "slides" && slideUrl) {
     return (
       <div className="fixed inset-0 z-50 bg-[#0B131A]">
-        <div className="fixed left-3 top-3 z-10 flex gap-2">
+        <div className="fixed left-3 top-3 z-10 flex max-w-[calc(100%-1.5rem)] flex-wrap gap-2">
           <button
             onClick={() => setMode("menu")}
             className="rounded-full border border-white/20 bg-black/70 px-3.5 py-1.5 font-mono text-xs text-white backdrop-blur transition hover:border-white/40 hover:bg-black/90"
@@ -118,14 +106,30 @@ export default function LessonClient({
           >
             ↗ Mở toàn màn hình tab mới
           </a>
+          {activities.length > 0 && <button
+            onClick={() => setShowActivities(value => !value)}
+            aria-expanded={showActivities}
+            className="rounded-full bg-amber-200 px-3.5 py-1.5 text-xs font-bold text-slate-950"
+          >{showActivities ? "Đóng hoạt động" : "👥 Kịch bản học sinh hoạt động"}</button>}
         </div>
         <iframe
           src={slideUrl}
           title={`Trình chiếu · ${lessonTitle}`}
-          className="h-full w-full border-0"
+          className="h-full w-full border-0 pt-24 sm:pt-14"
         />
+        {showActivities && <div className="absolute inset-x-0 bottom-0 top-28 overflow-y-auto bg-slate-50 px-5 pb-12 sm:top-16" role="region" aria-label="Hoạt động trong giờ trình chiếu">
+          <div className="mx-auto max-w-5xl"><ClassroomWorkshop lessonId={lessonId} /></div>
+        </div>}
       </div>
     );
+  }
+
+  if (mode === "activities") {
+    return <main className="playground min-h-screen px-5 py-8"><div className="mx-auto max-w-4xl">
+      <button onClick={() => leaveTheory("menu")} className="rounded-full border bg-white px-4 py-2 text-sm">← Quay lại bài học</button>
+      <h1 className="mt-5 font-display text-2xl font-bold">{lessonTitle}</h1>
+      <ClassroomWorkshop lessonId={lessonId} />
+    </div></main>;
   }
 
   if (mode === "theory" && theory) {
@@ -192,6 +196,13 @@ export default function LessonClient({
 
   const options = [
     {
+      key: "activities" as Mode,
+      emoji: "👥",
+      name: "Kịch bản hoạt động học sinh",
+      desc: `${activities.length} nhiệm vụ · phân vai, sản phẩm, phản biện và phiếu tự đánh giá`,
+      best: null, done: false, enabled: activities.length > 0,
+    },
+    {
       key: "theory" as Mode,
       emoji: "📖",
       name: "Lý thuyết",
@@ -210,7 +221,9 @@ export default function LessonClient({
             name: "Slide Trình chiếu",
             desc: lessonId === "bai-07"
               ? "20 slide tương tác · Tự viết, tự sửa HTML, kiểm tra từng yêu cầu, lắp khung trang và cây theo mã"
-              : "15 slide bài giảng điện tử tương tác · sơ đồ động, phòng code trực tiếp & đố vui",
+              : lessonId === "bai-08"
+              ? "19 slide tương tác · kịch bản 45 phút, sửa lỗi và xưởng thiết kế bản tin"
+              : "Bài giảng tương tác · mở kịch bản hoạt động ngay trên màn trình chiếu",
             best: null,
             done: false,
             enabled: true,
@@ -223,20 +236,7 @@ export default function LessonClient({
             key: "games" as Mode,
             emoji: "🎮",
             name: games.length === 1 ? games[0].title : "Trò chơi ôn bài",
-            desc: `${games.length} trò chơi tương tác · kéo thả, sắp xếp & phân loại kiến thức`,
-            best: null,
-            done: false,
-            enabled: true,
-          },
-        ]
-      : []),
-    ...(sgkUrl
-      ? [
-          {
-            key: "sgk" as Mode,
-            emoji: "📘",
-            name: "SGK",
-            desc: "Sách điện tử — xem nguyên bài trong sách giáo khoa",
+            desc: `${games.length} trò chơi tương tác · ${new Set(games.map(g => g.kind)).size} dạng chơi · luyện và vận dụng kiến thức`,
             best: null,
             done: false,
             enabled: true,
@@ -345,6 +345,18 @@ export default function LessonClient({
                 </span>
               </button>
             ))}
+        </div>
+
+        <div className="mt-6 rounded-xl border border-ink/10 bg-white/70 px-4 py-3 text-center font-mono text-xs text-ink-soft/75">
+          <span>Cần đối chiếu sách giáo khoa bản gốc? </span>
+          <a
+            href="https://hanhtrangso.nxbgd.vn/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-sea-deep underline decoration-sea/40 underline-offset-2 hover:text-sea"
+          >
+            Mở Hành Trang Số (NXB Giáo dục VN) ↗
+          </a>
         </div>
       </div>
     </main>

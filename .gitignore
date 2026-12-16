@@ -8,6 +8,10 @@ out/
 tai-lieu/*.pdf
 tai-lieu/*.docx
 tai-lieu/sgk-pages/
+tai-lieu/render_sgk.py
+tai-lieu/BAN_DO_TRANG_SGK.md
+public/sgk/
+scripts/generate_sgk_ebooks.mjs
 
 .vercel
 
