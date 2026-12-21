@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useEffect, useRef, useCallback } from "react";
-import Link from "next/link";
 import type { BattleQuestion, BattleTopic } from "@/lib/battle";
 import { BATTLE_TOPICS, getBattleQuestions } from "@/lib/battle";
 import { BAI_04_BATTLE_QUESTIONS } from "@/data/games/bai-04";
@@ -732,14 +731,6 @@ export default function SummitBattleClient({
               <span>🚀 BẮT ĐẦU (1 MÁY CHIẾU LỚP HỌC)</span>
               <span className="group-hover:translate-x-1 transition-transform">→</span>
             </button>
-
-            <Link
-              href="/dau-truong"
-              className="inline-flex items-center gap-2 rounded-full border border-cyan-400/50 bg-cyan-500/15 px-6 py-3 font-mono text-xs font-bold text-cyan-300 hover:bg-cyan-500/25 transition"
-            >
-              <span>🌐 Chuyển sang đấu NHIỀU MÁY (Mã PIN như Kahoot)</span>
-              <span>↗</span>
-            </Link>
           </div>
         </div>
       )}

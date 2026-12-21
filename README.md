@@ -40,7 +40,7 @@ Bài 1–21 là kiến thức cốt lõi chung cho cả hai định hướng ICT
 
 Đã có chế độ **Thi thử** bấm giờ theo cấu trúc đề tốt nghiệp THPT (QĐ 764) tại `/thi-thu` — 50 phút, **24 câu trắc nghiệm D1 + 4 câu đúng/sai D2 chuẩn cấu trúc Bộ GD&ĐT** (đã tích hợp đầy đủ ngân hàng CSDL lớp 11 để đảm bảo đúng ma trận đề thi thật).
 
-Đã có chế độ **Đấu trường trực tuyến** (mã PIN phòng) tại `/dau-truong` và Đấu trường Đại chiến các nhóm trên máy chiếu cho toàn bộ 28 bài học.
+Đã có Đấu trường Đại chiến các nhóm trên máy chiếu cho toàn bộ 28 bài học (chế độ đấu trực tuyến nhiều máy bằng mã PIN đã được gỡ).
 
 ## Chạy ở máy local
 

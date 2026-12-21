@@ -8,7 +8,8 @@ import { scrollIntoViewIfNeeded } from "@/components/QuizClient";
 import NopBai from "@/components/NopBai";
 import {
   BO_DE_TOT_NGHIEP,
-  NHAN_CAU_D2,
+  MA_TRAN,
+  TOM_TAT_MA_TRAN,
   taoDeTheoMa,
   taoDeThiThu,
   thongKeNganHangThiThu,
@@ -18,9 +19,9 @@ import {
   DIEM_TOI_DA_D1,
   DIEM_TOI_DA_D2,
   DIEM_TOI_DA,
-  TEN_CHU_DE_D1,
-  TEN_CHU_DE_D2,
   type DeThiThu,
+  type MaTranId,
+  type NhanCauD2,
 } from "@/lib/thithu";
 
 const KHOA_TIEN_DO = "thi-thu-764";
@@ -43,6 +44,8 @@ type BoDeDangLam = {
   tenDe: string;
   d1: CauD1DaTron[];
   d2: TFQuestion[];
+  matran: MaTranId;
+  nhanD2: NhanCauD2[];
 };
 
 function tronDe(de: DeThiThu): BoDeDangLam {
@@ -54,7 +57,7 @@ function tronDe(de: DeThiThu): BoDeDangLam {
       correctIndex: order.indexOf(q.answer),
     };
   });
-  return { id: de.id, maDe: de.maDe, tenDe: de.tenDe, d1, d2: de.d2 };
+  return { id: de.id, maDe: de.maDe, tenDe: de.tenDe, d1, d2: de.d2, matran: de.matran, nhanD2: de.nhanD2 };
 }
 
 // Số thập phân kiểu Việt Nam dùng dấu phẩy, không dùng dấu chấm.
@@ -180,12 +183,10 @@ export default function ThiThuClient() {
   // ───────────────────────── Màn giới thiệu & Chọn đề ─────────────────────────
   if (giaiDoan === "gioi-thieu") {
     const soDeDaLam = Object.keys(tienDoDe).length;
-    const badgeMucDo = (mucDo: string) => {
-      if (mucDo === "Cơ bản") return "bg-leaf/15 text-leaf-deep border-leaf/25";
-      if (mucDo === "Vận dụng cao") return "bg-coral/15 text-coral border-coral/25";
-      if (mucDo === "Khá – Giỏi") return "bg-gold/15 text-gold-deep border-gold/25";
-      return "bg-sea/15 text-sea-deep border-sea/25";
-    };
+    const badgeMaTran = (matran: MaTranId) =>
+      matran === "2026"
+        ? "bg-coral/15 text-coral border-coral/25"
+        : "bg-sea/15 text-sea-deep border-sea/25";
 
     return (
       <main className="playground min-h-screen pb-16">
@@ -202,7 +203,7 @@ export default function ThiThuClient() {
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
                 <p className="inline-flex items-center gap-1.5 rounded-full bg-sea/10 px-3 py-1 font-mono text-xs font-semibold text-sea-deep">
-                  🎯 BỘ {BO_DE_TOT_NGHIEP.length} ĐỀ CHUẨN QĐ 764/QĐ-BGDĐT
+                  🎯 BỘ {BO_DE_TOT_NGHIEP.length} ĐỀ THEO CẤU TRÚC QĐ 764/QĐ-BGDĐT
                 </p>
                 <h1 className="mt-3 font-display text-2xl font-bold text-ink sm:text-3xl">
                   Phòng Thi Thử Tốt Nghiệp THPT — Tin học 12
@@ -227,19 +228,32 @@ export default function ThiThuClient() {
                 <p className="font-display text-sm font-semibold text-sea-deep">
                   Phần I · {vn(DIEM_TOI_DA_D1)} điểm (24 câu × 0,25đ)
                 </p>
-                <p className="mt-1 font-mono text-xs leading-relaxed text-ink-soft/70">
-                  {TEN_CHU_DE_D1.join(" · ")}
-                </p>
+                <div className="mt-1 space-y-1.5 font-mono text-xs leading-relaxed text-ink-soft/70">
+                  {TOM_TAT_MA_TRAN.map((m) => (
+                    <p key={m.id}>
+                      <span className="font-semibold text-ink-soft">{m.ten}:</span> {m.d1}
+                    </p>
+                  ))}
+                </div>
               </div>
               <div className="rounded-xl border border-coral/20 bg-coral/[0.05] p-4">
                 <p className="font-display text-sm font-semibold text-coral">
                   Phần II · {vn(DIEM_TOI_DA_D2)} điểm (4 câu Đúng/Sai — 16 ý)
                 </p>
-                <p className="mt-1 font-mono text-xs leading-relaxed text-ink-soft/70">
-                  {TEN_CHU_DE_D2.join(" · ")}
-                </p>
+                <div className="mt-1 space-y-1.5 font-mono text-xs leading-relaxed text-ink-soft/70">
+                  {TOM_TAT_MA_TRAN.map((m) => (
+                    <p key={m.id}>
+                      <span className="font-semibold text-ink-soft">{m.ten}:</span> {m.d2}
+                    </p>
+                  ))}
+                </div>
               </div>
             </div>
+            <p className="mt-3 text-xs leading-relaxed text-ink-soft/80">
+              Cấu trúc cố định theo QĐ 764/QĐ-BGDĐT (50 phút, thang điểm, số phiếu tô). Tỉ lệ chủ đề giữa các
+              năm có thay đổi nên hệ thống có hai ma trận tham chiếu, xây dựng từ đề thi chính thức năm 2025
+              và năm 2026; đề thật mỗi năm có thể khác đôi chút.
+            </p>
 
             {/* Nút trộn đề ngẫu nhiên vô hạn */}
             <div className="mt-5 flex flex-col items-center justify-between gap-3 rounded-2xl border-2 border-dashed border-coral/35 bg-gradient-to-r from-sea/[0.06] to-coral/[0.08] p-4 sm:flex-row">
@@ -248,7 +262,7 @@ export default function ThiThuClient() {
                   🎲 Trộn đề ngẫu nhiên mới (Không giới hạn số đề)
                 </p>
                 <p className="mt-0.5 text-xs text-ink-soft">
-                  Tự động rút 24 câu Phần I + 4 câu Phần II mới hoàn toàn từ toàn bộ ngân hàng câu hỏi.
+                  Tự động rút 24 câu Phần I + 4 câu Phần II từ toàn bộ ngân hàng câu hỏi, theo ngẫu nhiên Mẫu 2025 hoặc Mẫu 2026.
                 </p>
               </div>
               <button
@@ -293,9 +307,9 @@ export default function ThiThuClient() {
                           </span>
                         </div>
                         <span
-                          className={`rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-semibold ${badgeMucDo(item.mucDo)}`}
+                          className={`rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-semibold ${badgeMaTran(item.matran)}`}
                         >
-                          {item.mucDo}
+                          {MA_TRAN[item.matran].nhan}
                         </span>
                       </div>
                       <p className="mt-2 text-xs leading-relaxed text-ink-soft">{item.moTa}</p>
@@ -553,7 +567,7 @@ export default function ThiThuClient() {
                 const daLam = dapAnD2[i]?.every((a) => a !== null);
                 const idx = de.d1.length + i;
                 const dangXem = cauHienTai === idx;
-                const nhan = NHAN_CAU_D2[i];
+                const nhan = de.nhanD2[i];
                 return (
                   <button
                     key={`d2-${i}`}
@@ -623,7 +637,7 @@ export default function ThiThuClient() {
             <>
               <div className="rounded-2xl border border-ink/5 bg-white p-3.5 shadow-card sm:p-6">
                 <p className="font-mono text-[11px] font-semibold text-coral sm:text-xs">
-                  Phần II · {NHAN_CAU_D2[chiSoD2]?.ten ?? `Câu Đúng/Sai ${chiSoD2 + 1}/${de.d2.length}`}
+                  Phần II · {de.nhanD2[chiSoD2]?.ten ?? `Câu Đúng/Sai ${chiSoD2 + 1}/${de.d2.length}`}
                 </p>
                 <p className="mt-1 whitespace-pre-wrap text-xs leading-snug text-ink sm:mt-1.5 sm:text-[15px] sm:leading-relaxed">
                   {de.d2[chiSoD2].context}

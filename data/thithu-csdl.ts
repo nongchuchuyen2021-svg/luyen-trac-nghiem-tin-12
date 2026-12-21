@@ -1086,4 +1086,120 @@ export const CSDL_TF_THUC_HANH: TFQuestion[] = [
       },
     ],
   },
+  // ───── Nhóm câu truy vấn liên kết 3 bảng (dạng xuất hiện ở đề chính thức 2025 và 2026) ─────
+  {
+    id: "csdl-tf-23",
+    context:
+      "Hệ thống quản lí thư viện Trường THPT Na Rì dùng CSDL quan hệ gồm 3 bảng:\n• DOCGIA (MaDG, HoTen, Lop): mỗi độc giả có một mã duy nhất.\n• SACH (MaSach, TenSach, TheLoai): mỗi đầu sách có một mã duy nhất.\n• PHIEUMUON (MaPM, MaDG, MaSach, NgayMuon, DaTra): mỗi lần mượn lập một phiếu; DaTra là TRUE nếu đã trả sách, FALSE nếu chưa trả.\nSau khi tìm hiểu lược đồ CSDL, các nhận định sau được đưa ra:",
+    statements: [
+      {
+        text: "Trong bảng PHIEUMUON, hai trường MaDG và MaSach là các khoá ngoài, lần lượt tham chiếu tới bảng DOCGIA và bảng SACH.",
+        answer: true,
+        explain: "Đúng. MaDG là khoá chính của DOCGIA và MaSach là khoá chính của SACH; khi xuất hiện trong PHIEUMUON, hai trường này đóng vai trò khoá ngoài.",
+      },
+      {
+        text: "Để lấy danh sách họ tên độc giả kèm tên sách đã mượn, chỉ cần viết câu lệnh SELECT trên một mình bảng PHIEUMUON, không cần phép nối.",
+        answer: false,
+        explain: "Sai. PHIEUMUON chỉ lưu mã (MaDG, MaSach); họ tên nằm ở DOCGIA và tên sách nằm ở SACH nên phải nối cả 3 bảng.",
+      },
+      {
+        text: "Câu lệnh sau trả về họ tên độc giả và tên sách mà độc giả đó chưa trả:\nSELECT DOCGIA.HoTen, SACH.TenSach FROM PHIEUMUON INNER JOIN DOCGIA ON PHIEUMUON.MaDG = DOCGIA.MaDG INNER JOIN SACH ON PHIEUMUON.MaSach = SACH.MaSach WHERE PHIEUMUON.DaTra = FALSE;",
+        answer: true,
+        explain: "Đúng. Hai phép INNER JOIN nối PHIEUMUON với DOCGIA theo MaDG và với SACH theo MaSach; mệnh đề WHERE giữ lại các phiếu chưa trả.",
+      },
+      {
+        text: "Việc tách dữ liệu thành 3 bảng giúp giảm dư thừa: thông tin của một đầu sách chỉ lưu một lần dù sách đó được mượn nhiều lần.",
+        answer: true,
+        explain: "Đúng. Tên sách và thể loại chỉ nằm ở bảng SACH; các phiếu mượn chỉ lưu mã sách nên không lặp lại thông tin sách.",
+      },
+    ],
+  },
+  {
+    id: "csdl-tf-24",
+    context:
+      "Một cửa hàng văn phòng phẩm quản lí bán hàng bằng CSDL gồm 3 bảng:\n• KHACHHANG (MaKH, TenKH, DiaChi): mỗi khách hàng có một mã duy nhất.\n• SANPHAM (MaSP, TenSP, DonGia): mỗi sản phẩm có một mã duy nhất.\n• DONHANG (MaDH, MaKH, MaSP, SoLuong, NgayDat): mỗi dòng ghi một mặt hàng mà một khách hàng đặt trong một lần đặt.\nCác bạn học sinh đưa ra những nhận xét sau khi viết truy vấn cho CSDL này:",
+    statements: [
+      {
+        text: "Trường MaKH là khoá chính của bảng DONHANG, vì mỗi khách hàng chỉ đặt hàng một lần.",
+        answer: false,
+        explain: "Sai. Một khách hàng có thể đặt nhiều lần nên MaKH lặp lại trong DONHANG; MaKH ở đây là khoá ngoài tham chiếu tới KHACHHANG.",
+      },
+      {
+        text: "Câu lệnh SELECT KHACHHANG.TenKH, SANPHAM.TenSP FROM DONHANG INNER JOIN KHACHHANG ON DONHANG.MaKH = KHACHHANG.MaKH INNER JOIN SANPHAM ON DONHANG.MaKH = SANPHAM.MaSP; nối đúng cả 3 bảng và cho kết quả đúng.",
+        answer: false,
+        explain: "Sai. Điều kiện nối thứ hai so sánh MaKH với MaSP — hai trường không cùng ý nghĩa; phải là DONHANG.MaSP = SANPHAM.MaSP.",
+      },
+      {
+        text: "Muốn liệt kê tên khách hàng, tên sản phẩm và số lượng của những dòng đặt từ 5 sản phẩm trở lên, thêm WHERE DONHANG.SoLuong >= 5 sau các phép nối.",
+        answer: true,
+        explain: "Đúng. Mệnh đề WHERE đặt sau các phép INNER JOIN để lọc kết quả đã nối theo điều kiện số lượng.",
+      },
+      {
+        text: "Nếu thiếu điều kiện nối giữa các bảng, kết quả truy vấn có thể gồm mọi tổ hợp dòng của các bảng, không chỉ những dòng khớp khoá.",
+        answer: true,
+        explain: "Đúng. Khi không có điều kiện nối, mỗi dòng của bảng này được ghép với mọi dòng của các bảng còn lại (tích Đề-các) nên kết quả sai và rất dài.",
+      },
+    ],
+  },
+  {
+    id: "csdl-tf-25",
+    context:
+      "Nhà trường quản lí điểm trung bình môn bằng CSDL gồm 3 bảng:\n• HOCSINH (MaHS, HoTen, Lop): thông tin học sinh.\n• MONHOC (MaMH, TenMH): thông tin môn học.\n• DIEM (MaHS, MaMH, DiemTB): điểm trung bình của một học sinh ở một môn; khoá chính của bảng là (MaHS, MaMH).\nKhi thực hành truy vấn, nhóm học sinh đưa ra các nhận định:",
+    statements: [
+      {
+        text: "Khoá chính của bảng DIEM là cặp (MaHS, MaMH), vì một học sinh có điểm ở nhiều môn và mỗi môn có điểm của nhiều học sinh.",
+        answer: true,
+        explain: "Đúng. Riêng MaHS hay riêng MaMH đều bị lặp lại; chỉ cặp hai trường mới xác định duy nhất một dòng điểm.",
+      },
+      {
+        text: "Câu lệnh sau liệt kê học sinh đạt từ 8,0 điểm trở lên ở môn Tin học:\nSELECT HOCSINH.HoTen, MONHOC.TenMH, DIEM.DiemTB FROM HOCSINH INNER JOIN DIEM ON HOCSINH.MaHS = DIEM.MaHS INNER JOIN MONHOC ON DIEM.MaMH = MONHOC.MaMH WHERE MONHOC.TenMH = 'Tin học' AND DIEM.DiemTB > 8;",
+        answer: false,
+        explain: "Sai. Điều kiện DiemTB > 8 loại luôn những học sinh đạt đúng 8,0; muốn từ 8,0 trở lên phải dùng DiemTB >= 8.",
+      },
+      {
+        text: "Chỉ cần nối trực tiếp HOCSINH với MONHOC theo một trường chung là lấy được họ tên học sinh và tên môn học của từng điểm.",
+        answer: false,
+        explain: "Sai. HOCSINH và MONHOC không có trường chung; hai bảng này chỉ liên hệ với nhau thông qua bảng trung gian DIEM.",
+      },
+      {
+        text: "Với truy vấn nối 3 bảng bằng INNER JOIN, đổi thứ tự nối (nối MONHOC với DIEM trước rồi mới nối HOCSINH) và giữ nguyên các điều kiện ON, WHERE thì tập kết quả không thay đổi.",
+        answer: true,
+        explain: "Đúng. INNER JOIN chỉ giữ các dòng thoả mọi điều kiện khớp khoá nên thứ tự nối không làm thay đổi tập dòng kết quả.",
+      },
+    ],
+  },
+  {
+    id: "csdl-tf-26",
+    context:
+      "Phòng khám đa khoa lưu thông tin khám bệnh bằng CSDL gồm 3 bảng:\n• BENHNHAN (MaBN, HoTen, NgaySinh): thông tin bệnh nhân.\n• BACSI (MaBS, HoTenBS, ChuyenKhoa): thông tin bác sĩ.\n• LANKHAM (MaLK, MaBN, MaBS, NgayKham, ChanDoan): mỗi lần khám ghi một bệnh nhân được một bác sĩ khám.\nSau khi tìm hiểu CSDL, một số nhận xét được đưa ra:",
+    statements: [
+      {
+        text: "LANKHAM là bảng trung gian thể hiện mối liên hệ nhiều – nhiều giữa BENHNHAN và BACSI: một bệnh nhân có thể được nhiều bác sĩ khám và một bác sĩ có thể khám cho nhiều bệnh nhân.",
+        answer: true,
+        explain: "Đúng. Mỗi dòng LANKHAM nối một bệnh nhân với một bác sĩ; cùng một bệnh nhân hoặc bác sĩ có thể xuất hiện ở nhiều dòng.",
+      },
+      {
+        text: "Câu lệnh sau trả về họ tên bệnh nhân và họ tên bác sĩ chuyên khoa Nhi đã khám cho bệnh nhân đó:\nSELECT BENHNHAN.HoTen, BACSI.HoTenBS FROM LANKHAM INNER JOIN BENHNHAN ON LANKHAM.MaBN = BENHNHAN.MaBN INNER JOIN BACSI ON LANKHAM.MaBS = BACSI.MaBS WHERE BACSI.ChuyenKhoa = 'Nhi';",
+        answer: true,
+        explain: "Đúng. Hai phép nối đưa họ tên bệnh nhân và bác sĩ về cùng một dòng; WHERE giữ lại các lần khám của bác sĩ chuyên khoa Nhi.",
+      },
+      {
+        text: "Có thể xoá một bác sĩ khỏi bảng BACSI mà không cần quan tâm tới bảng LANKHAM, dù bác sĩ đó đã có các lần khám được ghi nhận.",
+        answer: false,
+        explain: "Sai. Các dòng LANKHAM còn tham chiếu MaBS của bác sĩ đó; xoá như vậy làm mất tính toàn vẹn tham chiếu (khoá ngoài trỏ tới dòng không còn tồn tại).",
+      },
+      {
+        text: "Muốn sắp xếp kết quả của truy vấn ở ý b) theo họ tên bệnh nhân tăng dần, thêm ORDER BY BENHNHAN.HoTen ASC vào cuối câu lệnh.",
+        answer: true,
+        explain: "Đúng. Mệnh đề ORDER BY đặt sau WHERE; từ khoá ASC sắp xếp tăng dần.",
+      },
+    ],
+  },
 ];
+
+// ───── Phân nhóm nguồn Câu Đúng/Sai CSDL dùng cho phòng thi thử (xem lib/thithu.ts) ─────
+// Nhóm "3 bảng": các câu có truy vấn liên kết (INNER JOIN) 3 bảng.
+const ID_TF_BA_BANG = ["csdl-tf-21", "csdl-tf-23", "csdl-tf-24", "csdl-tf-25", "csdl-tf-26"];
+export const CSDL_TF_BA_BANG: TFQuestion[] = CSDL_TF_THUC_HANH.filter((q) => ID_TF_BA_BANG.includes(q.id));
+// Nhóm "SQL khác": thực hành tạo bảng, truy vấn đơn bảng, phân quyền, nối 2 bảng…
+export const CSDL_TF_SQL_KHAC: TFQuestion[] = CSDL_TF_THUC_HANH.filter((q) => !ID_TF_BA_BANG.includes(q.id));
