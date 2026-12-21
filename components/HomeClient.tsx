@@ -209,7 +209,7 @@ export default function HomeClient({ counts }: { counts: Record<string, LessonCo
         </div>
 
         <footer className="mt-12 space-y-1.5 text-center font-mono text-xs text-ink-soft/55">
-          <p>Tổ Toán - Tin, trường THPT Na Rì, tỉnh Thái Nguyên</p>
+          <p>© Bản quyền thuộc về: Nông Chu Chuyền - Tổ Tự nhiên 1; Nguyễn Tiến Lượng - Tổ trưởng Tổ Văn phòng (Trường THPT Na Rì, tỉnh Thái Nguyên)</p>
           <p>
             Học liệu tương tác tự biên soạn bám sát Chương trình GDPT 2018 · Phục vụ dạy học phi thương mại, không lưu trữ nguyên văn SGK.
           </p>
