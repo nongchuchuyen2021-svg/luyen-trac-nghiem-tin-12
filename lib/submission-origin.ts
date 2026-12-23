@@ -4,6 +4,7 @@ export function dungMienNopBai(req: Request, env: Record<string, string | undefi
     new URL(req.url).host,
     req.headers.get("host")?.toLowerCase(),
     "luyen-trac-nghiem-tin-12.vercel.app",
+    "luyen-tin-12.vercel.app",
     "localhost:3000", "localhost:3001", "localhost:3002",
     "127.0.0.1:3000", "127.0.0.1:3001", "127.0.0.1:3002",
     env.VERCEL_URL, env.VERCEL_PROJECT_PRODUCTION_URL, env.VERCEL_BRANCH_URL,

@@ -99,6 +99,70 @@ const extra: LessonExtra = {
         },
       ],
     },
+    {
+      id: "b12-tf4",
+      context:
+        "Nhóm học sinh lớp 12 xây dựng biểu mẫu góp ý cho căn tin trường gồm ô chọn món ăn bằng <select>, ô nhập mật khẩu xác nhận bằng <input type=\"password\">, vùng viết nhận xét nhiều dòng bằng <textarea> và một nút xem lại bằng <input type=\"button\">.",
+      code: '<form action="gopy.php">\n  <label for="mon">Món ăn:</label>\n  <select id="mon" name="mon">\n    <option value="pho">Phở</option>\n    <option value="com">Cơm</option>\n  </select><br>\n  <label for="pin">Mã xác nhận:</label>\n  <input id="pin" type="password" name="pin"><br>\n  <label for="nx">Nhận xét:</label>\n  <textarea id="nx" name="nx" rows="4" cols="40">Góp ý của em</textarea><br>\n  <input type="button" value="Xem lại">\n</form>',
+      statements: [
+        {
+          text: "Phần tử <select> trong đoạn mã tạo danh sách thả xuống cho phép người dùng chọn một món ăn trong các thẻ <option>.",
+          answer: true,
+          explain:
+            "Thẻ <select> tạo danh sách thả xuống, mỗi cặp thẻ <option> bên trong định nghĩa một mục để người dùng chọn (Phở hoặc Cơm).",
+        },
+        {
+          text: "Cụm từ \"Góp ý của em\" đặt giữa cặp thẻ <textarea> và </textarea> sẽ hiển thị sẵn bên trong vùng nhập nhận xét.",
+          answer: true,
+          explain:
+            "Theo SGK, phần nội dung viết giữa <textarea> và </textarea> được hiển thị sẵn trong vùng nhập văn bản; nếu để trống thì vùng nhập là vùng trắng.",
+        },
+        {
+          text: "Nút <input type=\"button\" value=\"Xem lại\"> có chức năng tự động gửi toàn bộ dữ liệu biểu mẫu lên tệp gopy.php giống như type=\"submit\".",
+          answer: false,
+          explain:
+            "type=\"button\" chỉ tạo một nút bấm thông thường, không tự động gửi dữ liệu biểu mẫu lên máy chủ. Muốn gửi form tới đường dẫn trong action phải dùng type=\"submit\".",
+        },
+        {
+          text: "Ô nhập <input type=\"password\"> chỉ cho phép gõ chữ số để tạo mã bảo mật, không thể nhập chữ cái hay kí tự đặc biệt.",
+          answer: false,
+          explain:
+            "type=\"password\" vẫn cho phép nhập văn bản gồm chữ cái, chữ số và kí tự đặc biệt, nhưng các kí tự được che đi để giữ bí mật thông tin.",
+        },
+      ],
+    },
+    {
+      id: "b12-tf5",
+      context:
+        "Bạn An thiết kế biểu mẫu đăng kí tham gia câu lạc bộ Tin học với thuộc tính action=\"dangki.php\" trên thẻ <form>. An thắc mắc về vai trò của thuộc tính name trên thẻ <input>, cách hoạt động của hai ô radio khi đặt khác name và liệu phần mã xử lí dữ liệu lưu trên máy chủ có thuộc HTML hay không.",
+      code: '<form action="dangki.php">\n  <label for="ten">Họ tên:</label>\n  <input id="ten" type="text" name="hoten"><br>\n  <input type="radio" name="ca1" value="Sang"> Sáng\n  <input type="radio" name="ca2" value="Chieu"> Chiều<br>\n  <input type="submit" value="Đăng kí">\n</form>',
+      statements: [
+        {
+          text: "Khi người dùng nhấn nút <input type=\"submit\" value=\"Đăng kí\">, trình duyệt gửi dữ liệu biểu mẫu tới đường dẫn ghi trong thuộc tính action của thẻ <form>.",
+          answer: true,
+          explain:
+            "Nút type=\"submit\" dùng để gửi thông tin đến máy chủ; trình duyệt sẽ gọi tới đường dẫn chỉ định ở thuộc tính action (ở đây là dangki.php).",
+        },
+        {
+          text: "Thuộc tính name trên phần tử <input> được dùng để tham chiếu tới dữ liệu người dùng đã nhập khi xử lí tính toán hoặc gửi về máy chủ.",
+          answer: true,
+          explain:
+            "Theo SGK, thuộc tính name của thẻ <input> dùng trong quá trình xử lí để định danh và tham chiếu tới dữ liệu đã nhập khi gửi đi.",
+        },
+        {
+          text: "Trong đoạn mã trên, vì hai ô radio có name khác nhau (ca1 và ca2) nên người dùng vẫn chỉ chọn được đúng một buổi học duy nhất.",
+          answer: false,
+          explain:
+            "Hai ô radio chỉ loại trừ nhau khi đặt cùng giá trị name. Vì đặt khác name (ca1 và ca2), người dùng có thể tích chọn cả Sáng lẫn Chiều cùng lúc.",
+        },
+        {
+          text: "Ứng dụng hoặc đoạn script tiếp nhận và xử lí dữ liệu biểu mẫu tại tệp dangki.php thuộc phạm vi của ngôn ngữ HTML.",
+          answer: false,
+          explain:
+            "Một biểu mẫu web đầy đủ có hai thành phần: biểu mẫu hiển thị (HTML) và ứng dụng/script xử lí dữ liệu trên máy chủ — thành phần xử lí này không thuộc phạm vi HTML.",
+        },
+      ],
+    },
   ],
   essay: [
     {

@@ -98,6 +98,70 @@ const extra: LessonExtra = {
         },
       ],
     },
+    {
+      id: "b13-tf4",
+      context:
+        "Trang web bài báo của lớp sử dụng CSS trong đặt ở phần <head> để định dạng chung cho tiêu đề <h1> và đoạn văn <p>. Riêng tiêu đề cuối bài được gắn thêm CSS nội tuyến màu xanh lục ngay trong thẻ <h1>.",
+      code: '<style>\n  h1 {\n    color: red;\n    border: 2px solid blue;\n  }\n  p { text-indent: 15px; color: blue; }\n</style>\n<h1>Bản tin học đường</h1>\n<h1 style="color: green;">Góc sáng tạo</h1>',
+      statements: [
+        {
+          text: "CSS là công cụ định dạng sử dụng ngôn ngữ mô tả riêng, độc lập với ngôn ngữ HTML.",
+          answer: true,
+          explain:
+            "SGK nêu rõ CSS có ngôn ngữ mô tả riêng độc lập với HTML; việc đặt mã CSS trong thẻ <style> ở tệp HTML chỉ là một cách thiết lập nơi đặt.",
+        },
+        {
+          text: "Quy định border: 2px solid blue; tạo khung viền nét liền màu xanh dày 2 pixel bao quanh các thẻ <h1>.",
+          answer: true,
+          explain:
+            "Thuộc tính border gồm 3 thông số: độ dày 2px, kiểu nét liền (solid) và màu xanh dương (blue) áp dụng cho bộ chọn h1.",
+        },
+        {
+          text: "Tiêu đề \"Góc sáng tạo\" sẽ hiển thị chữ màu đỏ vì CSS trong thẻ <style> luôn có mức ưu tiên cao hơn CSS nội tuyến.",
+          answer: false,
+          explain:
+            "Ngược lại, CSS nội tuyến (thuộc tính style đặt trực tiếp trên thẻ) có mức ưu tiên cao hơn CSS trong, nên tiêu đề \"Góc sáng tạo\" hiển thị chữ màu xanh lục.",
+        },
+        {
+          text: "Các quy định bên trong cặp dấu ngoặc nhọn { } bắt buộc phải viết trên cùng một dòng duy nhất thì trình duyệt mới áp dụng được.",
+          answer: false,
+          explain:
+            "Các quy định CSS có thể viết trên cùng một dòng hoặc xuống nhiều dòng cho dễ đọc, miễn là mỗi quy định kết thúc bằng dấu chấm phẩy (;).",
+        },
+      ],
+    },
+    {
+      id: "b13-tf5",
+      context:
+        "Nhóm học sinh lớp 12 chuẩn bị bài thuyết trình giới thiệu vai trò, lịch sử phát triển và cách kết nối CSS theo SGK Tin học 12. Các bạn đưa ra bốn nhận định sau để thảo luận trước lớp.",
+      code: "",
+      statements: [
+        {
+          text: "Vai trò lớn nhất của CSS là tách biệt việc nhập nội dung bằng HTML và việc định dạng trang web thành hai công việc độc lập.",
+          answer: true,
+          explain:
+            "Tách nội dung khỏi định dạng giúp giảm nhẹ công việc nhập nội dung, tăng tính chuyên nghiệp và đảm bảo giao diện thống nhất cho website.",
+        },
+        {
+          text: "Ý tưởng của CSS do kĩ sư người Na Uy Håkon Wium Lie đề xuất vào năm 1994 khi làm việc cùng Tim Berners-Lee tại viện hạt nhân CERN.",
+          answer: true,
+          explain:
+            "Theo hộp tư liệu lịch sử SGK Tin học 12, Håkon Wium Lie đưa ra ý tưởng CSS năm 1994 tại CERN và phiên bản CSS1 chính thức ra đời năm 1996.",
+        },
+        {
+          text: "Từ phiên bản CSS3 trở đi, toàn bộ chuẩn CSS đã được gộp thành một khối cố định duy nhất và không còn phát triển thêm tính năng mới.",
+          answer: false,
+          explain:
+            "Từ bản CSS3 trở đi, CSS được phát triển theo từng gói riêng biệt (module); hiện nay các gói CSS3 vẫn tiếp tục hoàn thiện cùng một số chuẩn CSS4, CSS5.",
+        },
+        {
+          text: "Khi kết nối tệp CSS ngoài bằng lệnh @import, ta phải viết trực tiếp lệnh này trong phần <body> thay vì trong thẻ <style> ở phần <head>.",
+          answer: false,
+          explain:
+            "Cách 2 để kết nối CSS ngoài là đặt lệnh @import \"tên_tệp.css\"; bên trong phần tử <style> nằm ở phần <head> của tệp HTML.",
+        },
+      ],
+    },
   ],
   essay: [
     {

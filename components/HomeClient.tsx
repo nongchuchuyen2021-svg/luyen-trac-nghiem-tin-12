@@ -86,8 +86,22 @@ export default function HomeClient({ counts }: { counts: Record<string, LessonCo
             Vào thi →
           </span>
         </Link>
+        <Link href="/kiem-tra/thuong-xuyen-3" className="mt-4 flex items-center justify-between gap-4 rounded-2xl border-2 border-coral/40 bg-gradient-to-r from-coral/10 via-sea/10 to-leaf/10 p-5 shadow-card transition hover:-translate-y-0.5 sm:p-6">
+          <div>
+            <div className="flex flex-wrap items-center gap-2">
+              <p className="font-display text-lg font-bold text-ink">📝 Kiểm tra thường xuyên 3 — Bài 12–13</p>
+              <span className="rounded-full bg-coral/20 px-2 py-0.5 font-mono text-[11px] font-bold text-coral">
+                MỚI
+              </span>
+            </div>
+            <p className="mt-1 text-sm text-ink-soft">
+              12 TNKQ (7,0đ) + 3 Đúng/Sai (3,0đ) · 15 phút · Chống chuyển tab · Lưu điểm Google Sheets
+            </p>
+          </div>
+          <span className="shrink-0 rounded-full bg-gradient-to-r from-coral to-sea px-4 py-2 text-sm font-bold text-white shadow">Làm bài →</span>
+        </Link>
         <Link href="/kiem-tra/thuong-xuyen-2" className="mt-4 flex items-center justify-between gap-4 rounded-2xl border-2 border-sea/30 bg-gradient-to-r from-sea/10 to-coral/10 p-5 shadow-card transition hover:-translate-y-0.5 sm:p-6">
-          <div><p className="font-display text-lg font-bold text-ink">📝 Kiểm tra thường xuyên 2 — Bài 1–6</p><p className="mt-1 text-sm text-ink-soft">15 câu · Tối đa 16 phút · Mở hằng ngày 7:10–10:30 · Lưu điểm Google Sheets</p></div>
+          <div><p className="font-display text-lg font-bold text-ink">📝 Kiểm tra thường xuyên 2 — Bài 7–11</p><p className="mt-1 text-sm text-ink-soft">16 TNKQ + 2 Đúng/Sai · Tối đa 15 phút · Đang mở làm bài · Lưu điểm Google Sheets</p></div>
           <span className="shrink-0 rounded-full bg-sea px-4 py-2 text-sm font-medium text-white">Làm bài →</span>
         </Link>
 

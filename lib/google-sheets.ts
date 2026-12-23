@@ -1,4 +1,5 @@
 import { TX2_TAB, TX2_HEADERS } from "./tx2-config";
+import { TX3_TAB, TX3_HEADERS } from "./tx3-config";
 import crypto from "node:crypto";
 
 // Ghi một dòng vào Google Sheets từ phía máy chủ.
@@ -128,23 +129,30 @@ export async function themDong(dong: (string | number)[], duLieuGoc?: Record<str
   throw new Error("Chưa cấu hình biến môi trường Google Sheets");
 }
 
-let tx2Ready: { sheetId: string; promise: Promise<void> } | null = null;
-/** TX2 dùng tab thang điểm 10; các lượt luyện tập vẫn ghi như trước. */
-export async function themDongTx2(row: (string | number)[], duLieuGoc?: Record<string, unknown>): Promise<void> {
+const txReady = new Map<string, Promise<void>>();
+
+async function themDongTxTheoTab(
+  tab: string,
+  tabHeaders: readonly string[],
+  row: (string | number)[],
+  duLieuGoc?: Record<string, unknown>
+): Promise<void> {
   const appsScriptUrl = layCauHinhAppsScript();
   if (appsScriptUrl && process.env.GOOGLE_SHEET_ID !== "mock-sheet") {
-    const payload = duLieuGoc ?? {
-      thoiGian: row[0],
-      hoTen: row[1],
-      lop: row[2],
-      baiId: row[3],
-      tenBai: row[4],
-      dang: row[5],
-      diem: row[6],
-      soCauDung: row[7],
-      tongSoCau: row[8],
-      tab: TX2_TAB,
-    };
+    const payload = duLieuGoc
+      ? { ...duLieuGoc, tab }
+      : {
+          thoiGian: row[0],
+          hoTen: row[1],
+          lop: row[2],
+          baiId: row[3],
+          tenBai: row[4],
+          dang: row[5],
+          diem: row[6],
+          soCauDung: row[7],
+          tongSoCau: row[8],
+          tab,
+        };
     const res = await fetch(appsScriptUrl, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -169,31 +177,59 @@ export async function themDongTx2(row: (string | number)[], duLieuGoc?: Record<s
     const initTab = async () => {
       const metaUrl = base + "?fields=sheets(properties(title))";
       const metadata = await request(metaUrl);
-      if (!metadata.sheets?.some((sheet: { properties?: { title?: string } }) => sheet.properties?.title === TX2_TAB)) {
-        const created = await fetch(base + ":batchUpdate", { method: "POST", headers, body: JSON.stringify({ requests: [{ addSheet: { properties: { title: TX2_TAB, gridProperties: { frozenRowCount: 1 } } } }] }) });
+      if (!metadata.sheets?.some((sheet: { properties?: { title?: string } }) => sheet.properties?.title === tab)) {
+        const created = await fetch(base + ":batchUpdate", {
+          method: "POST",
+          headers,
+          body: JSON.stringify({
+            requests: [{ addSheet: { properties: { title: tab, gridProperties: { frozenRowCount: 1 } } } }],
+          }),
+        });
         if (!created.ok) {
           // Hai học sinh đầu tiên có thể cùng tạo tab; chỉ bỏ qua nếu đã có tab.
-          if (created.status !== 400 && created.status !== 409) throw new Error("Tạo tab TX2 HTTP " + created.status);
+          if (created.status !== 400 && created.status !== 409) throw new Error(`Tạo tab ${tab} HTTP ${created.status}`);
           const refreshed = await request(metaUrl);
-          if (!refreshed.sheets?.some((sheet: { properties?: { title?: string } }) => sheet.properties?.title === TX2_TAB)) throw new Error("Không tạo được tab TX2");
+          if (!refreshed.sheets?.some((sheet: { properties?: { title?: string } }) => sheet.properties?.title === tab)) {
+            throw new Error(`Không tạo được tab ${tab}`);
+          }
         }
       }
-      const headerUrl = base + "/values/" + encodeURIComponent("'" + TX2_TAB + "'!A1:I1");
+      const headerUrl = base + "/values/" + encodeURIComponent("'" + tab + "'!A1:I1");
       const current = await request(headerUrl);
       if (!current.values?.[0]?.some((value: unknown) => String(value ?? "").trim())) {
-        await request(headerUrl + "?valueInputOption=RAW", { method: "PUT", body: JSON.stringify({ values: [TX2_HEADERS] }) });
-      } else if (JSON.stringify(current.values[0]) !== JSON.stringify(TX2_HEADERS)) {
-        throw new Error("Tab TX2 có tiêu đề khác cấu trúc điểm /10; cần giáo viên kiểm tra trước khi ghi");
+        await request(headerUrl + "?valueInputOption=RAW", {
+          method: "PUT",
+          body: JSON.stringify({ values: [tabHeaders] }),
+        });
+      } else if (JSON.stringify(current.values[0]) !== JSON.stringify(tabHeaders)) {
+        throw new Error(`Tab ${tab} có tiêu đề khác cấu trúc điểm /10; cần giáo viên kiểm tra trước khi ghi`);
       }
     };
-    if (!tx2Ready || tx2Ready.sheetId !== env.sheetId) tx2Ready = { sheetId: env.sheetId, promise: initTab() };
+    const cacheKey = `${env.sheetId}:${tab}`;
+    if (!txReady.has(cacheKey)) txReady.set(cacheKey, initTab());
     try {
-      await tx2Ready.promise;
-      const result = await request(base + "/values/" + encodeURIComponent("'" + TX2_TAB + "'!A:I") + ":append?valueInputOption=USER_ENTERED&insertDataOption=INSERT_ROWS", { method: "POST", body: JSON.stringify({ values: [row] }) });
-      if (result.updates?.updatedRows !== 1) throw new Error("Google Sheets chưa xác nhận ghi một dòng kết quả TX2");
-    } catch (e) { tx2Ready = null; throw e; }
+      await txReady.get(cacheKey);
+      const result = await request(
+        base + "/values/" + encodeURIComponent("'" + tab + "'!A:I") + ":append?valueInputOption=USER_ENTERED&insertDataOption=INSERT_ROWS",
+        { method: "POST", body: JSON.stringify({ values: [row] }) }
+      );
+      if (result.updates?.updatedRows !== 1) throw new Error(`Google Sheets chưa xác nhận ghi một dòng kết quả ${tab}`);
+    } catch (e) {
+      txReady.delete(cacheKey);
+      throw e;
+    }
     return;
   }
 
   throw new Error("Chưa cấu hình biến môi trường Google Sheets");
+}
+
+/** TX2 dùng tab thang điểm 10; các lượt luyện tập vẫn ghi như trước. */
+export async function themDongTx2(row: (string | number)[], duLieuGoc?: Record<string, unknown>): Promise<void> {
+  return themDongTxTheoTab(TX2_TAB, TX2_HEADERS, row, duLieuGoc);
+}
+
+/** TX3 dùng tab TX3 riêng với thang điểm 10. */
+export async function themDongTx3(row: (string | number)[], duLieuGoc?: Record<string, unknown>): Promise<void> {
+  return themDongTxTheoTab(TX3_TAB, TX3_HEADERS, row, duLieuGoc);
 }

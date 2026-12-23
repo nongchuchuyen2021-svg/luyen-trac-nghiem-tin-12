@@ -16,6 +16,7 @@ import type { Question } from "@/lib/types";
 const questions: Question[] = [
   {
     id: "b12-01",
+    difficulty: "nhan-biet",
     q: "Biểu mẫu web (form) trong HTML dùng để làm gì?",
     options: [
       "Thu thập dữ liệu từ người dùng để xử lý tại chỗ hoặc gửi về máy chủ",
@@ -29,6 +30,7 @@ const questions: Question[] = [
   },
   {
     id: "b12-02",
+    difficulty: "thong-hieu",
     q: "Biểu mẫu web đầy đủ gồm mấy thành phần? Thành phần nào thuộc phạm vi HTML?",
     options: [
       "Hai thành phần: biểu mẫu hiển thị trên web (HTML) và ứng dụng/script xử lí dữ liệu (không thuộc HTML)",
@@ -42,6 +44,7 @@ const questions: Question[] = [
   },
   {
     id: "b12-03",
+    difficulty: "nhan-biet",
     q: "Thẻ nào bao ngoài toàn bộ biểu mẫu HTML?",
     options: [
       "Cặp thẻ <form>…</form> bao ngoài tất cả các phần tử của biểu mẫu",
@@ -55,6 +58,7 @@ const questions: Question[] = [
   },
   {
     id: "b12-04",
+    difficulty: "nhan-biet",
     q: "Phần tử <label> trong biểu mẫu HTML có tác dụng gì?",
     options: [
       "Định nghĩa nhãn cho input; khi nhấn vào nhãn, con trỏ chuột được đưa vào vùng input tương ứng",
@@ -68,6 +72,7 @@ const questions: Question[] = [
   },
   {
     id: "b12-05",
+    difficulty: "nhan-biet",
     q: "Thuộc tính for trong thẻ <label> có tác dụng gì?",
     options: [
       "Liên kết nhãn với phần tử input có id trùng với giá trị của for",
@@ -81,6 +86,7 @@ const questions: Question[] = [
   },
   {
     id: "b12-06",
+    difficulty: "nhan-biet",
     q: "Phần tử <input> trong biểu mẫu HTML có đặc điểm gì đáng chú ý?",
     options: [
       "Là thẻ đơn (không có thẻ kết thúc); thuộc tính type xác định loại dữ liệu nhập",
@@ -94,6 +100,7 @@ const questions: Question[] = [
   },
   {
     id: "b12-07",
+    difficulty: "thong-hieu",
     q: "Điểm khác biệt giữa type=\"radio\" và type=\"checkbox\" là gì?",
     options: [
       "radio chỉ cho chọn một giá trị duy nhất trong nhóm cùng name; checkbox cho chọn có hoặc không độc lập",
@@ -107,6 +114,7 @@ const questions: Question[] = [
   },
   {
     id: "b12-08",
+    difficulty: "thong-hieu",
     q: "Thuộc tính name trong phần tử <input> có tác dụng gì?",
     options: [
       "Dùng khi xử lí: tên_input được sử dụng để tham chiếu tới dữ liệu đã nhập khi tính toán hay gửi tới máy chủ",
@@ -120,6 +128,7 @@ const questions: Question[] = [
   },
   {
     id: "b12-09",
+    difficulty: "thong-hieu",
     q: "Để tạo nút gửi thông tin trong biểu mẫu HTML, dùng cú pháp nào?",
     options: [
       '<input type="submit" value="Gửi thông tin">',
@@ -133,6 +142,7 @@ const questions: Question[] = [
   },
   {
     id: "b12-10",
+    difficulty: "nhan-biet",
     q: "Phần tử <select> trong biểu mẫu HTML có tác dụng gì?",
     options: [
       "Cho phép người dùng chọn một trong các lựa chọn trong danh sách thả xuống",
@@ -146,6 +156,7 @@ const questions: Question[] = [
   },
   {
     id: "b12-11",
+    difficulty: "thong-hieu",
     q: "Phần tử <textarea> khác <input type=\"text\"> ở điểm nào?",
     options: [
       "<textarea> xác định vùng nhập văn bản nhiều dòng nhiều cột; <input type=\"text\"> chỉ nhập một dòng ngắn",
@@ -159,6 +170,7 @@ const questions: Question[] = [
   },
   {
     id: "b12-12",
+    difficulty: "nhan-biet",
     q: "Phần tử <fieldset> trong biểu mẫu HTML có tác dụng gì?",
     options: [
       "Nhóm các phần tử có liên quan bằng cách vẽ khung hình chữ nhật bao quanh chúng",
@@ -172,6 +184,7 @@ const questions: Question[] = [
   },
   {
     id: "b12-13",
+    difficulty: "thong-hieu",
     q: "Để liên kết phần tử <label> với phần tử <input>, cần thiết lập điều kiện gì?",
     options: [
       "Giá trị thuộc tính for của <label> phải trùng với giá trị thuộc tính id của <input>",
@@ -185,6 +198,7 @@ const questions: Question[] = [
   },
   {
     id: "b12-14",
+    difficulty: "thong-hieu",
     q: "Tại sao phần tử <input> chỉ dùng để nhập dữ liệu nhưng muốn có thông tin về nội dung nhập phải tạo kèm <label>?",
     options: [
       "Vì phần tử input chỉ tạo ô nhập liệu — không tự hiển thị hướng dẫn; label mới cung cấp tên/nhãn mô tả",
@@ -198,6 +212,7 @@ const questions: Question[] = [
   },
   {
     id: "b12-15",
+    difficulty: "van-dung",
     q: "Để tạo biểu mẫu đăng kí thi tốt nghiệp có trường Giới tính (Nam/Nữ chọn một), dùng loại input nào?",
     options: [
       'type="radio" — chọn đúng một trong nhóm phần tử cùng name',
@@ -211,6 +226,7 @@ const questions: Question[] = [
   },
   {
     id: "b12-16",
+    difficulty: "van-dung",
     q: "Đoạn mã dưới đây tạo ra phần tử nào trong biểu mẫu?",
     code: '<select id="lop" name="lop">\n  <option value="10">10</option>\n  <option value="11">11</option>\n  <option value="12">12</option>\n</select>',
     options: [
@@ -222,6 +238,64 @@ const questions: Question[] = [
     answer: 0,
     explain:
       "Thẻ <select> tạo ra danh sách thả xuống. Mỗi thẻ <option> định nghĩa một lựa chọn trong danh sách: giá trị thuộc tính value là dữ liệu được gửi đi, còn nội dung giữa cặp thẻ là văn bản hiển thị cho người dùng thấy.",
+  },
+  {
+    id: "b12-17",
+    difficulty: "van-dung",
+    q: "Khi thiết kế biểu mẫu đăng nhập tài khoản học sinh, em cần tạo ô nhập mật khẩu sao cho kí tự gõ vào được che đi. Em nên chọn thẻ nào?",
+    options: [
+      '<input id="mk" type="password" name="mk">',
+      '<input id="mk" type="text" name="mk">',
+      '<input id="mk" type="hidden" name="mk">',
+      '<input id="mk" type="number" name="mk">',
+    ],
+    answer: 0,
+    explain:
+      "Thuộc tính type=\"password\" tạo trường nhập văn bản nhưng tự động che kín kí tự (dấu chấm hoặc dấu sao) để bảo mật khi người dùng nhập mật khẩu. type=\"text\" hiển thị chữ rõ ràng, type=\"number\" chỉ nhập số và không che, còn type=\"hidden\" ẩn hẳn ô nhập trên trang.",
+  },
+  {
+    id: "b12-18",
+    difficulty: "van-dung",
+    q: "Trong đoạn mã chọn giới tính dưới đây, lỗi nào xảy ra khi người dùng nháy chọn lần lượt cả hai ô Nam và Nữ?",
+    code: '<input type="radio" name="gt1" value="Nam"> Nam\n<input type="radio" name="gt2" value="Nu"> Nữ',
+    options: [
+      "Người dùng có thể chọn đồng thời cả Nam và Nữ vì hai ô radio khác giá trị name",
+      "Trình duyệt báo lỗi cú pháp và không hiển thị hai ô chọn trên biểu mẫu",
+      "Ô thứ hai tự động khoá lại và người dùng chỉ chọn được giá trị Nam",
+      "Hai ô radio tự đổi sang dạng ô vuông checkbox khi hiển thị lên trang",
+    ],
+    answer: 0,
+    explain:
+      "Các ô radio chỉ loại trừ lẫn nhau khi có cùng giá trị thuộc tính name. Ở đây một ô có name=\"gt1\" và ô kia có name=\"gt2\", nên chúng tạo thành hai nhóm riêng biệt và người dùng tích được cả hai. Cần sửa cả hai về cùng name=\"gt\".",
+  },
+  {
+    id: "b12-19",
+    difficulty: "van-dung",
+    q: "Đoạn mã dưới đây hiển thị thành phần nào khi trang web vừa được trình duyệt mở?",
+    code: '<textarea id="gy" name="gy" rows="4" cols="35">Nhập góp ý</textarea>',
+    options: [
+      "Vùng nhập văn bản gồm 4 dòng, 35 cột và có hiển thị sẵn dòng chữ Nhập góp ý",
+      "Ô nhập văn bản một dòng có chiều dài 35 kí tự kèm nhãn bên trái là Nhập góp ý",
+      "Vùng nhập văn bản trắng gồm 4 dòng, 35 cột và nhãn phía ngoài là Nhập góp ý",
+      "Danh sách thả xuống chứa 4 dòng, mỗi dòng hiển thị sẵn cụm từ Nhập góp ý",
+    ],
+    answer: 0,
+    explain:
+      "Thẻ <textarea> xác định vùng nhập nhiều dòng, nhiều cột theo hai thuộc tính rows=\"4\" (4 dòng) và cols=\"35\" (35 cột). Nội dung đặt giữa cặp thẻ <textarea>...</textarea> sẽ được hiển thị sẵn bên trong vùng nhập; nếu để trống thì vùng nhập là vùng trắng.",
+  },
+  {
+    id: "b12-20",
+    difficulty: "van-dung",
+    q: "Biểu mẫu nộp hồ sơ trực tuyến cần có một ô để học sinh chọn ảnh thẻ tải lên máy chủ và một ô chọn ngày sinh theo lịch. Cặp giá trị type nào phù hợp nhất?",
+    options: [
+      'Dùng type="file" cho ảnh thẻ và type="date" cho ngày sinh',
+      'Dùng type="submit" cho ảnh thẻ và type="text" cho ngày sinh',
+      'Dùng type="button" cho ảnh thẻ và type="number" cho ngày sinh',
+      'Dùng type="file" cho ảnh thẻ và type="number" cho ngày sinh',
+    ],
+    answer: 0,
+    explain:
+      "type=\"file\" tạo nút để người dùng chọn tệp từ máy tính và tải lên máy chủ (phù hợp với ảnh thẻ), còn type=\"date\" hiển thị ô chọn ngày theo lịch giúp nhập ngày sinh đúng định dạng. type=\"submit\" chỉ gửi form, type=\"button\" là nút bấm thường, type=\"number\" chỉ nhận số.",
   },
 ];
 

@@ -4,6 +4,7 @@ import type { Question } from "@/lib/types";
 const questions: Question[] = [
   {
     id: "b13-01",
+    difficulty: "nhan-biet",
     q: "Cấu trúc tổng quát của một mẫu định dạng CSS bao gồm những phần nào?",
     options: [
       "Gồm hai phần: bộ chọn (selector) và vùng mô tả (chứa các quy định định dạng nằm trong cặp ngoặc nhọn {})",
@@ -17,6 +18,7 @@ const questions: Question[] = [
   },
   {
     id: "b13-02",
+    difficulty: "nhan-biet",
     q: "Trong vùng mô tả của một mẫu định dạng CSS, mỗi quy định (luật) được viết theo cấu trúc nào?",
     options: [
       "thuộc tính: giá trị; (ví dụ: color: red;)",
@@ -30,6 +32,7 @@ const questions: Question[] = [
   },
   {
     id: "b13-03",
+    difficulty: "thong-hieu",
     q: "Để áp dụng cùng một định dạng CSS cho đồng thời nhiều thẻ khác nhau (ví dụ: h1, h2, h3), ta viết bộ chọn như thế nào?",
     options: [
       "Viết tên các thẻ cách nhau bởi dấu phẩy: h1, h2, h3 { ... }",
@@ -43,6 +46,7 @@ const questions: Question[] = [
   },
   {
     id: "b13-04",
+    difficulty: "nhan-biet",
     q: "CSS trong (internal CSS) là gì và được đặt ở vị trí nào trong mã HTML?",
     options: [
       "Đưa toàn bộ mẫu định dạng vào bên trong thẻ <style> và đặt trong phần tử head của tệp HTML",
@@ -56,6 +60,7 @@ const questions: Question[] = [
   },
   {
     id: "b13-05",
+    difficulty: "nhan-biet",
     q: "Để sử dụng CSS ngoài (external CSS), cách đầu tiên và phổ biến nhất là dùng thẻ nào để kết nối?",
     options: [
       'Thẻ <link> đặt trong phần head, ví dụ: <link href="styles.css" rel="stylesheet" type="text/css">',
@@ -69,6 +74,7 @@ const questions: Question[] = [
   },
   {
     id: "b13-06",
+    difficulty: "nhan-biet",
     q: "Cách thứ hai để kết nối tệp CSS ngoài (external CSS) vào trang web HTML là gì?",
     options: [
       'Sử dụng lệnh @import đặt trong phần tử <style> và nằm trong phần head của trang web',
@@ -82,6 +88,7 @@ const questions: Question[] = [
   },
   {
     id: "b13-07",
+    difficulty: "thong-hieu",
     q: "CSS nội tuyến (inline CSS) được thiết lập như thế nào?",
     options: [
       "Định dạng trực tiếp bên trong thẻ của phần tử HTML bằng cách chỉ ra các thuộc tính và giá trị qua thuộc tính style",
@@ -95,6 +102,7 @@ const questions: Question[] = [
   },
   {
     id: "b13-08",
+    difficulty: "thong-hieu",
     q: "Vai trò quan trọng nhất của CSS đối với thiết kế trang web là gì?",
     options: [
       "Giúp tách biệt việc nhập nội dung bằng HTML và việc định dạng thành hai công việc độc lập",
@@ -108,6 +116,7 @@ const questions: Question[] = [
   },
   {
     id: "b13-09",
+    difficulty: "nhan-biet",
     q: "Ý tưởng của CSS do kĩ sư nào đề xuất và thiết lập vào năm 1994?",
     options: [
       "Håkon Wium Lie, kĩ sư người Na Uy, khi làm việc với Tim Berners-Lee tại viện hạt nhân CERN",
@@ -121,6 +130,7 @@ const questions: Question[] = [
   },
   {
     id: "b13-10",
+    difficulty: "thong-hieu",
     q: "Lợi ích của việc thiết lập CSS bằng một tệp CSS ngoài (external CSS) là gì?",
     options: [
       "Có thể định dạng một lần và áp dụng thống nhất cho nhiều trang web, thậm chí cả một website",
@@ -134,6 +144,7 @@ const questions: Question[] = [
   },
   {
     id: "b13-11",
+    difficulty: "nhan-biet",
     q: "Dấu hiệu nào trong tệp CSS chỉ ra rằng đó là một dòng chú thích?",
     options: [
       "Nội dung chú thích được đặt giữa hai kí hiệu /* và */",
@@ -147,6 +158,7 @@ const questions: Question[] = [
   },
   {
     id: "b13-12",
+    difficulty: "thong-hieu",
     q: "Việc sử dụng CSS trong (đặt tại thẻ <style> ở head) có ưu điểm gì so với thiết lập thuộc tính cho từng thẻ HTML (không dùng CSS)?",
     options: [
       "Chỉ cần viết mẫu định dạng một lần, các định dạng sẽ được áp dụng cho tất cả các phần tử tương ứng trong trang",
@@ -160,6 +172,7 @@ const questions: Question[] = [
   },
   {
     id: "b13-13",
+    difficulty: "thong-hieu",
     q: "Từ bản CSS3 trở đi, CSS được phát triển theo hướng nào?",
     options: [
       "Được phát triển theo từng gói riêng biệt (module) và hiện nay các gói của CSS3 vẫn đang được phát triển, hoàn thiện",
@@ -173,6 +186,7 @@ const questions: Question[] = [
   },
   {
     id: "b13-14",
+    difficulty: "nhan-biet",
     q: "Tổ chức nào hiện tại chịu trách nhiệm phát triển các chuẩn của HTML và CSS?",
     options: [
       "Tổ chức World Wide Web Consortium (W3C), có địa chỉ tại https://www.w3.org/",
@@ -183,6 +197,93 @@ const questions: Question[] = [
     answer: 0,
     explain:
       "Hiện tại hiệp hội chịu trách nhiệm phát triển các chuẩn của HTML, CSS và các công nghệ có liên quan là tổ chức World Wide Web Consortium (W3C), có địa chỉ tại https://www.w3.org/.",
+  },
+  {
+    id: "b13-15",
+    difficulty: "van-dung",
+    q: "Với đoạn mã CSS dưới đây, giả sử trang web có các thẻ <h1>, <h2>, <h3> và <p>, kết quả hiển thị nào đúng?",
+    code: "<style>\n  h1, h2 { color: red; }\n  p { text-indent: 15px; }\n</style>",
+    options: [
+      "Thẻ h1, h2 có chữ màu đỏ; thẻ p thụt đầu dòng 15px; thẻ h3 giữ mặc định",
+      "Cả ba thẻ h1, h2, h3 đều có chữ màu đỏ; thẻ p được căn lề giữa 15px",
+      "Thẻ h1 chữ đỏ, thẻ h2 giữ mặc định; thẻ p thụt đầu dòng 15px",
+      "Tất cả văn bản trong thẻ body đều chữ đỏ và thụt đầu dòng 15px",
+    ],
+    answer: 0,
+    explain:
+      "Bộ chọn h1, h2 áp dụng color: red cho cả thẻ h1 và h2; thẻ h3 không có trong bộ chọn nên giữ định dạng mặc định. Bộ chọn p áp dụng text-indent: 15px (thụt dòng đầu 15 pixel, không phải căn giữa) cho các đoạn văn.",
+  },
+  {
+    id: "b13-16",
+    difficulty: "van-dung",
+    q: "Website của câu lạc bộ có 12 trang HTML dùng chung kiểu tiêu đề. Để sau này đổi màu tiêu đề cả 12 trang chỉ bằng một lần chỉnh sửa, em nên chọn cách nào?",
+    options: [
+      "Viết CSS ngoài trong một tệp .css riêng rồi kết nối vào phần head của cả 12 trang",
+      "Viết CSS trong bằng thẻ <style> ở phần head của từng trang trong 12 trang HTML",
+      "Viết CSS nội tuyến qua thuộc tính style ngay trên từng thẻ tiêu đề của 12 trang",
+      "Viết CSS ngoài trong tệp .css riêng nhưng không cần kết nối thẻ link vào trang",
+    ],
+    answer: 0,
+    explain:
+      "CSS ngoài cho phép viết định dạng một lần trong tệp .css riêng rồi kết nối vào cả 12 trang qua thẻ <link> (hoặc @import). Khi đổi màu chỉ cần sửa đúng 1 tệp .css là cả website cập nhật đồng bộ. CSS trong hay nội tuyến đều phải sửa lặp lại trên từng trang.",
+  },
+  {
+    id: "b13-17",
+    difficulty: "van-dung",
+    q: "Trong đoạn mã dưới đây, màu chữ của hai tiêu đề <h1> lần lượt hiển thị như thế nào?",
+    code: '<style>\n  h1 { color: red; }\n</style>\n<h1>Tin 12</h1>\n<h1 style="color: green;">CSS</h1>',
+    options: [
+      "Tiêu đề Tin 12 màu đỏ; tiêu đề CSS màu xanh lục vì CSS nội tuyến ưu tiên hơn",
+      "Cả hai tiêu đề đều màu đỏ vì CSS trong thẻ style ghi đè lên CSS nội tuyến",
+      "Cả hai tiêu đề đều màu xanh lục vì khai báo màu ở sau áp dụng cho cả trang",
+      "Tiêu đề Tin 12 giữ màu đen; tiêu đề CSS màu xanh lục do mẫu CSS trong bị lỗi",
+    ],
+    answer: 0,
+    explain:
+      "Khi nhiều mẫu CSS cùng tác động lên một phần tử, CSS nội tuyến (thuộc tính style viết thẳng trong thẻ) có mức ưu tiên cao hơn CSS trong (<style>). Do đó tiêu đề Tin 12 theo CSS trong (màu đỏ), còn tiêu đề CSS hiển thị màu xanh lục.",
+  },
+  {
+    id: "b13-18",
+    difficulty: "van-dung",
+    q: "Khi rà lỗi tệp styles.css, mẫu định dạng nào sau đây được viết đúng cú pháp CSS?",
+    options: [
+      "p { color: blue; text-indent: 15px; } /* định dạng đoạn */",
+      "p { color = blue; text-indent = 15px; } // định dạng đoạn",
+      "p ( color: blue, text-indent: 15px ) <!-- định dạng đoạn -->",
+      "p { color: blue; text-indent: 15px; } # định dạng đoạn",
+    ],
+    answer: 0,
+    explain:
+      "Cú pháp CSS chuẩn đặt vùng mô tả trong ngoặc nhọn { }, mỗi quy định viết theo dạng thuộc tính: giá trị; (ngăn nhau bởi dấu hai chấm và kết thúc bằng chấm phẩy), và chú thích nằm trong /* */. Các kí hiệu =, (), //, # hay <!-- --> đều sai cú pháp CSS.",
+  },
+  {
+    id: "b13-19",
+    difficulty: "van-dung",
+    q: "Mẫu định dạng CSS dưới đây tạo ra hiệu ứng gì trên trang web?",
+    code: "h1, h2, h3 { border: 2px solid red; }",
+    options: [
+      "Kẻ khung viền nét liền màu đỏ dày 2 pixel bao quanh cả ba cấp tiêu đề h1, h2, h3",
+      "Tô màu chữ đỏ và tăng cỡ chữ thêm 2 pixel cho cả ba cấp tiêu đề h1, h2, h3",
+      "Kẻ khung viền nét liền màu đỏ dày 2 pixel cho riêng tiêu đề h1 đầu tiên",
+      "Tô màu nền đỏ và tạo đường gạch chân dày 2 pixel cho ba cấp tiêu đề h1, h2, h3",
+    ],
+    answer: 0,
+    explain:
+      "Bộ chọn h1, h2, h3 áp dụng cho đồng thời cả ba cấp tiêu đề. Thuộc tính border: 2px solid red; tạo đường viền (khung) dày 2 pixel, kiểu nét liền (solid) và màu đỏ. Để đổi màu chữ phải dùng thuộc tính color, còn đổi màu nền dùng background-color.",
+  },
+  {
+    id: "b13-20",
+    difficulty: "van-dung",
+    q: "Để kết nối tệp giaodien.css bên ngoài vào phần <head> của trang HTML bằng lệnh @import thay vì thẻ <link>, em viết đoạn mã nào?",
+    options: [
+      '<style> @import "giaodien.css"; </style>',
+      '<link> @import "giaodien.css"; </link>',
+      '<import href="giaodien.css" rel="stylesheet">',
+      '<style href="giaodien.css" type="text/css">',
+    ],
+    answer: 0,
+    explain:
+      "Cách 2 để kết nối tệp CSS ngoài là đặt lệnh @import \"tên_tệp.css\"; bên trong cặp thẻ <style>...</style> ở phần <head>. Thẻ <link> là thẻ đơn dùng href/rel/type, HTML không có thẻ <import> hay thuộc tính href trên <style>.",
   },
 ];
 
