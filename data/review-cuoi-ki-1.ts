@@ -1,35 +1,10 @@
 import type { Question, TFQuestion, EssayQuestion } from "@/lib/types";
-import mc1 from "@/data/questions/bai-01";
-import ex1 from "@/data/extra/bai-01";
-import mc2 from "@/data/questions/bai-02";
-import ex2 from "@/data/extra/bai-02";
-import mc3 from "@/data/questions/bai-03";
-import ex3 from "@/data/extra/bai-03";
-import mc4 from "@/data/questions/bai-04";
-import ex4 from "@/data/extra/bai-04";
-import mc5 from "@/data/questions/bai-05";
-import ex5 from "@/data/extra/bai-05";
-import mc6 from "@/data/questions/bai-06";
-import ex6 from "@/data/extra/bai-06";
-import mc7 from "@/data/questions/bai-07";
-import ex7 from "@/data/extra/bai-07";
-import mc8 from "@/data/questions/bai-08";
-import ex8 from "@/data/extra/bai-08";
-import mc9 from "@/data/questions/bai-09";
-import ex9 from "@/data/extra/bai-09";
-import mc10 from "@/data/questions/bai-10";
-import ex10 from "@/data/extra/bai-10";
-import mc11 from "@/data/questions/bai-11";
-import ex11 from "@/data/extra/bai-11";
-import mc12 from "@/data/questions/bai-12";
-import ex12 from "@/data/extra/bai-12";
-import mc13 from "@/data/questions/bai-13";
-import ex13 from "@/data/extra/bai-13";
-import mc14 from "@/data/questions/bai-14";
-import ex14 from "@/data/extra/bai-14";
+
+// Bộ câu ôn cuối kì I soạn riêng: câu ngắn, bám kiến thức Bài 1–14.
+// Bài 1–8 chiếm 20% phần khách quan (24/120 ý) và 20% tự luận (2/10 câu).
 
 export type CK1Level = "nhan-biet" | "thong-hieu" | "van-dung" | "van-dung-cao";
-export const CK1_VERSION = "tin12-cuoi-ki-1-v1";
+export const CK1_VERSION = "tin12-cuoi-ki-1-v2";
 export const REVIEW_VERSION = CK1_VERSION;
 export const CK1_LEVELS: Record<CK1Level, string> = {
   "nhan-biet": "Nhận biết",
@@ -61,219 +36,98 @@ export type CK1TF = TFQuestion & Meta & { kind: "tf" };
 export type CK1Essay = EssayQuestion & Meta & { kind: "essay"; rubric: string[] };
 export type CK1Question = CK1MC | CK1TF | CK1Essay;
 
-const banks = [mc1, mc2, mc3, mc4, mc5, mc6, mc7, mc8, mc9, mc10, mc11, mc12, mc13, mc14];
-const extras = [ex1, ex2, ex3, ex4, ex5, ex6, ex7, ex8, ex9, ex10, ex11, ex12, ex13, ex14];
-
-// PHẦN I: 60 CÂU TNKQ
-// - Bài 1–8 (đã thi giữa kì 1): ĐÚNG 12 câu = 20%
-// - Bài 9–14 (nội dung mới sau giữa kì 1): ĐÚNG 48 câu = 80% (8 câu/bài)
-const mcSelection: Record<number, Record<CK1Level, number[]>> = {
-  // Nhóm Bài 1–8 (12 câu = 20%)
-  1: { "nhan-biet": [1], "thong-hieu": [6], "van-dung": [], "van-dung-cao": [] },
-  2: { "nhan-biet": [1], "thong-hieu": [12], "van-dung": [], "van-dung-cao": [] },
-  3: { "nhan-biet": [3], "thong-hieu": [9], "van-dung": [], "van-dung-cao": [] },
-  4: { "nhan-biet": [1], "thong-hieu": [13], "van-dung": [], "van-dung-cao": [] },
-  5: { "nhan-biet": [2], "thong-hieu": [], "van-dung": [], "van-dung-cao": [] },
-  6: { "nhan-biet": [], "thong-hieu": [6], "van-dung": [], "van-dung-cao": [] },
-  7: { "nhan-biet": [2], "thong-hieu": [], "van-dung": [], "van-dung-cao": [] },
-  8: { "nhan-biet": [], "thong-hieu": [8], "van-dung": [], "van-dung-cao": [] },
-  // Nhóm Bài 9–14 (48 câu = 80%, mỗi bài 8 câu)
-  9: { "nhan-biet": [1, 3, 5], "thong-hieu": [7, 9], "van-dung": [11, 14], "van-dung-cao": [16] },
-  10: { "nhan-biet": [1, 3, 5], "thong-hieu": [7, 9], "van-dung": [11, 13], "van-dung-cao": [15] },
-  11: { "nhan-biet": [1, 3, 5], "thong-hieu": [7, 9], "van-dung": [11, 13], "van-dung-cao": [15] },
-  12: { "nhan-biet": [1, 3, 5], "thong-hieu": [7, 9], "van-dung": [11, 13], "van-dung-cao": [15] },
-  13: { "nhan-biet": [1, 2, 4], "thong-hieu": [6, 8], "van-dung": [10, 12], "van-dung-cao": [14] },
-  14: { "nhan-biet": [1, 2, 4], "thong-hieu": [6, 8], "van-dung": [10, 12], "van-dung-cao": [14] },
-};
-
-export const CK1_MC: CK1MC[] = Object.entries(mcSelection).flatMap(([n, groups]) =>
-  Object.entries(groups).flatMap(([level, ids]) =>
-    ids.map((num) => {
-      const lesson = Number(n);
-      const sourceId = `b${lesson}-${String(num).padStart(2, "0")}`;
-      const q = banks[lesson - 1].find((item) => item.id === sourceId);
-      if (!q) throw new Error(`Missing MCQ ${sourceId}`);
-      return {
-        ...q,
-        kind: "mc" as const,
-        id: `ck1-${sourceId}`,
-        sourceId,
-        lesson,
-        level: level as CK1Level,
-      };
-    })
-  )
-);
-
-// PHẦN II: 15 CÂU ĐÚNG / SAI (60 ý)
-// - Bài 1–8 (đã thi giữa kì 1): ĐÚNG 3 câu = 20%
-// - Bài 9–14 (nội dung mới): ĐÚNG 12 câu = 80% (2 câu/bài)
-const tfPicks: [number, number, CK1Level][] = [
-  // Bài 1–8 (3 câu = 20%)
-  [2, 1, "nhan-biet"],
-  [4, 1, "thong-hieu"],
-  [8, 1, "van-dung"],
-  // Bài 9–14 (12 câu = 80%)
-  [9, 1, "nhan-biet"],
-  [9, 2, "van-dung"],
-  [10, 1, "nhan-biet"],
-  [10, 2, "van-dung"],
-  [11, 1, "thong-hieu"],
-  [11, 2, "van-dung"],
-  [12, 1, "thong-hieu"],
-  [12, 2, "van-dung-cao"],
-  [13, 1, "nhan-biet"],
-  [13, 2, "thong-hieu"],
-  [14, 1, "thong-hieu"],
-  [14, 2, "van-dung-cao"],
+export const CK1_MC: CK1MC[] = [
+  {"id": "ck1-b1-mc1", "sourceId": "b1-mc1", "lesson": 1, "level": "nhan-biet", "kind": "mc", "q": "AI hẹp (AI yếu) là loại AI như thế nào?", "options": ["Chỉ làm một nhiệm vụ cụ thể", "Làm được mọi việc như con người", "Chỉ chạy trên máy cấu hình thấp", "Chỉ biết cộng, trừ, nhân, chia"], "answer": 0, "explain": "AI hẹp được thiết kế cho một nhiệm vụ xác định, ví dụ nhận dạng khuôn mặt."},
+  {"id": "ck1-b1-mc2", "sourceId": "b1-mc2", "lesson": 1, "level": "thong-hieu", "kind": "mc", "q": "Biểu hiện nào cho thấy một hệ thống AI có khả năng học?", "options": ["Càng thêm dữ liệu, đoán càng đúng", "Thay ổ cứng lớn, lưu được nhiều hơn", "Luôn trả lời một câu cài sẵn", "Nâng cấp máy, khởi động nhanh hơn"], "answer": 0, "explain": "Khả năng học là rút ra từ dữ liệu để cải thiện kết quả."},
+  {"id": "ck1-b1-mc3", "sourceId": "b1-mc3", "lesson": 1, "level": "thong-hieu", "kind": "mc", "q": "Trợ lí ảo nghe câu hỏi và trả lời bằng tiếng Việt thể hiện khả năng nào của AI?", "options": ["Hiểu ngôn ngữ", "Lưu trữ dữ liệu", "In ấn tài liệu", "Kết nối máy in"], "answer": 0, "explain": "Nghe, hiểu và đáp lại bằng tiếng nói là khả năng hiểu ngôn ngữ."},
+  {"id": "ck1-b2-mc1", "sourceId": "b2-mc1", "lesson": 2, "level": "nhan-biet", "kind": "mc", "q": "Hệ chuyên gia hoạt động chủ yếu dựa vào đâu?", "options": ["Tri thức chuyên gia và luật suy diễn", "Lịch hẹn giờ do người dùng đặt", "Tốc độ của đường truyền Internet", "Dung lượng trống của ổ cứng"], "answer": 0, "explain": "Hệ chuyên gia dùng tri thức của một lĩnh vực cùng các luật suy diễn."},
+  {"id": "ck1-b2-mc2", "sourceId": "b2-mc2", "lesson": 2, "level": "thong-hieu", "kind": "mc", "q": "AI phát hiện giao dịch thẻ bất thường để ngăn gian lận thuộc lĩnh vực nào?", "options": ["Tài chính, ngân hàng", "Giao thông vận tải", "Y tế, sức khoẻ", "Giáo dục, đào tạo"], "answer": 0, "explain": "Phát hiện gian lận thẻ là ứng dụng trong tài chính, ngân hàng."},
+  {"id": "ck1-b2-mc3", "sourceId": "b2-mc3", "lesson": 2, "level": "thong-hieu", "kind": "mc", "q": "Vì sao nói một số hệ thống AI \"thiếu minh bạch\"?", "options": ["Khó giải thích vì sao AI quyết định vậy", "AI cần nguồn điện ổn định để chạy", "Màn hình quá nhỏ để đọc kết quả", "Phải đăng nhập mới dùng được"], "answer": 0, "explain": "Nhiều mô hình AI giống \"hộp đen\", khó giải thích cách ra quyết định."},
+  {"id": "ck1-b3-mc1", "sourceId": "b3-mc1", "lesson": 3, "level": "nhan-biet", "kind": "mc", "q": "Thiết bị nào giúp điện thoại vào mạng cục bộ bằng sóng Wi-Fi?", "options": ["Điểm truy cập không dây (WAP)", "Bộ chia cổng dùng cáp (Hub)", "Bộ chuyển mạch dùng cáp (Switch)", "Thẻ nhớ ngoài của máy"], "answer": 0, "explain": "WAP phát sóng Wi-Fi để thiết bị di động kết nối."},
+  {"id": "ck1-b3-mc2", "sourceId": "b3-mc2", "lesson": 3, "level": "nhan-biet", "kind": "mc", "q": "Modem quang trong gia đình làm nhiệm vụ gì?", "options": ["Đổi tín hiệu số và tín hiệu quang", "In tài liệu từ xa qua mạng", "Lưu trữ tệp dùng chung cả nhà", "Diệt virus cho các máy tính"], "answer": 0, "explain": "Modem điều chế và giải điều chế tín hiệu giữa trong nhà và đường truyền."},
+  {"id": "ck1-b3-mc3", "sourceId": "b3-mc3", "lesson": 3, "level": "thong-hieu", "kind": "mc", "q": "Nối 20 máy bằng cáp, muốn dữ liệu đến đúng máy nhận, ít xung đột thì dùng gì?", "options": ["Switch", "Hub", "Modem", "Webcam"], "answer": 0, "explain": "Switch chỉ chuyển dữ liệu tới cổng của máy nhận; Hub gửi tới mọi cổng."},
+  {"id": "ck1-b4-mc1", "sourceId": "b4-mc1", "lesson": 4, "level": "nhan-biet", "kind": "mc", "q": "Giao thức mạng là gì?", "options": ["Quy định về cách trao đổi dữ liệu", "Thiết bị nối các máy tính lại", "Phần mềm quản lí máy chủ", "Loại cáp dùng để truyền tin"], "answer": 0, "explain": "Giao thức là tập quy tắc để các thiết bị truyền nhận dữ liệu."},
+  {"id": "ck1-b4-mc2", "sourceId": "b4-mc2", "lesson": 4, "level": "thong-hieu", "kind": "mc", "q": "Giao thức IP chủ yếu quy định điều gì?", "options": ["Cách đánh địa chỉ và định tuyến", "Cách định dạng chữ của trang web", "Cách đặt mật khẩu thư điện tử", "Cách chia sẻ máy in trong phòng"], "answer": 0, "explain": "IP lo địa chỉ và chọn đường cho gói dữ liệu."},
+  {"id": "ck1-b4-mc3", "sourceId": "b4-mc3", "lesson": 4, "level": "thong-hieu", "kind": "mc", "q": "Một số gói tin bị thất lạc. Giao thức nào phát hiện và yêu cầu gửi lại?", "options": ["TCP", "IP", "HTML", "CSS"], "answer": 0, "explain": "TCP đánh số gói, kiểm tra đủ và yêu cầu gửi lại gói thiếu."},
+  {"id": "ck1-b5-mc1", "sourceId": "b5-mc1", "lesson": 5, "level": "nhan-biet", "kind": "mc", "q": "Để các máy khác trong mạng nhìn thấy máy của mình, cần bật mục nào?", "options": ["Network discovery", "Chế độ máy bay", "Chế độ tiết kiệm pin", "Tường lửa mức cao nhất"], "answer": 0, "explain": "Bật Network discovery thì máy mới hiện trong mạng."},
+  {"id": "ck1-b5-mc2", "sourceId": "b5-mc2", "lesson": 5, "level": "thong-hieu", "kind": "mc", "q": "Thư mục được chia sẻ với quyền Read. Người ở máy khác làm được gì?", "options": ["Xem tệp, không sửa được", "Xem, sửa và xoá mọi tệp", "Đổi tên máy chủ", "Huỷ chia sẻ thư mục"], "answer": 0, "explain": "Read là chỉ đọc; muốn sửa và lưu cần Read/Write."},
+  {"id": "ck1-b5-mc3", "sourceId": "b5-mc3", "lesson": 5, "level": "thong-hieu", "kind": "mc", "q": "Muốn cả phòng in được trên máy in cắm vào máy giáo viên, cần làm gì?", "options": ["Chia sẻ máy in trên máy giáo viên", "Cắm cáp máy in vào từng máy", "Chia sẻ một thư mục trống", "Tắt mạng của máy giáo viên"], "answer": 0, "explain": "Máy cắm máy in chia sẻ máy in, các máy khác kết nối tới."},
+  {"id": "ck1-b6-mc1", "sourceId": "b6-mc1", "lesson": 6, "level": "thong-hieu", "kind": "mc", "q": "Bạn em đăng ảnh và bị nhiều người chế giễu. Cách ứng xử phù hợp là gì?", "options": ["Động viên bạn, báo cáo lời xúc phạm", "Chế giễu lại những người đó", "Chia sẻ ảnh sang nhóm khác", "Bấm thích các bình luận cho vui"], "answer": 0, "explain": "Bảo vệ bạn một cách văn minh và dùng chức năng báo cáo."},
+  {"id": "ck1-b6-mc2", "sourceId": "b6-mc2", "lesson": 6, "level": "nhan-biet", "kind": "mc", "q": "Gặp một tin \"nóng\" chưa rõ nguồn, em nên làm gì trước?", "options": ["Kiểm tra ở nguồn đáng tin cậy", "Chia sẻ ngay cho bạn bè", "Đếm lượt thích rồi chia sẻ", "Thêm cảm nghĩ rồi đăng lại"], "answer": 0, "explain": "Xác minh trước khi chia sẻ để không lan truyền tin giả."},
+  {"id": "ck1-b6-mc3", "sourceId": "b6-mc3", "lesson": 6, "level": "thong-hieu", "kind": "mc", "q": "Bạn nhắn riêng kể chuyện gia đình. Cách xử lí nào tôn trọng bạn?", "options": ["Giữ kín, không tự ý chuyển tiếp", "Đưa vào nhóm lớp để góp ý", "Chụp màn hình gửi bạn thân", "Đăng lên mạng nhưng xoá tên"], "answer": 0, "explain": "Tin nhắn riêng là thông tin riêng tư của bạn."},
+  {"id": "ck1-b7-mc1", "sourceId": "b7-mc1", "lesson": 7, "level": "nhan-biet", "kind": "mc", "q": "Phần tử gốc chứa mọi phần tử khác của trang HTML là gì?", "options": ["<html>", "<head>", "<body>", "<title>"], "answer": 0, "explain": "<html> bao ngoài <head> và <body>."},
+  {"id": "ck1-b7-mc2", "sourceId": "b7-mc2", "lesson": 7, "level": "nhan-biet", "kind": "mc", "q": "Nội dung hiển thị trong cửa sổ trình duyệt đặt trong phần tử nào?", "options": ["<body>", "<head>", "<title>", "<meta>"], "answer": 0, "explain": "<body> chứa phần nội dung người xem nhìn thấy."},
+  {"id": "ck1-b7-mc3", "sourceId": "b7-mc3", "lesson": 7, "level": "thong-hieu", "kind": "mc", "q": "Dòng <!DOCTYPE html> ở đầu tệp có vai trò gì?", "options": ["Báo đây là tài liệu HTML", "Đặt tên cho thẻ trình duyệt", "Khai báo phông chữ của trang", "Mở đầu phần hiển thị nội dung"], "answer": 0, "explain": "Dòng này cho trình duyệt biết kiểu tài liệu."},
+  {"id": "ck1-b8-mc1", "sourceId": "b8-mc1", "lesson": 8, "level": "nhan-biet", "kind": "mc", "q": "Viết số mũ như x² trong HTML, ta dùng thẻ nào?", "options": ["<sup>", "<sub>", "<small>", "<del>"], "answer": 0, "explain": "<sup> là chỉ số trên."},
+  {"id": "ck1-b8-mc2", "sourceId": "b8-mc2", "lesson": 8, "level": "nhan-biet", "kind": "mc", "q": "Viết số 2 trong H₂O, ta dùng thẻ nào?", "options": ["<sub>", "<sup>", "<small>", "<mark>"], "answer": 0, "explain": "<sub> là chỉ số dưới."},
+  {"id": "ck1-b8-mc3", "sourceId": "b8-mc3", "lesson": 8, "level": "nhan-biet", "kind": "mc", "q": "Thẻ nào nhấn mạnh nội dung, thường hiển thị in đậm?", "options": ["<strong>", "<em>", "<sup>", "<del>"], "answer": 0, "explain": "<strong> nhấn mạnh và in đậm; <em> thường in nghiêng."},
+  {"id": "ck1-b9-mc1", "sourceId": "b9-mc1", "lesson": 9, "level": "nhan-biet", "kind": "mc", "q": "Liệt kê các bước theo thứ tự 1, 2, 3 thì dùng phần tử nào?", "options": ["<ol>", "<ul>", "<dl>", "<tr>"], "answer": 0, "explain": "<ol> là danh sách có thứ tự."},
+  {"id": "ck1-b9-mc2", "sourceId": "b9-mc2", "lesson": 9, "level": "nhan-biet", "kind": "mc", "q": "Trong bảng, cặp thẻ <tr></tr> dùng để tạo gì?", "options": ["Một hàng", "Một cột", "Một tiêu đề bảng", "Một đường viền"], "answer": 0, "explain": "tr là một hàng của bảng."},
+  {"id": "ck1-b9-mc3", "sourceId": "b9-mc3", "lesson": 9, "level": "nhan-biet", "kind": "mc", "q": "Thẻ nào khai báo ô tiêu đề trong bảng?", "options": ["<th>", "<td>", "<tr>", "<caption>"], "answer": 0, "explain": "<th> là ô tiêu đề; <caption> là tên bảng."},
+  {"id": "ck1-b9-mc4", "sourceId": "b9-mc4", "lesson": 9, "level": "thong-hieu", "kind": "mc", "q": "<ol type=\"i\"> đánh số các mục theo kiểu nào?", "options": ["i, ii, iii", "I, II, III", "a, b, c", "1, 2, 3"], "answer": 0, "explain": "type=\"i\" là số La Mã viết thường."},
+  {"id": "ck1-b9-mc5", "sourceId": "b9-mc5", "lesson": 9, "level": "thong-hieu", "kind": "mc", "q": "Ô <td colspan=\"3\"> có đặc điểm gì?", "options": ["Chiếm 3 cột liền nhau", "Chiếm 3 hàng liền nhau", "Có viền dày 3 pixel", "Được lặp lại 3 lần"], "answer": 0, "explain": "colspan gộp theo cột, rowspan gộp theo hàng."},
+  {"id": "ck1-b9-mc6", "sourceId": "b9-mc6", "lesson": 9, "level": "van-dung", "kind": "mc", "q": "Muốn đầu dòng của <ul> là hình vuông, ta viết gì trong style?", "options": ["list-style-type: square", "list-style-type: circle", "list-style-type: disc", "list-style-type: none"], "answer": 0, "explain": "square là hình vuông, circle là vòng tròn rỗng, disc là chấm đặc."},
+  {"id": "ck1-b10-mc1", "sourceId": "b10-mc1", "lesson": 10, "level": "nhan-biet", "kind": "mc", "q": "Thẻ và thuộc tính nào tạo liên kết?", "options": ["<a> và href", "<a> và src", "<link> và alt", "<href> và url"], "answer": 0, "explain": "Cú pháp: <a href=\"địa chỉ\">nội dung</a>."},
+  {"id": "ck1-b10-mc2", "sourceId": "b10-mc2", "lesson": 10, "level": "nhan-biet", "kind": "mc", "q": "Đâu là đường dẫn tuyệt đối?", "options": ["https://moet.gov.vn/a.html", "bai10.html", "../anh/logo.png", "tin/bai10.html"], "answer": 0, "explain": "Đường dẫn tuyệt đối có giao thức và tên miền."},
+  {"id": "ck1-b10-mc3", "sourceId": "b10-mc3", "lesson": 10, "level": "thong-hieu", "kind": "mc", "q": "<a href=\"#lien-he\"> đưa người dùng tới đâu?", "options": ["Phần tử có id=\"lien-he\"", "Tệp lien-he.html", "Trang web lien-he", "Hộp thư lien-he"], "answer": 0, "explain": "Dấu # trỏ tới phần tử có id tương ứng trong trang."},
+  {"id": "ck1-b10-mc4", "sourceId": "b10-mc4", "lesson": 10, "level": "thong-hieu", "kind": "mc", "q": "Trang index.html liên kết tới bai1.html trong thư mục con bai_tap, viết thế nào?", "options": ["href=\"bai_tap/bai1.html\"", "href=\"../bai1.html\"", "href=\"bai1.html/bai_tap\"", "href=\"bai1.html\""], "answer": 0, "explain": "Đi vào thư mục con: tên_thư_mục/tên_tệp."},
+  {"id": "ck1-b10-mc5", "sourceId": "b10-mc5", "lesson": 10, "level": "van-dung", "kind": "mc", "q": "Trang web/toan/bai.html liên kết về web/index.html, viết thế nào?", "options": ["href=\"../index.html\"", "href=\"index.html\"", "href=\"toan/index.html\"", "href=\"../../index.html\""], "answer": 0, "explain": "../ lên một cấp thư mục."},
+  {"id": "ck1-b10-mc6", "sourceId": "b10-mc6", "lesson": 10, "level": "van-dung", "kind": "mc", "q": "Muốn nháy vào ảnh logo.png để mở gt.html, viết thế nào?", "options": ["<a href=\"gt.html\"><img src=\"logo.png\"></a>", "<img href=\"gt.html\" src=\"logo.png\">", "<img src=\"logo.png\"><a href=\"gt.html\"></a>", "<a src=\"logo.png\" img=\"gt.html\"></a>"], "answer": 0, "explain": "Đặt thẻ <img> bên trong cặp thẻ <a>."},
+  {"id": "ck1-b11-mc1", "sourceId": "b11-mc1", "lesson": 11, "level": "nhan-biet", "kind": "mc", "q": "Thuộc tính bắt buộc của thẻ <img> để chỉ tệp ảnh là gì?", "options": ["src", "href", "alt", "width"], "answer": 0, "explain": "src chứa đường dẫn tới ảnh."},
+  {"id": "ck1-b11-mc2", "sourceId": "b11-mc2", "lesson": 11, "level": "nhan-biet", "kind": "mc", "q": "Thẻ nào dùng để chèn tệp âm thanh?", "options": ["<audio>", "<video>", "<sound>", "<img>"], "answer": 0, "explain": "<audio> chèn âm thanh."},
+  {"id": "ck1-b11-mc3", "sourceId": "b11-mc3", "lesson": 11, "level": "nhan-biet", "kind": "mc", "q": "Thẻ nào tạo khung nội tuyến để hiện một trang khác?", "options": ["<iframe>", "<frame-box>", "<window>", "<embed-page>"], "answer": 0, "explain": "<iframe src=\"...\"> hiện trang khác ngay trong trang."},
+  {"id": "ck1-b11-mc4", "sourceId": "b11-mc4", "lesson": 11, "level": "thong-hieu", "kind": "mc", "q": "Thuộc tính controls trong thẻ <video> có tác dụng gì?", "options": ["Hiện nút phát, dừng, âm lượng", "Tự phát khi mở trang", "Hiện ảnh đại diện video", "Phát lặp lại liên tục"], "answer": 0, "explain": "controls hiện thanh điều khiển."},
+  {"id": "ck1-b11-mc5", "sourceId": "b11-mc5", "lesson": 11, "level": "thong-hieu", "kind": "mc", "q": "Thuộc tính alt của ảnh dùng khi nào?", "options": ["Khi ảnh không hiển thị được", "Khi muốn phóng to ảnh", "Khi muốn ảnh có viền", "Khi muốn tải ảnh về máy"], "answer": 0, "explain": "alt là văn bản thay thế."},
+  {"id": "ck1-b11-mc6", "sourceId": "b11-mc6", "lesson": 11, "level": "van-dung", "kind": "mc", "q": "Ảnh gốc 400×200. Chỉ đặt width=\"200\" thì chiều cao hiển thị là bao nhiêu?", "options": ["100", "200", "400", "50"], "answer": 0, "explain": "Chiều còn lại tự tính theo tỉ lệ ảnh gốc."},
+  {"id": "ck1-b12-mc1", "sourceId": "b12-mc1", "lesson": 12, "level": "nhan-biet", "kind": "mc", "q": "Cặp thẻ nào bao ngoài cả biểu mẫu?", "options": ["<form>", "<input>", "<label>", "<table>"], "answer": 0, "explain": "Mọi điều khiển đặt trong <form>."},
+  {"id": "ck1-b12-mc2", "sourceId": "b12-mc2", "lesson": 12, "level": "nhan-biet", "kind": "mc", "q": "Loại input nào che kí tự khi nhập?", "options": ["password", "text", "radio", "submit"], "answer": 0, "explain": "type=\"password\" che nội dung nhập."},
+  {"id": "ck1-b12-mc3", "sourceId": "b12-mc3", "lesson": 12, "level": "nhan-biet", "kind": "mc", "q": "Muốn chọn được nhiều môn cùng lúc, dùng loại input nào?", "options": ["checkbox", "radio", "text", "password"], "answer": 0, "explain": "checkbox chọn độc lập từng ô."},
+  {"id": "ck1-b12-mc4", "sourceId": "b12-mc4", "lesson": 12, "level": "thong-hieu", "kind": "mc", "q": "Để hai nút radio chỉ chọn được một, chúng cần gì?", "options": ["Cùng giá trị name", "Cùng giá trị value", "Khác giá trị name", "Cùng nhãn hiển thị"], "answer": 0, "explain": "Các radio cùng name thuộc một nhóm."},
+  {"id": "ck1-b12-mc5", "sourceId": "b12-mc5", "lesson": 12, "level": "thong-hieu", "kind": "mc", "q": "Nhãn <label for=\"ten\"> gắn với ô nhập nào?", "options": ["Ô có id=\"ten\"", "Ô có value=\"ten\"", "Ô đứng ngay sau nhãn", "Ô có type=\"ten\""], "answer": 0, "explain": "for của label trùng với id của ô nhập."},
+  {"id": "ck1-b12-mc6", "sourceId": "b12-mc6", "lesson": 12, "level": "van-dung", "kind": "mc", "q": "Cần danh sách thả xuống để chọn lớp, dùng cặp thẻ nào?", "options": ["<select> và <option>", "<ul> và <li>", "<input> và <label>", "<textarea> và <option>"], "answer": 0, "explain": "<select> chứa các <option>."},
+  {"id": "ck1-b13-mc1", "sourceId": "b13-mc1", "lesson": 13, "level": "nhan-biet", "kind": "mc", "q": "Cấu trúc đúng của một mẫu định dạng CSS là gì?", "options": ["bộ chọn { thuộc tính: giá trị; }", "bộ chọn ( thuộc tính = giá trị )", "thuộc tính { bộ chọn: giá trị; }", "<bộ chọn> thuộc tính </bộ chọn>"], "answer": 0, "explain": "Gồm bộ chọn và vùng mô tả trong ngoặc nhọn."},
+  {"id": "ck1-b13-mc2", "sourceId": "b13-mc2", "lesson": 13, "level": "nhan-biet", "kind": "mc", "q": "CSS nội tuyến được viết ở đâu?", "options": ["Thuộc tính style của thẻ", "Thẻ <style> trong <head>", "Tệp .css riêng", "Thẻ <title>"], "answer": 0, "explain": "Ví dụ: <p style=\"color:red\">."},
+  {"id": "ck1-b13-mc3", "sourceId": "b13-mc3", "lesson": 13, "level": "nhan-biet", "kind": "mc", "q": "CSS trong (internal CSS) đặt ở đâu?", "options": ["Thẻ <style> trong <head>", "Thuộc tính style của thẻ", "Tệp .css riêng", "Thẻ <title>"], "answer": 0, "explain": "CSS trong đặt trong <style> ở phần đầu trang."},
+  {"id": "ck1-b13-mc4", "sourceId": "b13-mc4", "lesson": 13, "level": "thong-hieu", "kind": "mc", "q": "Thẻ nào liên kết tệp CSS ngoài vào trang web?", "options": ["<link>", "<style>", "<meta>", "<script>"], "answer": 0, "explain": "<link rel=\"stylesheet\" href=\"a.css\">."},
+  {"id": "ck1-b13-mc5", "sourceId": "b13-mc5", "lesson": 13, "level": "thong-hieu", "kind": "mc", "q": "Lợi ích chính của tệp CSS ngoài là gì?", "options": ["Dùng chung cho nhiều trang", "Không cần trình duyệt", "Tự dịch nội dung trang", "Không cần viết HTML"], "answer": 0, "explain": "Sửa một tệp, mọi trang liên kết đều đổi."},
+  {"id": "ck1-b13-mc6", "sourceId": "b13-mc6", "lesson": 13, "level": "van-dung", "kind": "mc", "q": "Đoạn mã nào làm chữ của đoạn văn có màu xanh lam?", "options": ["<p style=\"color:blue\">", "<p color=\"style:blue\">", "<p style=\"text:blue\">", "<p font=\"blue\">"], "answer": 0, "explain": "Dùng thuộc tính color trong style."},
+  {"id": "ck1-b14-mc1", "sourceId": "b14-mc1", "lesson": 14, "level": "nhan-biet", "kind": "mc", "q": "Thuộc tính CSS nào chọn phông chữ?", "options": ["font-family", "font-size", "font-style", "font-weight"], "answer": 0, "explain": "font-family chọn phông; font-size chọn cỡ."},
+  {"id": "ck1-b14-mc2", "sourceId": "b14-mc2", "lesson": 14, "level": "nhan-biet", "kind": "mc", "q": "Khai báo nào gạch chân chữ?", "options": ["text-decoration: underline", "text-align: underline", "font-style: underline", "font-weight: underline"], "answer": 0, "explain": "text-decoration tạo đường kẻ trang trí."},
+  {"id": "ck1-b14-mc3", "sourceId": "b14-mc3", "lesson": 14, "level": "thong-hieu", "kind": "mc", "q": "Khai báo nào căn đều hai lề đoạn văn?", "options": ["text-align: justify", "text-align: center", "text-indent: justify", "font-style: justify"], "answer": 0, "explain": "justify là căn đều hai bên."},
+  {"id": "ck1-b14-mc4", "sourceId": "b14-mc4", "lesson": 14, "level": "thong-hieu", "kind": "mc", "q": "Muốn chữ in đậm, dùng khai báo nào?", "options": ["font-weight: bold", "font-style: bold", "font-size: bold", "text-align: bold"], "answer": 0, "explain": "Độ đậm do font-weight quy định."},
+  {"id": "ck1-b14-mc5", "sourceId": "b14-mc5", "lesson": 14, "level": "van-dung", "kind": "mc", "q": "Hai mẫu cùng bộ chọn p: viết trước color:red, viết sau color:blue. Chữ màu gì?", "options": ["blue", "red", "Trộn hai màu", "Màu đen"], "answer": 0, "explain": "Cùng mức ưu tiên thì mẫu viết sau được áp dụng."},
+  {"id": "ck1-b14-mc6", "sourceId": "b14-mc6", "lesson": 14, "level": "van-dung-cao", "kind": "mc", "q": "body { color: navy; } và p { color: black; }. Tiêu đề h3 trong body có màu gì?", "options": ["navy", "black", "Màu đỏ", "Màu xám"], "answer": 0, "explain": "h3 không có mẫu riêng nên kế thừa từ body."},
 ];
 
-export const CK1_TF: CK1TF[] = tfPicks.map(([lesson, num, level]) => {
-  const sourceId = `b${lesson}-tf${num}`;
-  const q = extras[lesson - 1].tf.find((item) => item.id === sourceId);
-  if (!q) throw new Error(`Missing TF ${sourceId}`);
-  return {
-    ...q,
-    statements: q.statements.map((s) => ({ ...s })),
-    id: `ck1-${sourceId}`,
-    sourceId,
-    lesson,
-    level,
-    kind: "tf" as const,
-  };
-});
-
-// PHẦN III: 10 CÂU TỰ LUẬN
-// - Bài 1–8 (đã thi giữa kì 1): ĐÚNG 2 câu = 20%
-// - Bài 9–14 (nội dung mới): ĐÚNG 8 câu = 80%
-const essayPicks: [number, number, CK1Level, string[]][] = [
-  // Bài 1–8 (2 câu = 20%)
-  [
-    3,
-    1,
-    "thong-hieu",
-    [
-      "Nêu đúng tên và chức năng chính của các thiết bị mạng (Switch, Router, Access Point/Modem).",
-      "Phân biệt được thiết bị kết nối trong mạng LAN với thiết bị định tuyến liên mạng.",
-      "Trình bày ví dụ hoặc ngữ cảnh áp dụng phù hợp thực tế.",
-      "Diễn đạt rõ ràng, đúng thuật ngữ Tin học.",
-    ],
-  ],
-  [
-    7,
-    1,
-    "nhan-biet",
-    [
-      "Viết đúng cấu trúc chuẩn một trang HTML5 (<!DOCTYPE html>, <html>, <head>, <body>).",
-      "Đóng/mở thẻ đầy đủ, lồng thẻ đúng thứ tự.",
-      "Khai báo đúng tiêu đề trang (<title>) và nội dung hiển thị trong <body>.",
-      "Mã sạch sẽ, dễ đọc, đúng cú pháp.",
-    ],
-  ],
-  // Bài 9–14 (8 câu = 80%)
-  [
-    9,
-    1,
-    "thong-hieu",
-    [
-      "Sử dụng đúng cặp thẻ danh sách (<ul>/<ol> và <li>) theo yêu cầu.",
-      "Cấu trúc lồng thẻ đúng quy chuẩn HTML.",
-      "Đủ các mục nội dung đề bài yêu cầu.",
-      "Trình bày mã rõ ràng, không lỗi cú pháp.",
-    ],
-  ],
-  [
-    9,
-    2,
-    "van-dung",
-    [
-      "Sử dụng đúng cấu trúc bảng HTML (<table>, <tr>, <th>, <td>).",
-      "Xác định đúng số hàng, số cột và thuộc tính gộp ô (colspan/rowspan) nếu có.",
-      "Đặt đúng tiêu đề bảng/cột và nội dung ô.",
-      "Đóng đầy đủ các thẻ bảng, không thừa/thiếu thẻ.",
-    ],
-  ],
-  [
-    10,
-    1,
-    "van-dung",
-    [
-      "Dùng đúng thẻ <a href=\"...\"> và nội dung hiển thị liên kết.",
-      "Phân biệt chính xác liên kết ngoài, liên kết nội bộ hoặc liên kết đến phần tử cùng trang (#id).",
-      "Sử dụng đúng thuộc tính bổ sung (target=\"_blank\" hoặc id đích) theo yêu cầu.",
-      "Viết cú pháp URL/đường dẫn chuẩn xác.",
-    ],
-  ],
-  [
-    11,
-    1,
-    "van-dung",
-    [
-      "Sử dụng đúng thẻ chèn đa phương tiện (<img>, <audio>, <video> hoặc <iframe>).",
-      "Khai báo đúng các thuộc tính bắt buộc (src, alt/controls/width/height).",
-      "Giải thích hoặc áp dụng đúng ngữ cảnh hiển thị trên trang web.",
-      "Cú pháp HTML đầy đủ, không thiếu dấu ngoặc kép.",
-    ],
-  ],
-  [
-    12,
-    1,
-    "thong-hieu",
-    [
-      "Dùng đúng thẻ <form> bọc các điều khiển nhập liệu.",
-      "Chọn đúng loại <input type=\"...\"> (text, email, password, radio, checkbox, submit).",
-      "Đặt đúng thuộc tính name (đặc biệt cùng name cho nhóm radio) và nhãn <label>.",
-      "Đảm bảo biểu mẫu rõ ràng, đủ nút gửi dữ liệu.",
-    ],
-  ],
-  [
-    12,
-    2,
-    "van-dung-cao",
-    [
-      "Thiết kế đủ các thành phần biểu mẫu theo tình huống thực tế (<input>, <textarea>, <select>/<option>).",
-      "Sử dụng đúng thuộc tính action/rows/cols/value theo yêu cầu.",
-      "Nhóm radio hoặc danh sách chọn hoạt động đúng logic bài toán.",
-      "Mã HTML chuẩn, dễ kiểm tra và triển khai trên trình duyệt.",
-    ],
-  ],
-  [
-    13,
-    1,
-    "thong-hieu",
-    [
-      "Nêu đúng vai trò của CSS (tách biệt nội dung HTML và hình thức trình bày).",
-      "Phân biệt được 3 cách áp dụng CSS (Inline, Internal <style>, External <link>).",
-      "Viết đúng cú pháp mẫu quy tắc CSS (bộ chọn { thuộc-tính: giá-trị; }).",
-      "Trình bày ngắn gọn, có ví dụ minh họa hợp lí.",
-    ],
-  ],
-  [
-    14,
-    1,
-    "van-dung-cao",
-    [
-      "Sử dụng đúng các thuộc tính định dạng văn bản CSS (font-family, font-size, font-weight, font-style, text-align, line-height...).",
-      "Chọn đúng bộ chọn (thẻ/lớp/id) khớp với cấu trúc HTML.",
-      "Dùng đúng đơn vị kích thước (px, em, %) và dấu chấm phẩy kết thúc khai báo.",
-      "Giải thích hoặc áp dụng chính xác hiệu ứng hiển thị trên trình duyệt.",
-    ],
-  ],
+export const CK1_TF: CK1TF[] = [
+  {"id": "ck1-b9-tf1", "sourceId": "b9-tf1", "lesson": 9, "level": "nhan-biet", "kind": "tf", "context": "Trang câu lạc bộ có đoạn mã sau.", "statements": [{"text": "<ul> tạo danh sách không có thứ tự.", "answer": true, "explain": "ul là danh sách không thứ tự."}, {"text": "Đầu mỗi mục là số 1, 2.", "answer": false, "explain": "Đầu mục là kí hiệu, không phải số."}, {"text": "Đầu mỗi mục là vòng tròn rỗng.", "answer": true, "explain": "circle là vòng tròn rỗng."}, {"text": "Muốn thêm một mục, dùng thẻ <tr>.", "answer": false, "explain": "Thêm mục bằng <li>."}], "code": "<ul style=\"list-style-type:circle\">\n  <li>Cờ vua</li>\n  <li>Đọc sách</li>\n</ul>"},
+  {"id": "ck1-b9-tf2", "sourceId": "b9-tf2", "lesson": 9, "level": "thong-hieu", "kind": "tf", "context": "Bảng điểm có một hàng gồm hai ô <th>: Họ tên, Điểm; dưới đó là hai hàng dùng <td>.", "statements": [{"text": "Thẻ <caption> đặt sau thẻ </table>.", "answer": false, "explain": "caption đặt ngay sau thẻ mở <table>."}, {"text": "Bảng có 3 hàng.", "answer": true, "explain": "Một hàng tiêu đề và hai hàng dữ liệu."}, {"text": "rowspan=\"2\" làm một ô chiếm 2 cột.", "answer": false, "explain": "rowspan gộp theo hàng."}, {"text": "<th> dùng cho ô tiêu đề.", "answer": true, "explain": "th là ô tiêu đề."}]},
+  {"id": "ck1-b9-tf3", "sourceId": "b9-tf3", "lesson": 9, "level": "van-dung", "kind": "tf", "context": "Trang thư viện có danh sách <ul>, trong một mục <li> lại có <ol type=\"a\">.", "statements": [{"text": "Đây là danh sách lồng nhau.", "answer": true, "explain": "Danh sách con nằm trong mục của danh sách ngoài."}, {"text": "Danh sách con đánh thứ tự a, b, c.", "answer": true, "explain": "type=\"a\" là chữ cái thường."}, {"text": "Danh sách con phải nằm ngoài cặp <li>.", "answer": false, "explain": "Phải nằm trong <li> của mục cha."}, {"text": "type=\"a\" cho kết quả A, B, C.", "answer": false, "explain": "Chữ hoa cần type=\"A\"."}]},
+  {"id": "ck1-b10-tf1", "sourceId": "b10-tf1", "lesson": 10, "level": "thong-hieu", "kind": "tf", "context": "Trong thư mục web có index.html và thư mục tin chứa bai.html.", "statements": [{"text": "Từ index.html: href=\"tin/bai.html\" là đúng.", "answer": true, "explain": "Đi vào thư mục con tin."}, {"text": "Từ bai.html: href=\"index.html\" mở được web/index.html.", "answer": false, "explain": "Cần href=\"../index.html\"."}, {"text": "\"../\" nghĩa là lên thư mục cấp trên.", "answer": true, "explain": "Đúng ý nghĩa của ../."}, {"text": "tin/bai.html là đường dẫn tuyệt đối.", "answer": false, "explain": "Không có giao thức, tên miền nên là tương đối."}]},
+  {"id": "ck1-b10-tf2", "sourceId": "b10-tf2", "lesson": 10, "level": "van-dung", "kind": "tf", "context": "Trang tin.html có tiêu đề <h2 id=\"lich\">Lịch học</h2>.", "statements": [{"text": "href=\"lich\" nhảy tới tiêu đề đó.", "answer": false, "explain": "Thiếu dấu #."}, {"text": "href=\"#lich\" trong tin.html nhảy tới tiêu đề đó.", "answer": true, "explain": "Liên kết trong cùng trang dùng #id."}, {"text": "Liên kết được tạo bằng thẻ <a>.", "answer": true, "explain": "Thẻ a cùng thuộc tính href."}, {"text": "Thẻ <td href=\"#lich\"> tạo được liên kết.", "answer": false, "explain": "td không có thuộc tính href để tạo liên kết."}]},
+  {"id": "ck1-b11-tf1", "sourceId": "b11-tf1", "lesson": 11, "level": "thong-hieu", "kind": "tf", "context": "Bạn Mai chèn ảnh lễ hội vào trang web.", "statements": [{"text": "Thẻ <img> cần thẻ đóng </img>.", "answer": false, "explain": "img là thẻ đơn."}, {"text": "src chỉ đường dẫn tới tệp ảnh.", "answer": true, "explain": "Đúng vai trò của src."}, {"text": "Chiều cao ảnh tự tính theo tỉ lệ.", "answer": true, "explain": "Chỉ đặt width thì height theo tỉ lệ."}, {"text": "alt là tiêu đề hiện trên thẻ trình duyệt.", "answer": false, "explain": "Tiêu đề thẻ trình duyệt do <title> quy định."}], "code": "<img src=\"anh/le-hoi.png\" alt=\"Lễ hội\" width=\"400\">"},
+  {"id": "ck1-b11-tf2", "sourceId": "b11-tf2", "lesson": 11, "level": "van-dung", "kind": "tf", "context": "Trang câu lạc bộ Âm nhạc có đoạn mã sau.", "statements": [{"text": "Video có nút phát và dừng.", "answer": true, "explain": "Có thuộc tính controls."}, {"text": "Trình phát âm thanh hiện đầy đủ nút điều khiển.", "answer": false, "explain": "Thẻ audio thiếu controls."}, {"text": "Muốn có ảnh chờ cho video, dùng poster.", "answer": true, "explain": "poster là ảnh hiện trước khi phát."}, {"text": "Thẻ <audio> dùng để chèn ảnh.", "answer": false, "explain": "audio chèn âm thanh."}], "code": "<video src=\"a.mp4\" width=\"480\" controls></video>\n<audio src=\"b.mp3\"></audio>"},
+  {"id": "ck1-b11-tf3", "sourceId": "b11-tf3", "lesson": 11, "level": "thong-hieu", "kind": "tf", "context": "Trang trường có đoạn mã sau.", "statements": [{"text": "Đoạn mã tạo khung nội tuyến.", "answer": true, "explain": "iframe là khung nội tuyến."}, {"text": "Trang lich.html hiện ngay trong khung.", "answer": true, "explain": "src chỉ trang được nhúng."}, {"text": "width, height quy định số hàng và cột.", "answer": false, "explain": "Đó là chiều rộng và cao của khung."}, {"text": "Người xem phải tải lich.html về mới thấy.", "answer": false, "explain": "Trình duyệt hiển thị trực tiếp."}], "code": "<iframe src=\"lich.html\" width=\"600\" height=\"400\"></iframe>"},
+  {"id": "ck1-b12-tf1", "sourceId": "b12-tf1", "lesson": 12, "level": "nhan-biet", "kind": "tf", "context": "Biểu mẫu đăng nhập có đoạn mã sau.", "statements": [{"text": "Ô password che kí tự khi nhập.", "answer": true, "explain": "Đúng tác dụng của password."}, {"text": "Nhãn \"Tên\" gắn với ô có id=\"u\".", "answer": true, "explain": "for trùng id."}, {"text": "type=\"submit\" tạo ô nhập nhiều dòng.", "answer": false, "explain": "submit tạo nút gửi."}, {"text": "<form> là thẻ đơn.", "answer": false, "explain": "form có thẻ đóng </form>."}], "code": "<form>\n  <label for=\"u\">Tên</label> <input id=\"u\" type=\"text\">\n  <input type=\"password\">\n  <input type=\"submit\" value=\"Đăng nhập\">\n</form>"},
+  {"id": "ck1-b12-tf2", "sourceId": "b12-tf2", "lesson": 12, "level": "thong-hieu", "kind": "tf", "context": "Biểu mẫu khảo sát có hai nút radio cùng name=\"khoi\" và hai ô checkbox chọn môn.", "statements": [{"text": "Có thể chọn cả hai nút radio.", "answer": false, "explain": "Radio cùng name chỉ chọn một."}, {"text": "Có thể đánh dấu cả hai checkbox.", "answer": true, "explain": "Checkbox chọn độc lập."}, {"text": "Nút radio thuộc thẻ <textarea>.", "answer": false, "explain": "Radio là thẻ input."}, {"text": "Cùng name giúp hai radio thành một nhóm.", "answer": true, "explain": "Đúng."}]},
+  {"id": "ck1-b12-tf3", "sourceId": "b12-tf3", "lesson": 12, "level": "van-dung", "kind": "tf", "context": "Một biểu mẫu góp ý cần chọn lớp và viết ý kiến dài.", "statements": [{"text": "Dùng <select> với <option> để chọn lớp.", "answer": true, "explain": "Phù hợp."}, {"text": "Ý kiến dài nên dùng <textarea>.", "answer": true, "explain": "textarea nhập nhiều dòng."}, {"text": "rows của <textarea> quy định số cột.", "answer": false, "explain": "rows là số hàng, cols là số cột."}, {"text": "Mỗi <option> là một ô nhập chữ.", "answer": false, "explain": "option là một lựa chọn trong danh sách."}]},
+  {"id": "ck1-b13-tf1", "sourceId": "b13-tf1", "lesson": 13, "level": "nhan-biet", "kind": "tf", "context": "Trang web có đoạn mã sau.", "statements": [{"text": "Đây là CSS ngoài.", "answer": false, "explain": "Viết trong thẻ style là CSS trong."}, {"text": "h1, p là bộ chọn.", "answer": true, "explain": "Đúng."}, {"text": "green là tên thuộc tính.", "answer": false, "explain": "green là giá trị."}, {"text": "Cả h1 và p đều có chữ màu xanh lá.", "answer": true, "explain": "Dấu phẩy áp dụng cho cả hai."}], "code": "<style>\n  h1, p { color: green; }\n</style>"},
+  {"id": "ck1-b13-tf2", "sourceId": "b13-tf2", "lesson": 13, "level": "thong-hieu", "kind": "tf", "context": "Nhiều trang web cùng liên kết tới tệp giao-dien.css bằng thẻ <link>.", "statements": [{"text": "Sửa tệp CSS thì các trang cùng đổi.", "answer": true, "explain": "Ưu điểm của CSS ngoài."}, {"text": "Đây là CSS nội tuyến.", "answer": false, "explain": "Đây là CSS ngoài."}, {"text": "Thẻ <link> thường đặt trong <head>.", "answer": true, "explain": "Đúng vị trí."}, {"text": "Tệp .css phải chứa thẻ <body>.", "answer": false, "explain": "Tệp CSS chỉ chứa các mẫu định dạng."}]},
+  {"id": "ck1-b14-tf1", "sourceId": "b14-tf1", "lesson": 14, "level": "thong-hieu", "kind": "tf", "context": "Trang lớp có mẫu định dạng sau.", "statements": [{"text": "Đoạn văn được căn đều hai lề.", "answer": true, "explain": "justify."}, {"text": "16px là độ đậm của chữ.", "answer": false, "explain": "Đó là cỡ chữ."}, {"text": "Tên phông có dấu cách nên đặt trong nháy.", "answer": true, "explain": "Đúng."}, {"text": "Mẫu này áp dụng cho mọi phần tử h1.", "answer": false, "explain": "Chỉ áp dụng cho p."}], "code": "p {\n  font-family: \"Times New Roman\";\n  font-size: 16px;\n  text-align: justify;\n}"},
+  {"id": "ck1-b14-tf2", "sourceId": "b14-tf2", "lesson": 14, "level": "van-dung", "kind": "tf", "context": "Trang có ba mẫu: * { color: gray; }, p { color: red; } và p { color: blue; }.", "statements": [{"text": "Đoạn p có chữ màu red.", "answer": false, "explain": "Mẫu p viết sau cùng là blue."}, {"text": "Đoạn p có chữ màu blue.", "answer": true, "explain": "Cùng mức ưu tiên, mẫu sau thắng."}, {"text": "Bộ chọn * ưu tiên cao hơn bộ chọn p.", "answer": false, "explain": "* có mức ưu tiên thấp nhất."}, {"text": "Tiêu đề h1 có chữ màu gray.", "answer": true, "explain": "h1 chỉ khớp với *."}]},
 ];
 
-export const CK1_ESSAYS: CK1Essay[] = essayPicks.map(([lesson, num, level, rubric]) => {
-  const sourceId = `b${lesson}-es${num}`;
-  const q = extras[lesson - 1].essay.find((item) => item.id === sourceId);
-  if (!q) throw new Error(`Missing Essay ${sourceId}`);
-  return {
-    ...q,
-    id: `ck1-${sourceId}`,
-    sourceId,
-    lesson,
-    level,
-    rubric,
-    kind: "essay" as const,
-  };
-});
+export const CK1_ESSAYS: CK1Essay[] = [
+  {"id": "ck1-b3-es1", "sourceId": "b3-es1", "lesson": 3, "level": "thong-hieu", "kind": "essay", "q": "Nêu điểm khác nhau giữa Hub và Switch khi truyền dữ liệu. Phòng máy 30 máy nên dùng thiết bị nào? (3–4 dòng)", "answer": "- Hub gửi tín hiệu tới tất cả các cổng, dễ xung đột.\n- Switch chỉ chuyển tới cổng của máy nhận, ít xung đột.\n- Phòng 30 máy nên dùng Switch.", "rubric": ["Nêu đúng cách truyền của Hub", "Nêu đúng cách truyền của Switch", "Chọn Switch", "Có giải thích lí do chọn"]},
+  {"id": "ck1-b6-es1", "sourceId": "b6-es1", "lesson": 6, "level": "van-dung", "kind": "essay", "q": "Một bạn trong lớp bị bình luận xúc phạm trên mạng. Nêu 3 việc em nên làm.", "answer": "- Động viên, không để bạn một mình.\n- Không hùa theo, không chia sẻ tiếp.\n- Báo cáo bình luận và nhờ thầy cô, người lớn hỗ trợ.", "rubric": ["Có việc hỗ trợ bạn", "Không đáp trả bằng lời xúc phạm", "Có báo cáo hoặc nhờ người lớn", "Nêu đủ 3 việc"]},
+  {"id": "ck1-b9-es1", "sourceId": "b9-es1", "lesson": 9, "level": "nhan-biet", "kind": "essay", "q": "Viết mã HTML tạo danh sách đánh số gồm ba môn: Toán, Văn, Tin.", "answer": "<ol>\n  <li>Toán</li>\n  <li>Văn</li>\n  <li>Tin</li>\n</ol>", "rubric": ["Dùng <ol>", "Mỗi môn nằm trong một <li>", "Đủ ba môn", "Đóng thẻ đầy đủ"]},
+  {"id": "ck1-b9-es2", "sourceId": "b9-es2", "lesson": 9, "level": "van-dung", "kind": "essay", "q": "Viết mã HTML tạo bảng 2 cột (Họ tên, Điểm) có 1 hàng tiêu đề và 2 hàng dữ liệu tự chọn.", "answer": "<table style=\"border:1px solid\">\n  <tr><th>Họ tên</th><th>Điểm</th></tr>\n  <tr><td>An</td><td>8</td></tr>\n  <tr><td>Bình</td><td>9</td></tr>\n</table>", "rubric": ["Có cặp thẻ <table>", "Đủ 3 hàng <tr>", "Hàng tiêu đề dùng <th>", "Mỗi hàng đủ 2 ô"]},
+  {"id": "ck1-b10-es1", "sourceId": "b10-es1", "lesson": 10, "level": "thong-hieu", "kind": "essay", "q": "Trang index.html cùng thư mục với gioithieu.html. Viết hai liên kết: tới gioithieu.html và tới https://moet.gov.vn.", "answer": "<a href=\"gioithieu.html\">Giới thiệu</a>\n<a href=\"https://moet.gov.vn\">Bộ GD&ĐT</a>", "rubric": ["Dùng thẻ <a> và href", "Liên kết trong dùng đường dẫn tương đối", "Liên kết ngoài có https://", "Mỗi liên kết có chữ hiển thị"]},
+  {"id": "ck1-b11-es1", "sourceId": "b11-es1", "lesson": 11, "level": "van-dung", "kind": "essay", "q": "Viết mã chèn ảnh san-truong.jpg rộng 300 có văn bản thay thế, và video khai-giang.mp4 rộng 400 có bộ điều khiển.", "answer": "<img src=\"san-truong.jpg\" width=\"300\" alt=\"Sân trường\">\n<video src=\"khai-giang.mp4\" width=\"400\" controls></video>", "rubric": ["Thẻ <img> đúng src", "Ảnh có width và alt", "Thẻ <video> đúng src, width", "Video có controls"]},
+  {"id": "ck1-b11-es2", "sourceId": "b11-es2", "lesson": 11, "level": "van-dung", "kind": "essay", "q": "Viết mã chèn tệp nhạc chuong.mp3 có bộ điều khiển và khung nội tuyến hiện trang noiquy.html, rộng 500, cao 300.", "answer": "<audio src=\"chuong.mp3\" controls></audio>\n<iframe src=\"noiquy.html\" width=\"500\" height=\"300\"></iframe>", "rubric": ["Thẻ <audio> đúng src", "Âm thanh có controls", "Thẻ <iframe> đúng src", "Khung đúng width và height"]},
+  {"id": "ck1-b12-es1", "sourceId": "b12-es1", "lesson": 12, "level": "van-dung", "kind": "essay", "q": "Viết biểu mẫu đăng nhập gồm ô Tên đăng nhập (có nhãn), ô Mật khẩu (có nhãn) và nút Đăng nhập.", "answer": "<form>\n  <label for=\"ten\">Tên đăng nhập</label>\n  <input id=\"ten\" type=\"text\">\n  <label for=\"mk\">Mật khẩu</label>\n  <input id=\"mk\" type=\"password\">\n  <input type=\"submit\" value=\"Đăng nhập\">\n</form>", "rubric": ["Có cặp thẻ <form>", "Nhãn gắn đúng bằng for và id", "Ô mật khẩu dùng type password", "Có nút submit"]},
+  {"id": "ck1-b12-es2", "sourceId": "b12-es2", "lesson": 12, "level": "van-dung-cao", "kind": "essay", "q": "Viết biểu mẫu khảo sát gồm: chọn một trong hai buổi Sáng/Chiều, chọn được nhiều môn (Bóng đá, Cầu lông) và nút Gửi.", "answer": "<form>\n  <input type=\"radio\" name=\"buoi\"> Sáng\n  <input type=\"radio\" name=\"buoi\"> Chiều\n  <input type=\"checkbox\" name=\"bongda\"> Bóng đá\n  <input type=\"checkbox\" name=\"caulong\"> Cầu lông\n  <input type=\"submit\" value=\"Gửi\">\n</form>", "rubric": ["Có <form> và nút Gửi", "Buổi học dùng radio", "Hai radio cùng name", "Môn học dùng checkbox"]},
+  {"id": "ck1-b14-es1", "sourceId": "b14-es1", "lesson": 14, "level": "thong-hieu", "kind": "essay", "q": "Viết mẫu CSS cho thẻ h1: chữ màu đỏ, cỡ 24px, căn giữa.", "answer": "h1 {\n  color: red;\n  font-size: 24px;\n  text-align: center;\n}", "rubric": ["Đúng bộ chọn h1 và ngoặc nhọn", "color: red", "font-size: 24px", "text-align: center"]},
+];
 
 export const CK1_QUESTIONS: CK1Question[] = [...CK1_MC, ...CK1_TF, ...CK1_ESSAYS];

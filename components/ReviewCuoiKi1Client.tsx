@@ -173,10 +173,10 @@ export default function ReviewCuoiKi1Client() {
           </p>
           <div className="mt-4 flex flex-wrap gap-2 text-xs font-semibold">
             <span className="rounded-full bg-white/20 px-3 py-1">
-              Bài 1–8 (đã kiểm tra GK1): đúng 20% (12 TNKQ · 3 Đ/S · 2 Tự luận)
+              Bài 1–8 (đã kiểm tra GK1): đúng 20% (24 TNKQ · 2 Tự luận)
             </span>
             <span className="rounded-full bg-white/20 px-3 py-1">
-              Bài 9–14 (HTML nâng cao & CSS): 80% (48 TNKQ · 12 Đ/S · 8 Tự luận)
+              Bài 9–14 (HTML nâng cao & CSS): 80% (36 TNKQ · 15 Đ/S · 8 Tự luận)
             </span>
           </div>
         </header>
@@ -277,7 +277,7 @@ export default function ReviewCuoiKi1Client() {
                   </select>
                 </label>
                 <p className="mt-5 text-xs leading-relaxed text-ink-soft">
-                  Không giới hạn thời gian. Tỉ trọng đề cương đảm bảo <strong>≤ 20% nội dung Giữa kì 1 (Bài 1–8)</strong> và <strong>80% nội dung mới (Bài 9–14)</strong>.
+                  Không giới hạn thời gian. Nội dung Giữa kì 1 (Bài 1–8) chiếm <strong>20%</strong>, nội dung mới (Bài 9–14) chiếm <strong>80%</strong> số ý trắc nghiệm và số câu tự luận.
                 </p>
               </aside>
 
