@@ -66,6 +66,31 @@ export default function HomeClient({ counts }: { counts: Record<string, LessonCo
           )}
         </header>
 
+                <Link
+          href="/on-tap/cuoi-ki-1"
+          className="mt-6 flex items-center justify-between gap-4 rounded-2xl border-2 border-teal-500/40 bg-gradient-to-r from-teal-50 via-emerald-50/70 to-sky-50 p-5 shadow-card transition hover:-translate-y-0.5 hover:shadow-card-hover sm:p-6"
+        >
+          <div>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="rounded-full bg-teal-600 px-2.5 py-0.5 font-mono text-[11px] font-bold text-white">
+                MỚI · CUỐI HỌC KÌ I
+              </span>
+              <span className="rounded-full bg-teal-100 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-teal-800">
+                20% Bài 1–8 · 80% Bài 9–14
+              </span>
+            </div>
+            <p className="mt-2 font-display text-lg font-bold text-ink">
+              📘 Đề cương Ôn tập Cuối kì 1 — Bài 1–14
+            </p>
+            <p className="mt-1 text-sm text-ink-soft">
+              60 TNKQ · 15 Đúng/Sai (60 ý) · 10 Tự luận · Lọc theo bài/mức độ · Lưu Google Sheets
+            </p>
+          </div>
+          <span className="shrink-0 rounded-full bg-teal-700 px-4 py-2 text-sm font-semibold text-white">
+            Ôn tập →
+          </span>
+        </Link>
+
         <Link href="/on-tap/bai-1-8" className="mt-8 flex items-center justify-between gap-4 rounded-2xl border-2 border-sea/30 bg-white p-5 shadow-card sm:p-6">
           <div><p className="font-display text-lg font-bold text-ink">📚 Đề cương ôn tập — Bài 1–8</p><p className="mt-1 text-sm text-ink-soft">60 TNKQ · 12 đúng–sai · 8 tự luận · Lưu kết quả Google Sheets</p></div>
           <span className="shrink-0 rounded-full bg-sea-deep px-4 py-2 text-sm font-medium text-white">Ôn tập →</span>
