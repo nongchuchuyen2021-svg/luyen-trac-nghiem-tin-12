@@ -138,7 +138,7 @@ export default function QuizClient({
     return (
       <main className="playground min-h-screen pb-16">
         <div className="mx-auto max-w-2xl px-5 pt-12 sm:px-8">
-          <div className="animate-pop-in rounded-2xl border border-ink/5 bg-white p-8 text-center shadow-card">
+          <div className="animate-pop-in rounded-2xl border border-ink/5 bg-panel p-8 text-center shadow-card">
             <p className="text-6xl">{emoji}</p>
             <h1 className="mt-3 font-display text-2xl font-bold text-ink">
               {correctCount}/{quiz.length} câu đúng · {scorePercent}%
@@ -159,14 +159,14 @@ export default function QuizClient({
               {onBack ? (
                 <button
                   onClick={onBack}
-                  className="rounded-full border border-ink/10 bg-white px-6 py-2.5 font-medium text-ink-soft transition hover:border-sea/40 hover:text-sea-deep"
+                  className="rounded-full border border-ink/10 bg-panel px-6 py-2.5 font-medium text-ink-soft transition hover:border-sea/40 hover:text-sea-deep"
                 >
                   ← Chọn phần khác
                 </button>
               ) : (
                 <Link
                   href="/"
-                  className="rounded-full border border-ink/10 bg-white px-6 py-2.5 font-medium text-ink-soft transition hover:border-sea/40 hover:text-sea-deep"
+                  className="rounded-full border border-ink/10 bg-panel px-6 py-2.5 font-medium text-ink-soft transition hover:border-sea/40 hover:text-sea-deep"
                 >
                   Chọn bài khác
                 </Link>
@@ -192,11 +192,11 @@ export default function QuizClient({
                 {wrongQuestions.map((item) => (
                   <li
                     key={item.id}
-                    className="rounded-xl border border-berry/20 bg-white p-4 shadow-card"
+                    className="rounded-xl border border-berry/20 bg-panel p-4 shadow-card"
                   >
                     <p className="text-sm font-medium text-ink">{item.q}</p>
                     {item.code && item.code !== "?" && (
-                      <pre className="mt-2 overflow-x-auto rounded-lg bg-ink/95 p-3 font-mono text-xs leading-relaxed text-green-300">
+                      <pre className="mt-2 overflow-x-auto rounded-lg border border-ink/10 bg-code p-3 font-mono text-xs leading-relaxed text-green-300">
                         {item.code}
                       </pre>
                     )}
@@ -225,14 +225,14 @@ export default function QuizClient({
             {onBack ? (
               <button
                 onClick={onBack}
-                className="rounded-full border border-ink/10 bg-white px-3 py-1.5 font-mono text-xs text-ink-soft transition hover:border-sea/40 hover:text-sea-deep"
+                className="rounded-full border border-ink/10 bg-panel px-3 py-1.5 font-mono text-xs text-ink-soft transition hover:border-sea/40 hover:text-sea-deep"
               >
                 ← Quay lại
               </button>
             ) : (
               <Link
                 href="/"
-                className="rounded-full border border-ink/10 bg-white px-3 py-1.5 font-mono text-xs text-ink-soft transition hover:border-sea/40 hover:text-sea-deep"
+                className="rounded-full border border-ink/10 bg-panel px-3 py-1.5 font-mono text-xs text-ink-soft transition hover:border-sea/40 hover:text-sea-deep"
               >
                 ← Trang chủ
               </Link>
@@ -245,7 +245,7 @@ export default function QuizClient({
           <h1 className="mt-3 font-display text-lg font-semibold leading-snug text-ink">
             {lessonTitle}
           </h1>
-          <p className="font-mono text-xs text-ink-soft/60">{topicName}</p>
+          <p className="font-mono text-xs text-ink-soft/80">{topicName}</p>
           <div className="mt-3 h-2 overflow-hidden rounded-full bg-ink/5">
             <div
               className="h-full rounded-full bg-gradient-to-r from-sea to-coral transition-all duration-300"
@@ -255,10 +255,10 @@ export default function QuizClient({
         </header>
 
         <div key={q.id} className="mt-6 animate-pop-in">
-          <div className="rounded-2xl border border-ink/5 bg-white p-5 shadow-card sm:p-6">
+          <div className="rounded-2xl border border-ink/5 bg-panel p-5 shadow-card sm:p-6">
             <p className="text-base font-medium leading-relaxed text-ink">{q.q}</p>
             {q.code && q.code !== "?" && (
-              <pre className="mt-3 overflow-x-auto rounded-lg bg-ink/95 p-3.5 font-mono text-sm leading-relaxed text-green-300">
+              <pre className="mt-3 overflow-x-auto rounded-lg border border-ink/10 bg-code p-3.5 font-mono text-sm leading-relaxed text-green-300">
                 {q.code}
               </pre>
             )}
@@ -269,14 +269,14 @@ export default function QuizClient({
               const isPicked = picked === i;
               const isCorrect = i === q.correctIndex;
               let cls =
-                "border-ink/10 bg-white hover:border-sea/50 hover:bg-sea/5";
+                "border-ink/10 bg-panel hover:border-sea/50 hover:bg-sea/5";
               if (picked !== null) {
                 if (isCorrect) {
                   cls = "border-leaf bg-leaf/10";
                 } else if (isPicked) {
                   cls = "border-berry bg-berry/10 animate-wiggle";
                 } else {
-                  cls = "border-ink/5 bg-white/60 opacity-60";
+                  cls = "border-ink/5 bg-panel/60 opacity-60";
                 }
               }
               return (
@@ -312,7 +312,7 @@ export default function QuizClient({
           {picked !== null && (
             <div
               ref={feedbackRef}
-              className="mt-4 animate-pop-in rounded-xl border border-ink/5 bg-white p-4 shadow-card"
+              className="mt-4 animate-pop-in rounded-xl border border-ink/5 bg-panel p-4 shadow-card"
             >
               <p
                 className={`font-display text-sm font-semibold ${

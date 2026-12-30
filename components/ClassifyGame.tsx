@@ -18,8 +18,8 @@ const CARD_COLORS = [
   { border: "border-coral/50", bg: "bg-coral/5", text: "text-coral" },
   { border: "border-leaf/50", bg: "bg-leaf/5", text: "text-leaf-deep" },
   { border: "border-gold/50", bg: "bg-gold/5", text: "text-gold-deep" },
-  { border: "border-purple-500/40", bg: "bg-purple-500/5", text: "text-purple-700" },
-  { border: "border-pink-400/40", bg: "bg-pink-400/5", text: "text-pink-700" },
+  { border: "border-purple-500/40", bg: "bg-purple-500/5", text: "text-purple-300" },
+  { border: "border-pink-400/40", bg: "bg-pink-400/5", text: "text-pink-300" },
 ];
 
 type PlacedMap = Record<string, ClassifyItem[]>;
@@ -100,7 +100,7 @@ export default function ClassifyGameClient({
   }
 
   function chipClass(categoryId: string, item: ClassifyItem): string {
-    if (!checked) return "border-ink/15 bg-white text-ink hover:border-sea/40";
+    if (!checked) return "border-ink/15 bg-panel text-ink hover:border-sea/40";
     return item.categoryId === categoryId ? "border-leaf bg-leaf/10 text-leaf-deep" : "border-berry bg-berry/10 text-berry";
   }
 
@@ -112,7 +112,7 @@ export default function ClassifyGameClient({
             {onBack ? (
               <button
                 onClick={onBack}
-                className="rounded-full border border-ink/10 bg-white px-3 py-1.5 font-mono text-xs text-ink-soft transition hover:border-sea/40 hover:text-sea-deep"
+                className="rounded-full border border-ink/10 bg-panel px-3 py-1.5 font-mono text-xs text-ink-soft transition hover:border-sea/40 hover:text-sea-deep"
               >
                 ← Quay lại
               </button>
@@ -128,7 +128,7 @@ export default function ClassifyGameClient({
         </header>
 
         {checked && (
-          <div className="mt-4 animate-pop-in rounded-2xl border border-ink/5 bg-white p-4 text-center shadow-card">
+          <div className="mt-4 animate-pop-in rounded-2xl border border-ink/5 bg-panel p-4 text-center shadow-card">
             <p className="text-3xl">{scorePercent === 100 ? "🎉" : scorePercent >= 60 ? "💪" : "📖"}</p>
             <p className="mt-1 font-display text-lg font-bold text-ink">
               {correctCount}/{total} đúng nhóm · {scorePercent}%
@@ -146,7 +146,7 @@ export default function ClassifyGameClient({
               {onBack && (
                 <button
                   onClick={onBack}
-                  className="rounded-full border border-ink/10 bg-white px-5 py-2 font-medium text-ink-soft transition hover:border-sea/40 hover:text-sea-deep"
+                  className="rounded-full border border-ink/10 bg-panel px-5 py-2 font-medium text-ink-soft transition hover:border-sea/40 hover:text-sea-deep"
                 >
                   ← Chọn phần khác
                 </button>
@@ -194,7 +194,7 @@ export default function ClassifyGameClient({
         {/* Túi thẻ chưa xếp */}
         {!checked && (
           <div className="mt-5">
-            <p className="font-mono text-[11px] text-ink-soft/60">
+            <p className="font-mono text-[11px] text-ink-soft/80">
               {pool.length > 0 ? "Chạm chọn 1 thẻ rồi chạm vào đúng nhóm bên trên:" : "Đã xếp hết — kiểm tra thôi!"}
             </p>
             <div className="mt-2 flex flex-wrap gap-2.5">
@@ -202,7 +202,7 @@ export default function ClassifyGameClient({
                 <button
                   key={item.id}
                   onClick={() => toggleSelect(item.id)}
-                  className={`rounded-2xl border-2 bg-white px-3.5 py-2.5 text-left text-sm font-medium text-ink shadow-card transition ${
+                  className={`rounded-2xl border-2 bg-panel px-3.5 py-2.5 text-left text-sm font-medium text-ink shadow-card transition ${
                     selectedId === item.id ? "border-sea bg-sea/10 scale-[1.03]" : "border-ink/10"
                   }`}
                 >
@@ -217,7 +217,7 @@ export default function ClassifyGameClient({
           <div className="mt-4 space-y-2">
             <h3 className="font-display text-sm font-semibold text-ink">📌 Các mẩu cần ôn lại</h3>
             {wrongItems.map((it) => (
-              <div key={it.id} className="rounded-xl border border-ink/5 bg-white p-3.5 shadow-card">
+              <div key={it.id} className="rounded-xl border border-ink/5 bg-panel p-3.5 shadow-card">
                 <p className="text-sm font-medium text-ink">{it.label}</p>
                 <p className="mt-1 text-xs leading-relaxed text-ink-soft">{it.explain}</p>
               </div>

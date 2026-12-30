@@ -12,12 +12,25 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+html {
+  color-scheme: dark;
+}
+
+/* Lớp nền: ánh sáng cyan/tím + lưới mờ, giống web Toán 12 */
 body {
-  background-color: #f5f8f9;
+  background-color: #080d1a;
+  background-image:
+    radial-gradient(circle at 15% 15%, rgba(6, 182, 212, 0.1) 0%, transparent 40%),
+    radial-gradient(circle at 85% 20%, rgba(139, 92, 246, 0.1) 0%, transparent 45%),
+    radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.06) 0%, transparent 50%),
+    linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+  background-attachment: fixed;
 }
 
 :focus-visible {
-  outline: 2px solid #0d7c86;
+  outline: 2px solid #22d3ee;
   outline-offset: 2px;
   border-radius: 4px;
 }
@@ -32,8 +45,36 @@ body {
   }
 }
 
-/* Nền chấm nhẹ, thưa hơn và nhạt hơn bản lớp 10 cho đỡ rối mắt */
-.playground {
-  background-image: radial-gradient(circle, #d8e6e8 1.5px, transparent 1.5px);
-  background-size: 28px 28px;
+/* Hạt và ký hiệu bay: nằm SAU nội dung nên không che chữ */
+.nen-dong {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.glow-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(6, 182, 212, 0.6) 30%, rgba(139, 92, 246, 0.7) 70%, transparent);
+  box-shadow: 0 0 12px rgba(6, 182, 212, 0.4);
+}
+
+/* Các mục trong danh sách hiện lần lượt */
+.stagger > * {
+  animation: fade-in-up 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.stagger > *:nth-child(2) { animation-delay: 40ms; }
+.stagger > *:nth-child(3) { animation-delay: 80ms; }
+.stagger > *:nth-child(4) { animation-delay: 120ms; }
+.stagger > *:nth-child(5) { animation-delay: 160ms; }
+.stagger > *:nth-child(6) { animation-delay: 200ms; }
+.stagger > *:nth-child(n + 7) { animation-delay: 240ms; }
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.vong-tien-do {
+  transition: stroke-dashoffset 0.8s cubic-bezier(0.4, 0, 0.2, 1);
 }

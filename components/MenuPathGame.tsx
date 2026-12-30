@@ -161,7 +161,7 @@ export default function MenuPathGameClient({
     return (
       <main className="playground min-h-screen pb-16">
         <div className="mx-auto max-w-2xl px-5 pt-8 sm:px-8">
-          <div className="rounded-2xl border border-ink/5 bg-white p-5 text-center shadow-card">
+          <div className="rounded-2xl border border-ink/5 bg-panel p-5 text-center shadow-card">
             <p className="text-4xl">{scorePercent === 100 ? "🎉" : scorePercent >= 60 ? "💪" : "📖"}</p>
             <h2 className="mt-2 font-display text-xl font-bold text-ink">
               {correctCount}/{n} đúng đường đi · {scorePercent}%
@@ -179,7 +179,7 @@ export default function MenuPathGameClient({
               {onBack && (
                 <button
                   onClick={onBack}
-                  className="rounded-full border border-ink/10 bg-white px-6 py-2.5 font-medium text-ink-soft transition hover:border-sea/40 hover:text-sea-deep"
+                  className="rounded-full border border-ink/10 bg-panel px-6 py-2.5 font-medium text-ink-soft transition hover:border-sea/40 hover:text-sea-deep"
                 >
                   ← Chọn phần khác
                 </button>
@@ -191,7 +191,7 @@ export default function MenuPathGameClient({
             <div className="mt-4 space-y-2">
               <h3 className="font-display text-sm font-semibold text-ink">📌 Các đường đi cần ôn lại</h3>
               {wrongItems.map((w) => (
-                <div key={w.id} className="rounded-xl border border-ink/5 bg-white p-3.5 shadow-card">
+                <div key={w.id} className="rounded-xl border border-ink/5 bg-panel p-3.5 shadow-card">
                   <p className="text-sm font-medium text-ink">{w.goal}</p>
                   <p className="mt-1 font-mono text-xs leading-relaxed text-sea-deep">{w.path.join(" → ")}</p>
                   <p className="mt-1 text-xs leading-relaxed text-ink-soft">{w.explain}</p>
@@ -212,7 +212,7 @@ export default function MenuPathGameClient({
             {onBack ? (
               <button
                 onClick={onBack}
-                className="rounded-full border border-ink/10 bg-white px-3 py-1.5 font-mono text-xs text-ink-soft transition hover:border-sea/40 hover:text-sea-deep"
+                className="rounded-full border border-ink/10 bg-panel px-3 py-1.5 font-mono text-xs text-ink-soft transition hover:border-sea/40 hover:text-sea-deep"
               >
                 ← Quay lại
               </button>
@@ -227,13 +227,13 @@ export default function MenuPathGameClient({
           <p className="mt-1 text-sm leading-relaxed text-ink-soft">{game.instructions}</p>
         </header>
 
-        <div className="mt-2 font-mono text-[11px] text-ink-soft/60">
+        <div className="mt-2 font-mono text-[11px] text-ink-soft/80">
           Thử thách {current + 1}/{n}
         </div>
 
         {/* Mục tiêu thao tác */}
-        <div className="mt-2 rounded-2xl border border-ink/5 bg-white p-4 text-center shadow-card">
-          <p className="font-mono text-[10px] uppercase tracking-wider text-ink-soft/60">🎯 Mục tiêu</p>
+        <div className="mt-2 rounded-2xl border border-ink/5 bg-panel p-4 text-center shadow-card">
+          <p className="font-mono text-[10px] uppercase tracking-wider text-ink-soft/80">🎯 Mục tiêu</p>
           <p className="mt-1 text-sm font-semibold text-ink">{q.goal}</p>
         </div>
 
@@ -266,10 +266,10 @@ export default function MenuPathGameClient({
                       : isWrong
                         ? "border-berry bg-berry/10 font-medium text-berry"
                         : chip
-                          ? "border-sea/40 bg-white font-medium text-ink shadow-card"
+                          ? "border-sea/40 bg-panel font-medium text-ink shadow-card"
                           : dragOverIdx === i
                             ? "border-sea bg-sea/10 border-dashed"
-                            : "border-ink/15 border-dashed bg-white/50 text-ink-soft/50"
+                            : "border-ink/15 border-dashed bg-panel/50 text-ink-soft/80"
                   }`}
                 >
                   {chip ? chip.label : "Chạm để đặt bước vào đây…"}
@@ -283,7 +283,7 @@ export default function MenuPathGameClient({
         {/* Túi thẻ menu — có lẫn bẫy */}
         {!checked && (
           <div className="mt-5">
-            <p className="font-mono text-[11px] text-ink-soft/60">
+            <p className="font-mono text-[11px] text-ink-soft/80">
               {pool.length > 0 ? "Chạm chọn 1 thẻ rồi chạm (hoặc kéo) vào đúng vị trí — coi chừng có thẻ bẫy:" : "Đã xếp hết — kiểm tra thôi!"}
             </p>
             <div className="mt-2 flex flex-wrap gap-2.5">
@@ -293,7 +293,7 @@ export default function MenuPathGameClient({
                   draggable
                   onDragStart={() => setSelectedId(chip.id)}
                   onClick={() => toggleSelect(chip.id)}
-                  className={`cursor-grab rounded-2xl border-2 bg-white px-3.5 py-2.5 text-sm font-medium text-ink shadow-card transition active:cursor-grabbing ${
+                  className={`cursor-grab rounded-2xl border-2 bg-panel px-3.5 py-2.5 text-sm font-medium text-ink shadow-card transition active:cursor-grabbing ${
                     selectedId === chip.id ? "border-sea bg-sea/10 scale-[1.03]" : "border-ink/10"
                   }`}
                 >

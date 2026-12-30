@@ -299,7 +299,7 @@ export default function KiemTraTx2Client() {
         <div className="mb-6 flex items-center justify-between">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 rounded-full border border-ink/10 bg-white px-3.5 py-1.5 font-mono text-xs font-medium text-ink-soft shadow-sm transition hover:border-ink/20 hover:text-ink"
+            className="inline-flex items-center gap-1.5 rounded-full border border-ink/10 bg-panel px-3.5 py-1.5 font-mono text-xs font-medium text-ink-soft shadow-sm transition hover:border-ink/20 hover:text-ink"
           >
             ← Trang chủ
           </Link>
@@ -311,7 +311,7 @@ export default function KiemTraTx2Client() {
           </Link>
         </div>
 
-        <div className="overflow-hidden rounded-3xl border border-ink/10 bg-white p-6 shadow-card sm:p-8">
+        <div className="overflow-hidden rounded-3xl border border-ink/10 bg-panel p-6 shadow-card sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-ink/5 pb-4">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-sea/10 px-3 py-1 font-mono text-xs font-bold text-sea">
               📝 ĐÁNH GIÁ THƯỜNG XUYÊN SỐ 2
@@ -358,7 +358,7 @@ export default function KiemTraTx2Client() {
             </div>
           </div>
 
-          <div className="mt-6 rounded-2xl border border-ink/10 bg-slate-50/70 p-4">
+          <div className="mt-6 rounded-2xl border border-ink/10 bg-panel-2/70 p-4">
             <h3 className="font-display text-xs font-bold uppercase tracking-wider text-ink-soft">
               Phạm vi ma trận kiến thức (Bài 7–11 · HTML):
             </h3>
@@ -371,7 +371,7 @@ export default function KiemTraTx2Client() {
             </ul>
           </div>
 
-          <div className="mt-6 rounded-2xl border border-sea/25 bg-gradient-to-br from-sea/[0.04] via-white to-leaf/[0.04] p-5 shadow-sm">
+          <div className="mt-6 rounded-2xl border border-sea/25 bg-gradient-to-br from-sea/[0.04] via-panel to-leaf/[0.04] p-5 shadow-sm">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2.5">
                 <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-sea text-white text-base shadow-sm">
@@ -418,7 +418,7 @@ export default function KiemTraTx2Client() {
                   value={hoTen}
                   onChange={(e) => setHoTen(e.target.value)}
                   placeholder="Ví dụ: Hoàng Minh Châu"
-                  className="mt-1 w-full rounded-xl border border-ink/15 bg-white px-3.5 py-2.5 text-sm font-medium text-ink placeholder:text-ink-soft/40 focus:border-sea focus:outline-none focus:ring-2 focus:ring-sea/20"
+                  className="mt-1 w-full rounded-xl border border-ink/15 bg-panel px-3.5 py-2.5 text-sm font-medium text-ink placeholder:text-ink-soft/80 focus:border-sea focus:outline-none focus:ring-2 focus:ring-sea/20"
                 />
               </label>
               <label className="block sm:w-36">
@@ -429,7 +429,7 @@ export default function KiemTraTx2Client() {
                   value={lop}
                   onChange={(e) => setLop(e.target.value)}
                   placeholder="Ví dụ: 12A1"
-                  className="mt-1 w-full rounded-xl border border-ink/15 bg-white px-3.5 py-2.5 text-sm font-medium uppercase text-ink placeholder:text-ink-soft/40 focus:border-sea focus:outline-none focus:ring-2 focus:ring-sea/20"
+                  className="mt-1 w-full rounded-xl border border-ink/15 bg-panel px-3.5 py-2.5 text-sm font-medium uppercase text-ink placeholder:text-ink-soft/80 focus:border-sea focus:outline-none focus:ring-2 focus:ring-sea/20"
                 />
               </label>
             </div>
@@ -460,7 +460,7 @@ export default function KiemTraTx2Client() {
               {starting ? "Đang kiểm tra giờ mở bài…" : "Bắt đầu làm bài kiểm tra 🚀"}
             </button>
             {!thongTinHopLe && (
-              <p className="mt-2 text-center font-mono text-xs text-ink-soft/70">
+              <p className="mt-2 text-center font-mono text-xs text-ink-soft/90">
                 Nhập đầy đủ Họ tên và Lớp để kích hoạt nút bắt đầu
               </p>
             )}
@@ -482,7 +482,7 @@ export default function KiemTraTx2Client() {
 
     return (
       <div className="mx-auto max-w-4xl px-4 py-6">
-        <div className="sticky top-3 z-30 mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-ink/10 bg-white/95 px-4 py-3 shadow-card backdrop-blur">
+        <div className="sticky top-3 z-30 mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-ink/10 bg-panel/95 px-4 py-3 shadow-card backdrop-blur">
           <div className="flex items-center gap-3">
             <span className="font-display text-sm font-bold text-ink sm:text-base">
               📝 TX2 · Bài 7–11
@@ -531,7 +531,7 @@ export default function KiemTraTx2Client() {
         <div className="grid gap-6 md:grid-cols-[1fr_240px]">
           <div ref={cauHoiRef}>
             {isMc && mcQuestion && (
-              <div className="rounded-3xl border border-ink/10 bg-white p-6 shadow-card sm:p-8">
+              <div className="rounded-3xl border border-ink/10 bg-panel p-6 shadow-card sm:p-8">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-ink/5 pb-3">
                   <span className="font-mono text-xs font-bold text-sea">
                     PHẦN I · TNKQ · CÂU {cauHienTai + 1}/{de.mc.length}
@@ -561,7 +561,7 @@ export default function KiemTraTx2Client() {
                         className={`flex w-full items-start gap-3.5 rounded-2xl border-2 p-4 text-left transition ${
                           selected
                             ? "border-sea bg-sea/[0.06] shadow-sm"
-                            : "border-ink/10 bg-white hover:border-sea/40 hover:bg-cream/50"
+                            : "border-ink/10 bg-panel hover:border-sea/40 hover:bg-cream/50"
                         }`}
                       >
                         <span
@@ -584,7 +584,7 @@ export default function KiemTraTx2Client() {
             )}
 
             {!isMc && tfQuestion && (
-              <div className="rounded-3xl border border-ink/10 bg-white p-6 shadow-card sm:p-8">
+              <div className="rounded-3xl border border-ink/10 bg-panel p-6 shadow-card sm:p-8">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-ink/5 pb-3">
                   <span className="font-mono text-xs font-bold text-coral">
                     PHẦN II · ĐÚNG / SAI · CÂU {tfIdx + 1}/{de.tf.length}
@@ -626,7 +626,7 @@ export default function KiemTraTx2Client() {
                               className={`rounded-xl border-2 px-3.5 py-1.5 font-mono text-xs font-bold transition ${
                                 current === true
                                   ? "border-leaf-deep bg-leaf-deep text-white shadow-sm"
-                                  : "border-ink/15 bg-white text-ink-soft hover:border-leaf-deep/50"
+                                  : "border-ink/15 bg-panel text-ink-soft hover:border-leaf-deep/50"
                               }`}
                             >
                               Đúng
@@ -637,7 +637,7 @@ export default function KiemTraTx2Client() {
                               className={`rounded-xl border-2 px-3.5 py-1.5 font-mono text-xs font-bold transition ${
                                 current === false
                                   ? "border-berry bg-berry text-white shadow-sm"
-                                  : "border-ink/15 bg-white text-ink-soft hover:border-berry/50"
+                                  : "border-ink/15 bg-panel text-ink-soft hover:border-berry/50"
                               }`}
                             >
                               Sai
@@ -658,7 +658,7 @@ export default function KiemTraTx2Client() {
                   setCauHienTai((c) => Math.max(0, c - 1));
                 }}
                 disabled={cauHienTai === 0}
-                className="rounded-xl border border-ink/10 bg-white px-4 py-2.5 font-mono text-xs font-semibold text-ink shadow-sm transition hover:bg-cream disabled:opacity-40"
+                className="rounded-xl border border-ink/10 bg-panel px-4 py-2.5 font-mono text-xs font-semibold text-ink shadow-sm transition hover:bg-cream disabled:opacity-40"
               >
                 ← Câu trước
               </button>
@@ -685,7 +685,7 @@ export default function KiemTraTx2Client() {
           </div>
 
           {/* Bảng điều hướng câu hỏi */}
-          <div className="h-fit rounded-3xl border border-ink/10 bg-white p-5 shadow-card md:sticky md:top-24">
+          <div className="h-fit rounded-3xl border border-ink/10 bg-panel p-5 shadow-card md:sticky md:top-24">
             <h3 className="font-display text-sm font-bold text-ink">
               Phần I · TNKQ (1–{de.mc.length})
             </h3>
@@ -738,7 +738,7 @@ export default function KiemTraTx2Client() {
                         : isDone
                         ? "border border-leaf/40 bg-leaf/15 text-leaf-deep"
                         : isPartial
-                        ? "border border-amber-400 bg-amber-50 text-amber-800"
+                        ? "border border-amber-400 bg-amber-500/10 text-amber-300"
                         : "border border-ink/10 bg-cream text-ink-soft hover:border-coral/40"
                     }`}
                   >
@@ -756,7 +756,7 @@ export default function KiemTraTx2Client() {
                 <span className="h-3 w-3 rounded bg-leaf/25 border border-leaf/40 inline-block"></span> Đã làm đủ
               </div>
               <div className="flex items-center gap-2">
-                <span className="h-3 w-3 rounded bg-amber-100 border border-amber-400 inline-block"></span> Đang dở (Đ/S)
+                <span className="h-3 w-3 rounded bg-amber-500/20 border border-amber-400 inline-block"></span> Đang dở (Đ/S)
               </div>
               <div className="flex items-center gap-2">
                 <span className="h-3 w-3 rounded bg-cream border border-ink/10 inline-block"></span> Chưa làm
@@ -766,8 +766,8 @@ export default function KiemTraTx2Client() {
         </div>
 
         {hoiXacNhanNop && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 p-4 backdrop-blur-sm">
-            <div className="w-full max-w-md animate-pop-in rounded-3xl bg-white p-6 shadow-xl">
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
+            <div className="w-full max-w-md animate-pop-in rounded-3xl bg-panel p-6 shadow-xl">
               <h3 className="font-display text-lg font-bold text-ink">
                 Xác nhận nộp bài kiểm tra?
               </h3>
@@ -808,7 +808,7 @@ export default function KiemTraTx2Client() {
     <div className="mx-auto max-w-3xl px-4 py-8">
       <Confetti trigger={datDiemTot} />
 
-      <div className="overflow-hidden rounded-3xl border border-ink/10 bg-white p-6 text-center shadow-card sm:p-8">
+      <div className="overflow-hidden rounded-3xl border border-ink/10 bg-panel p-6 text-center shadow-card sm:p-8">
         <span className="inline-block rounded-full bg-leaf/15 px-3 py-1 font-mono text-xs font-bold text-leaf-deep">
           HOÀN THÀNH KIỂM TRA THƯỜNG XUYÊN 2
         </span>
@@ -851,7 +851,7 @@ export default function KiemTraTx2Client() {
         <div className="mt-6 flex flex-wrap justify-center gap-3 border-t border-ink/5 pt-6">
           <Link
             href="/"
-            className="rounded-xl border border-ink/15 bg-white px-5 py-2.5 font-display text-sm font-semibold text-ink shadow-sm transition hover:bg-cream"
+            className="rounded-xl border border-ink/15 bg-panel px-5 py-2.5 font-display text-sm font-semibold text-ink shadow-sm transition hover:bg-cream"
           >
             ← Về trang chủ
           </Link>
@@ -871,7 +871,7 @@ export default function KiemTraTx2Client() {
           return (
             <div
               key={q.id}
-              className={`rounded-3xl border bg-white p-5 shadow-sm sm:p-6 ${
+              className={`rounded-3xl border bg-panel p-5 shadow-sm sm:p-6 ${
                 isRight ? "border-leaf/40" : "border-berry/30"
               }`}
             >
@@ -954,7 +954,7 @@ export default function KiemTraTx2Client() {
           return (
             <div
               key={q.id}
-              className="rounded-3xl border border-ink/10 bg-white p-5 shadow-sm sm:p-6"
+              className="rounded-3xl border border-ink/10 bg-panel p-5 shadow-sm sm:p-6"
             >
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-ink/5 pb-2.5">
                 <div className="flex items-center gap-2">

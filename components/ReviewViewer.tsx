@@ -25,7 +25,7 @@ export default function ReviewViewer({
           {onBack ? (
             <button
               onClick={onBack}
-              className="rounded-full border border-ink/10 bg-white px-3 py-1.5 font-mono text-xs text-ink-soft transition hover:border-sea/40 hover:text-sea-deep"
+              className="rounded-full border border-ink/10 bg-panel px-3 py-1.5 font-mono text-xs text-ink-soft transition hover:border-sea/40 hover:text-sea-deep"
             >
               ← Quay lại
             </button>
@@ -35,12 +35,12 @@ export default function ReviewViewer({
         </div>
 
         <h1 className="mt-4 font-display text-xl font-bold leading-snug text-ink">📋 Ôn tập tổng kết</h1>
-        <p className="mt-0.5 font-mono text-xs text-ink-soft/60">{lessonTitle}</p>
+        <p className="mt-0.5 font-mono text-xs text-ink-soft/80">{lessonTitle}</p>
         <p className="mt-3 text-sm leading-relaxed text-ink-soft">{review.summary}</p>
 
         {/* Sơ đồ tổng kết, nếu có */}
         {review.diagram && (
-          <figure className="mt-6 rounded-2xl border border-ink/5 bg-white p-3 shadow-card sm:p-4">
+          <figure className="mt-6 rounded-2xl border border-ink/5 bg-panel p-3 shadow-card sm:p-4">
             <div className="-mx-1 overflow-x-auto px-1">
               <div className="min-w-[600px] sm:min-w-0">
                 <Diagram name={review.diagram} />
@@ -68,7 +68,7 @@ export default function ReviewViewer({
             <h2 className="font-display text-base font-semibold text-ink">⚠️ Lỗi hay gặp</h2>
             <div className="mt-2.5 space-y-3">
               {review.commonMistakes.map((m, i) => (
-                <div key={i} className="rounded-2xl border border-berry/20 bg-white p-4 shadow-card">
+                <div key={i} className="rounded-2xl border border-berry/20 bg-panel p-4 shadow-card">
                   <p className="text-sm font-medium text-berry">❌ {m.mistake}</p>
                   <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">✅ {m.fix}</p>
                 </div>
@@ -104,7 +104,7 @@ export default function ReviewViewer({
                     key={i}
                     onClick={() => setFlipped((prev) => ({ ...prev, [i]: !prev[i] }))}
                     className={`min-h-[110px] rounded-2xl border-2 p-4 text-left shadow-card transition ${
-                      isFlipped ? "border-leaf bg-leaf/5" : "border-sea/25 bg-white hover:border-sea/50"
+                      isFlipped ? "border-leaf bg-leaf/5" : "border-sea/25 bg-panel hover:border-sea/50"
                     }`}
                   >
                     <span
@@ -141,7 +141,7 @@ export default function ReviewViewer({
                     key={i}
                     onClick={() => setChecked((prev) => ({ ...prev, [i]: !prev[i] }))}
                     className={`flex w-full items-center gap-3 rounded-xl border p-3.5 text-left text-sm transition ${
-                      isChecked ? "border-leaf/40 bg-leaf/10 text-ink" : "border-ink/10 bg-white text-ink-soft"
+                      isChecked ? "border-leaf/40 bg-leaf/10 text-ink" : "border-ink/10 bg-panel text-ink-soft"
                     }`}
                   >
                     <span

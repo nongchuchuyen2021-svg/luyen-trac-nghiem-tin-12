@@ -338,12 +338,12 @@ export default function KiemTraGiuaKi1Client() {
   // =========================================================================
   if (giaiDoan === "gioi-thieu") {
     return (
-      <main className="min-h-screen bg-cream pb-16 pt-8 text-ink">
+      <main className="min-h-screen playground pb-16 pt-8 text-ink">
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
           <div className="mb-6 flex items-center justify-between">
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 rounded-full border border-ink/10 bg-white px-4 py-2 font-mono text-xs font-semibold text-ink-soft shadow-sm transition hover:border-sea hover:text-sea-deep"
+              className="inline-flex items-center gap-1.5 rounded-full border border-ink/10 bg-panel px-4 py-2 font-mono text-xs font-semibold text-ink-soft shadow-sm transition hover:border-sea hover:text-sea-deep"
             >
               ← Trang chủ Tin học 12
             </Link>
@@ -355,7 +355,7 @@ export default function KiemTraGiuaKi1Client() {
             </Link>
           </div>
 
-          <div className="overflow-hidden rounded-3xl border border-ink/10 bg-white p-6 shadow-card sm:p-8">
+          <div className="overflow-hidden rounded-3xl border border-ink/10 bg-panel p-6 shadow-card sm:p-8">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-ink/5 pb-4">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-sea-deep px-3.5 py-1 font-mono text-xs font-bold text-white">
                 ⏱️ BÀI KIỂM TRA ĐỊNH KÌ
@@ -403,7 +403,7 @@ export default function KiemTraGiuaKi1Client() {
             </div>
 
             {/* Cấu trúc đề chi tiết */}
-            <div className="mt-6 rounded-2xl border border-ink/10 bg-slate-50 p-4">
+            <div className="mt-6 rounded-2xl border border-ink/10 bg-panel-2 p-4">
               <h3 className="font-display text-xs font-bold uppercase tracking-wider text-ink-soft">
                 Cấu trúc đề kiểm tra (21 câu):
               </h3>
@@ -457,7 +457,7 @@ export default function KiemTraGiuaKi1Client() {
                     onChange={(e) => setHoTen(e.target.value)}
                     placeholder="Ví dụ: Nông Văn Hoàng"
                     maxLength={60}
-                    className="mt-1.5 w-full rounded-xl border border-ink/15 bg-white px-4 py-3 text-sm font-medium text-ink placeholder:text-ink-soft/40 focus:border-sea focus:outline-none focus:ring-2 focus:ring-sea/20"
+                    className="mt-1.5 w-full rounded-xl border border-ink/15 bg-panel px-4 py-3 text-sm font-medium text-ink placeholder:text-ink-soft/80 focus:border-sea focus:outline-none focus:ring-2 focus:ring-sea/20"
                   />
                 </div>
                 <div>
@@ -470,7 +470,7 @@ export default function KiemTraGiuaKi1Client() {
                     onChange={(e) => setLop(e.target.value)}
                     placeholder="Ví dụ: 12A1"
                     maxLength={12}
-                    className="mt-1.5 w-full rounded-xl border border-ink/15 bg-white px-4 py-3 text-sm font-medium uppercase text-ink placeholder:text-ink-soft/40 focus:border-sea focus:outline-none focus:ring-2 focus:ring-sea/20"
+                    className="mt-1.5 w-full rounded-xl border border-ink/15 bg-panel px-4 py-3 text-sm font-medium uppercase text-ink placeholder:text-ink-soft/80 focus:border-sea focus:outline-none focus:ring-2 focus:ring-sea/20"
                   />
                 </div>
               </div>
@@ -507,15 +507,15 @@ export default function KiemTraGiuaKi1Client() {
     const currentEssay = isEssay ? de.essay[cauHienTai - GIUA_KI_1_MC_COUNT - GIUA_KI_1_TF_COUNT] : null;
 
     return (
-      <main className="min-h-screen bg-cream pb-24 text-ink">
+      <main className="min-h-screen playground pb-24 text-ink">
         {/* Sticky Header: Đồng hồ, thông tin, nút nộp bài */}
-        <header className="sticky top-0 z-30 border-b border-ink/10 bg-white/95 backdrop-blur-md">
+        <header className="sticky top-0 z-30 border-b border-ink/10 bg-panel/95 backdrop-blur-md">
           <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-2.5 sm:px-6">
             <div className="flex items-center gap-3">
               <span className="hidden font-display text-sm font-bold text-ink sm:inline">
                 {GIUA_KI_1_TITLE}
               </span>
-              <span className="rounded-full bg-slate-100 px-2.5 py-1 font-mono text-xs font-semibold text-ink-soft">
+              <span className="rounded-full bg-panel-2 px-2.5 py-1 font-mono text-xs font-semibold text-ink-soft">
                 {hoTen} ({lop})
               </span>
               {soLanDoiDe > 0 && (
@@ -554,7 +554,7 @@ export default function KiemTraGiuaKi1Client() {
         {/* Modal cảnh báo chuyển tab nếu học sinh vừa bị đổi đề */}
         {hienCanhBaoChuyenTab && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
-            <div className="max-w-md animate-pop-in rounded-3xl border-2 border-berry bg-white p-6 shadow-2xl">
+            <div className="max-w-md animate-pop-in rounded-3xl border-2 border-berry bg-panel p-6 shadow-2xl">
               <div className="text-center">
                 <span className="text-5xl">🚨</span>
                 <h3 className="mt-3 font-display text-xl font-bold text-berry">
@@ -584,7 +584,7 @@ export default function KiemTraGiuaKi1Client() {
         {/* Modal xác nhận nộp bài */}
         {hienXacNhanNop && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm">
-            <div className="max-w-md animate-pop-in rounded-3xl border border-ink/10 bg-white p-6 shadow-2xl">
+            <div className="max-w-md animate-pop-in rounded-3xl border border-ink/10 bg-panel p-6 shadow-2xl">
               <h3 className="font-display text-lg font-bold text-ink">
                 Xác nhận nộp bài kiểm tra?
               </h3>
@@ -592,14 +592,14 @@ export default function KiemTraGiuaKi1Client() {
                 Em đã hoàn thành <strong>{tienDo.totalDone}/{GIUA_KI_1_TOTAL_QUESTIONS}</strong> câu hỏi.
               </p>
               {tienDo.totalDone < GIUA_KI_1_TOTAL_QUESTIONS && (
-                <div className="mt-3 rounded-xl bg-amber-50 p-3 text-xs text-amber-800">
+                <div className="mt-3 rounded-xl bg-amber-500/10 p-3 text-xs text-amber-300">
                   ⚠️ Còn {GIUA_KI_1_TOTAL_QUESTIONS - tienDo.totalDone} câu chưa trả lời. Em có chắc chắn muốn nộp bài ngay bây giờ không?
                 </div>
               )}
               <div className="mt-6 flex justify-end gap-3">
                 <button
                   onClick={() => setHienXacNhanNop(false)}
-                  className="rounded-xl border border-ink/10 px-4 py-2 text-xs font-semibold text-ink-soft hover:bg-slate-50"
+                  className="rounded-xl border border-ink/10 px-4 py-2 text-xs font-semibold text-ink-soft hover:bg-panel-2"
                 >
                   Quay lại làm tiếp
                 </button>
@@ -616,7 +616,7 @@ export default function KiemTraGiuaKi1Client() {
 
         <div className="mx-auto max-w-5xl px-4 pt-6 sm:px-6">
           {/* Bảng điều hướng 21 câu hỏi */}
-          <div className="rounded-2xl border border-ink/10 bg-white p-4 shadow-sm">
+          <div className="rounded-2xl border border-ink/10 bg-panel p-4 shadow-sm">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-ink/5 pb-2.5">
               <span className="font-display text-xs font-bold uppercase tracking-wider text-ink-soft">
                 Danh sách câu hỏi ({tienDo.totalDone}/{GIUA_KI_1_TOTAL_QUESTIONS} đã làm)
@@ -629,7 +629,7 @@ export default function KiemTraGiuaKi1Client() {
                   <span className="h-3 w-3 rounded bg-leaf/20 border border-leaf" /> Đã trả lời
                 </span>
                 <span className="flex items-center gap-1">
-                  <span className="h-3 w-3 rounded bg-slate-100 border border-slate-200" /> Chưa làm
+                  <span className="h-3 w-3 rounded bg-panel-2 border border-ink/15" /> Chưa làm
                 </span>
               </div>
             </div>
@@ -652,7 +652,7 @@ export default function KiemTraGiuaKi1Client() {
                             ? "bg-sea-deep text-white shadow"
                             : isDone
                             ? "border border-leaf bg-leaf/15 text-leaf-deep font-bold"
-                            : "border border-slate-200 bg-slate-50 text-ink-soft hover:bg-slate-100"
+                            : "border border-ink/15 bg-panel-2 text-ink-soft hover:bg-panel-2"
                         }`}
                       >
                         {idx + 1}
@@ -682,8 +682,8 @@ export default function KiemTraGiuaKi1Client() {
                             : isDone
                             ? "border border-leaf bg-leaf/15 text-leaf-deep font-bold"
                             : count > 0
-                            ? "border border-amber-300 bg-amber-50 text-amber-800"
-                            : "border border-slate-200 bg-slate-50 text-ink-soft hover:bg-slate-100"
+                            ? "border border-amber-300 bg-amber-500/10 text-amber-300"
+                            : "border border-ink/15 bg-panel-2 text-ink-soft hover:bg-panel-2"
                         }`}
                       >
                         <span>Câu {realIdx + 1}</span>
@@ -711,7 +711,7 @@ export default function KiemTraGiuaKi1Client() {
                             ? "bg-sea-deep text-white shadow"
                             : isDone
                             ? "border border-leaf bg-leaf/15 text-leaf-deep font-bold"
-                            : "border border-slate-200 bg-slate-50 text-ink-soft hover:bg-slate-100"
+                            : "border border-ink/15 bg-panel-2 text-ink-soft hover:bg-panel-2"
                         }`}
                       >
                         <span>Câu {realIdx + 1}</span>
@@ -725,7 +725,7 @@ export default function KiemTraGiuaKi1Client() {
           </div>
 
           {/* VÙNG NỘI DUNG CÂU HỎI */}
-          <div ref={cauHoiRef} className="mt-6 rounded-3xl border border-ink/10 bg-white p-6 shadow-card sm:p-8">
+          <div ref={cauHoiRef} className="mt-6 rounded-3xl border border-ink/10 bg-panel p-6 shadow-card sm:p-8">
             {/* 1. HIỂN THỊ CÂU HỎI TRẮC NGHIỆM KHÁCH QUAN (16 câu) */}
             {isMC && currentMC && (
               <div>
@@ -733,7 +733,7 @@ export default function KiemTraGiuaKi1Client() {
                   <span className="font-mono text-xs font-bold text-sea-deep">
                     CÂU HỎI {cauHienTai + 1} / {GIUA_KI_1_TOTAL_QUESTIONS} · TNKQ
                   </span>
-                  <span className="rounded-full bg-slate-100 px-3 py-1 font-mono text-xs text-ink-soft">
+                  <span className="rounded-full bg-panel-2 px-3 py-1 font-mono text-xs text-ink-soft">
                     {currentMC.lessonTitle}
                   </span>
                 </div>
@@ -759,14 +759,14 @@ export default function KiemTraGiuaKi1Client() {
                         className={`flex w-full items-start gap-3.5 rounded-2xl border p-4 text-left transition ${
                           isSelected
                             ? "border-sea-deep bg-sea/10 shadow-sm"
-                            : "border-slate-200 bg-white hover:border-sea/40 hover:bg-slate-50"
+                            : "border-ink/15 bg-panel hover:border-sea/40 hover:bg-panel-2"
                         }`}
                       >
                         <span
                           className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-xl font-mono text-xs font-bold ${
                             isSelected
                               ? "bg-sea-deep text-white"
-                              : "border border-slate-300 bg-slate-100 text-ink-soft"
+                              : "border border-ink/15 bg-panel-2 text-ink-soft"
                           }`}
                         >
                           {OPTION_LABELS[optIdx]}
@@ -788,7 +788,7 @@ export default function KiemTraGiuaKi1Client() {
                   <span className="font-mono text-xs font-bold text-sea-deep">
                     CÂU HỎI {cauHienTai + 1} / {GIUA_KI_1_TOTAL_QUESTIONS} · ĐÚNG / SAI
                   </span>
-                  <span className="rounded-full bg-slate-100 px-3 py-1 font-mono text-xs text-ink-soft">
+                  <span className="rounded-full bg-panel-2 px-3 py-1 font-mono text-xs text-ink-soft">
                     {currentTF.lessonTitle}
                   </span>
                 </div>
@@ -813,7 +813,7 @@ export default function KiemTraGiuaKi1Client() {
                     return (
                       <div
                         key={stmtIdx}
-                        className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"
+                        className="rounded-2xl border border-ink/15 bg-panel p-4 shadow-sm"
                       >
                         <div className="flex items-start justify-between gap-4">
                           <p className="text-sm leading-relaxed text-ink">
@@ -827,7 +827,7 @@ export default function KiemTraGiuaKi1Client() {
                             className={`flex flex-1 items-center justify-center gap-1.5 rounded-xl border py-2 text-xs font-bold transition ${
                               chosenVal === true
                                 ? "border-leaf bg-leaf text-white shadow"
-                                : "border-slate-200 bg-slate-50 text-ink-soft hover:bg-slate-100"
+                                : "border-ink/15 bg-panel-2 text-ink-soft hover:bg-panel-2"
                             }`}
                           >
                             <span>✓</span> Đúng
@@ -838,7 +838,7 @@ export default function KiemTraGiuaKi1Client() {
                             className={`flex flex-1 items-center justify-center gap-1.5 rounded-xl border py-2 text-xs font-bold transition ${
                               chosenVal === false
                                 ? "border-berry bg-berry text-white shadow"
-                                : "border-slate-200 bg-slate-50 text-ink-soft hover:bg-slate-100"
+                                : "border-ink/15 bg-panel-2 text-ink-soft hover:bg-panel-2"
                             }`}
                           >
                             <span>✕</span> Sai
@@ -858,7 +858,7 @@ export default function KiemTraGiuaKi1Client() {
                   <span className="font-mono text-xs font-bold text-sea-deep">
                     CÂU HỎI {cauHienTai + 1} / {GIUA_KI_1_TOTAL_QUESTIONS} · TỰ LUẬN
                   </span>
-                  <span className="rounded-full bg-slate-100 px-3 py-1 font-mono text-xs text-ink-soft">
+                  <span className="rounded-full bg-panel-2 px-3 py-1 font-mono text-xs text-ink-soft">
                     {currentEssay.lessonTitle}
                   </span>
                 </div>
@@ -883,7 +883,7 @@ export default function KiemTraGiuaKi1Client() {
                     value={answers.essay[currentEssay.id]?.text ?? ""}
                     onChange={(e) => nhapTuLuan(currentEssay.id, e.target.value)}
                     placeholder="Viết câu trả lời hoặc đoạn mã HTML tại đây..."
-                    className="mt-2 w-full rounded-2xl border border-ink/15 bg-white p-4 font-mono text-sm leading-relaxed text-ink placeholder:text-ink-soft/40 focus:border-sea focus:outline-none focus:ring-2 focus:ring-sea/20"
+                    className="mt-2 w-full rounded-2xl border border-ink/15 bg-panel p-4 font-mono text-sm leading-relaxed text-ink placeholder:text-ink-soft/80 focus:border-sea focus:outline-none focus:ring-2 focus:ring-sea/20"
                   />
                   <div className="mt-1 flex items-center justify-between text-xs text-ink-soft">
                     <span>Yêu cầu tối thiểu 10 ký tự</span>
@@ -900,7 +900,7 @@ export default function KiemTraGiuaKi1Client() {
               <button
                 disabled={cauHienTai === 0}
                 onClick={() => setCauHienTai((prev) => Math.max(0, prev - 1))}
-                className="rounded-xl border border-ink/10 px-4 py-2 font-mono text-xs font-semibold text-ink-soft transition hover:bg-slate-50 disabled:opacity-30"
+                className="rounded-xl border border-ink/10 px-4 py-2 font-mono text-xs font-semibold text-ink-soft transition hover:bg-panel-2 disabled:opacity-30"
               >
                 ← Câu trước
               </button>
@@ -934,12 +934,12 @@ export default function KiemTraGiuaKi1Client() {
     const isGood = ketQua.totalScore >= 8.0;
 
     return (
-      <main className="min-h-screen bg-cream pb-16 pt-8 text-ink">
+      <main className="min-h-screen playground pb-16 pt-8 text-ink">
         {isGood && <Confetti />}
 
         <div className="mx-auto max-w-4xl px-4 sm:px-6">
           {/* Header kết quả */}
-          <div className="overflow-hidden rounded-3xl border border-ink/10 bg-white p-6 shadow-card sm:p-8">
+          <div className="overflow-hidden rounded-3xl border border-ink/10 bg-panel p-6 shadow-card sm:p-8">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-ink/5 pb-4">
               <span className="font-mono text-xs font-bold uppercase tracking-wider text-sea-deep">
                 🎉 KẾT QUẢ KIỂM TRA ĐỊNH KÌ GIỮA HỌC KÌ 1
@@ -995,7 +995,7 @@ export default function KiemTraGiuaKi1Client() {
             </div>
 
             {/* Trạng thái lưu Google Sheets */}
-            <div className="mt-6 rounded-2xl border border-ink/10 bg-slate-50 p-4">
+            <div className="mt-6 rounded-2xl border border-ink/10 bg-panel-2 p-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2">
                   <span className="text-xl">
@@ -1035,7 +1035,7 @@ export default function KiemTraGiuaKi1Client() {
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               <Link
                 href="/"
-                className="rounded-xl border border-ink/15 bg-white px-5 py-2.5 font-mono text-xs font-semibold text-ink-soft hover:bg-slate-50"
+                className="rounded-xl border border-ink/15 bg-panel px-5 py-2.5 font-mono text-xs font-semibold text-ink-soft hover:bg-panel-2"
               >
                 ← Về trang chủ
               </Link>
@@ -1052,7 +1052,7 @@ export default function KiemTraGiuaKi1Client() {
           </div>
 
           {/* PHẦN ĐỐI CHIẾU RUBRIC TỰ LUẬN */}
-          <div className="mt-8 rounded-3xl border border-ink/10 bg-white p-6 shadow-card sm:p-8">
+          <div className="mt-8 rounded-3xl border border-ink/10 bg-panel p-6 shadow-card sm:p-8">
             <h2 className="font-display text-xl font-bold text-ink">
               ✍️ Đối chiếu & Tự đánh giá phần Tự luận (3,0 điểm)
             </h2>
@@ -1065,7 +1065,7 @@ export default function KiemTraGiuaKi1Client() {
                 const esEntry = answers.essay[q.id] ?? { text: "", rubric: [false, false, false, false] };
                 const scoreThisQ = ketQua.essayScoresPerQuestion[idx] ?? 0;
                 return (
-                  <div key={q.id} className="rounded-2xl border border-ink/10 bg-slate-50/60 p-5">
+                  <div key={q.id} className="rounded-2xl border border-ink/10 bg-panel-2/60 p-5">
                     <div className="flex flex-wrap items-center justify-between gap-2 border-b border-ink/5 pb-3">
                       <span className="font-mono text-xs font-bold text-sea-deep">
                         CÂU TỰ LUẬN {idx + 1}: {q.lessonTitle}
@@ -1080,7 +1080,7 @@ export default function KiemTraGiuaKi1Client() {
                     </h3>
 
                     {/* Bài làm của học sinh */}
-                    <div className="mt-4 rounded-xl border border-ink/10 bg-white p-4">
+                    <div className="mt-4 rounded-xl border border-ink/10 bg-panel p-4">
                       <p className="text-xs font-bold text-ink-soft">Bài làm của em:</p>
                       <p className="mt-1.5 whitespace-pre-wrap font-mono text-xs leading-relaxed text-ink">
                         {esEntry.text?.trim() ? esEntry.text : "*(Em chưa nhập bài làm cho câu này)*"}
@@ -1096,7 +1096,7 @@ export default function KiemTraGiuaKi1Client() {
                     </div>
 
                     {/* 4 tiêu chí Rubric */}
-                    <div className="mt-4 rounded-xl border border-ink/10 bg-white p-4">
+                    <div className="mt-4 rounded-xl border border-ink/10 bg-panel p-4">
                       <p className="text-xs font-bold text-ink-soft">
                         Đánh giá 4 tiêu chí (mỗi tiêu chí đạt được cộng 0,375 điểm):
                       </p>
@@ -1104,13 +1104,13 @@ export default function KiemTraGiuaKi1Client() {
                         {q.rubric.map((criteriaText, cIdx) => (
                           <label
                             key={cIdx}
-                            className="flex cursor-pointer items-start gap-2.5 rounded-lg p-1.5 text-xs text-ink hover:bg-slate-50"
+                            className="flex cursor-pointer items-start gap-2.5 rounded-lg p-1.5 text-xs text-ink hover:bg-panel-2"
                           >
                             <input
                               type="checkbox"
                               checked={esEntry.rubric[cIdx] ?? false}
                               onChange={(e) => capNhatRubric(q.id, cIdx, e.target.checked)}
-                              className="mt-0.5 h-4 w-4 rounded border-slate-300 text-sea focus:ring-sea"
+                              className="mt-0.5 h-4 w-4 rounded border-ink/15 text-sea focus:ring-sea"
                             />
                             <span>{criteriaText}</span>
                           </label>
@@ -1124,7 +1124,7 @@ export default function KiemTraGiuaKi1Client() {
           </div>
 
           {/* XEM LẠI CHI TIẾT CÂU HỎI TRẮC NGHIỆM VÀ ĐÁP ÁN */}
-          <div className="mt-8 rounded-3xl border border-ink/10 bg-white p-6 shadow-card sm:p-8">
+          <div className="mt-8 rounded-3xl border border-ink/10 bg-panel p-6 shadow-card sm:p-8">
             <h2 className="font-display text-xl font-bold text-ink">
               📖 Xem lại đáp án và giải thích chi tiết
             </h2>
@@ -1170,7 +1170,7 @@ export default function KiemTraGiuaKi1Client() {
                                 ? "border-leaf bg-leaf/15 font-bold text-leaf-deep"
                                 : isUserPicked
                                 ? "border-berry bg-berry/15 font-semibold text-berry"
-                                : "border-slate-200 bg-white text-ink-soft"
+                                : "border-ink/15 bg-panel text-ink-soft"
                             }`}
                           >
                             <span className="font-mono">{OPTION_LABELS[oIdx]}. </span>
@@ -1183,7 +1183,7 @@ export default function KiemTraGiuaKi1Client() {
                     </div>
 
                     {q.explain && (
-                      <p className="mt-3 rounded-xl bg-slate-100 p-3 text-xs leading-relaxed text-ink-soft">
+                      <p className="mt-3 rounded-xl bg-panel-2 p-3 text-xs leading-relaxed text-ink-soft">
                         <strong>💡 Giải thích:</strong> {q.explain}
                       </p>
                     )}
@@ -1201,7 +1201,7 @@ export default function KiemTraGiuaKi1Client() {
                 const userChoices = answers.tf[q.id] ?? [null, null, null, null];
                 const scoreQ = ketQua.tfScoresPerQuestion[idx] ?? 0;
                 return (
-                  <div key={q.id} className="rounded-2xl border border-ink/10 bg-white p-4 shadow-sm">
+                  <div key={q.id} className="rounded-2xl border border-ink/10 bg-panel p-4 shadow-sm">
                     <div className="flex items-center justify-between text-xs font-semibold">
                       <span className="text-sea-deep">
                         Câu {GIUA_KI_1_MC_COUNT + idx + 1}: {q.lessonTitle}
@@ -1211,7 +1211,7 @@ export default function KiemTraGiuaKi1Client() {
                       </span>
                     </div>
 
-                    <p className="mt-2 rounded-xl bg-slate-50 p-3 text-xs text-ink">
+                    <p className="mt-2 rounded-xl bg-panel-2 p-3 text-xs text-ink">
                       {q.context}
                     </p>
 

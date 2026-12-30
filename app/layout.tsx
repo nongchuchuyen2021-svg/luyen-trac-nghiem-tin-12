@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { Baloo_2, Inter, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
+import NenDong from "@/components/NenDong";
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  themeColor: "#080D1A",
 };
 
 const display = Baloo_2({
@@ -40,6 +42,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body
         className={`${display.variable} ${body.variable} ${mono.variable} font-body text-ink antialiased`}
       >
+        <NenDong />
         {children}
       </body>
     </html>

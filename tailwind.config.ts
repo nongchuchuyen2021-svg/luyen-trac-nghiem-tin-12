@@ -4,22 +4,53 @@ const config: Config = {
   content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"],
   theme: {
     extend: {
-      // Bảng màu lớp 12: xanh biển sâu + cam san hô.
-      // Cố ý khác hẳn web lớp 10 (tím #7C3AED + hồng #EC4899) — tông trầm và
-      // tập trung hơn, hợp với khối thi. Tên màu đặt riêng, không trùng tên màu
-      // mặc định của Tailwind để không ghi đè các thang màu sẵn có.
+      // Giao diện nền tối, cùng phong cách web Toán 12 (cyan + tím).
+      // Một tên màu có thể mang hai sắc: làm CHỮ thì sáng để đọc rõ trên nền
+      // tối, làm NỀN (có chữ trắng đè lên) thì đậm. Vì vậy textColor và
+      // backgroundColor được khai báo riêng bên dưới.
       colors: {
-        ink: "#12212B", // chữ chính, xanh đen
-        "ink-soft": "#4C5D6B", // chữ phụ
-        cream: "#F5F8F9", // nền trang, xanh sương rất nhạt
-        sea: "#0D7C86", // màu chủ đạo
-        "sea-deep": "#075B63", // màu chủ đạo, sắc đậm
-        coral: "#F2683C", // màu nhấn, cặp với sea trong các dải chuyển màu
-        leaf: "#0E9F6E", // trả lời đúng — dùng làm NỀN
-        "leaf-deep": "#0B6E4F", // bản đậm, dùng cho CHỮ trên nền nhạt (6,25:1)
-        gold: "#EFA31D", // sao, thành tích — dùng làm NỀN
-        "gold-deep": "#8F5D02", // bản đậm, dùng cho CHỮ trên nền nhạt (5,62:1)
-        berry: "#DC2626", // trả lời sai
+        void: "#080D1A", // nền trang
+        panel: "#0F172A", // nền thẻ
+        "panel-2": "#1A2540", // nền phụ trong thẻ
+        code: "#050914", // nền khối mã
+        ink: "#F1F5F9", // chữ chính
+        "ink-soft": "#A9B8CC", // chữ phụ
+        cream: "#131D33", // nền phụ
+        sea: "#06B6D4", // màu chủ đạo (viền, vòng sáng)
+        "sea-deep": "#22D3EE",
+        coral: "#8B5CF6", // màu nhấn, cặp với sea trong các dải chuyển màu
+        leaf: "#10B981", // trả lời đúng
+        "leaf-deep": "#34D399",
+        gold: "#F59E0B", // sao, thành tích
+        "gold-deep": "#FBBF24",
+        berry: "#F43F5E", // trả lời sai
+      },
+      textColor: {
+        sea: "#22D3EE",
+        "sea-deep": "#67E8F9",
+        coral: "#C4B5FD",
+        leaf: "#34D399",
+        "leaf-deep": "#6EE7B7",
+        gold: "#FBBF24",
+        "gold-deep": "#FCD34D",
+        berry: "#FB7185",
+      },
+      backgroundColor: {
+        sea: "#0E7490",
+        "sea-deep": "#155E75",
+        coral: "#7C3AED",
+        leaf: "#047857",
+        "leaf-deep": "#065F46",
+        berry: "#BE123C",
+      },
+      borderColor: {
+        DEFAULT: "rgba(241,245,249,0.14)", // viền không ghi màu
+      },
+      gradientColorStops: {
+        sea: "#0E7490",
+        "sea-deep": "#155E75",
+        coral: "#7C3AED",
+        leaf: "#047857",
       },
       fontFamily: {
         display: ["var(--font-display)"],
@@ -27,13 +58,23 @@ const config: Config = {
         mono: ["var(--font-mono)"],
       },
       boxShadow: {
-        card: "0 1px 2px rgba(30,36,56,0.05), 0 8px 24px rgba(30,36,56,0.08)",
-        "card-hover": "0 2px 4px rgba(30,36,56,0.06), 0 14px 34px rgba(30,36,56,0.14)",
+        card: "0 4px 20px -2px rgba(0,0,0,0.5), 0 2px 6px -1px rgba(0,0,0,0.3)",
+        "card-hover": "0 0 25px -3px rgba(6,182,212,0.35), 0 0 10px -2px rgba(6,182,212,0.2)",
+        "glow-violet": "0 0 25px -3px rgba(139,92,246,0.4), 0 0 10px -2px rgba(139,92,246,0.25)",
+        "glow-amber": "0 0 25px -3px rgba(245,158,11,0.35), 0 0 10px -2px rgba(245,158,11,0.2)",
       },
       keyframes: {
         "pop-in": {
           "0%": { opacity: "0", transform: "translateY(10px) scale(0.97)" },
           "100%": { opacity: "1", transform: "translateY(0) scale(1)" },
+        },
+        "fade-in-up": {
+          "0%": { opacity: "0", transform: "translateY(16px)" },
+          "100%": { opacity: "1", transform: "translateY(0)" },
+        },
+        float: {
+          "0%, 100%": { transform: "translateY(0)" },
+          "50%": { transform: "translateY(-8px)" },
         },
         wiggle: {
           "0%, 100%": { transform: "translateX(0)" },
@@ -42,6 +83,8 @@ const config: Config = {
         },
       },
       animation: {
+        "fade-in-up": "fade-in-up 0.4s cubic-bezier(0.16, 1, 0.3, 1) both",
+        float: "float 4s ease-in-out infinite",
         "pop-in": "pop-in 0.25s ease-out both",
         wiggle: "wiggle 0.3s ease-in-out",
       },

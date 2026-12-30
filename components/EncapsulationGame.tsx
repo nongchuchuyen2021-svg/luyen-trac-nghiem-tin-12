@@ -101,7 +101,7 @@ export default function EncapsulationGameClient({
   }
 
   function chipClass(layerId: EncapsulationLayerId, item: EncapsulationItem): string {
-    if (!checked) return "border-ink/15 bg-white text-ink hover:border-sea/40";
+    if (!checked) return "border-ink/15 bg-panel text-ink hover:border-sea/40";
     return item.layerId === layerId ? "border-leaf bg-leaf/10 text-leaf-deep" : "border-berry bg-berry/10 text-berry";
   }
 
@@ -161,7 +161,7 @@ export default function EncapsulationGameClient({
             {onBack ? (
               <button
                 onClick={onBack}
-                className="rounded-full border border-ink/10 bg-white px-3 py-1.5 font-mono text-xs text-ink-soft transition hover:border-sea/40 hover:text-sea-deep"
+                className="rounded-full border border-ink/10 bg-panel px-3 py-1.5 font-mono text-xs text-ink-soft transition hover:border-sea/40 hover:text-sea-deep"
               >
                 ← Quay lại
               </button>
@@ -178,7 +178,7 @@ export default function EncapsulationGameClient({
 
         {/* Kết quả sau khi kiểm tra */}
         {checked && (
-          <div className="mt-4 animate-pop-in rounded-2xl border border-ink/5 bg-white p-4 text-center shadow-card">
+          <div className="mt-4 animate-pop-in rounded-2xl border border-ink/5 bg-panel p-4 text-center shadow-card">
             <p className="text-3xl">{scorePercent === 100 ? "🎉" : scorePercent >= 60 ? "💪" : "📖"}</p>
             <p className="mt-1 font-display text-lg font-bold text-ink">
               {correctCount}/{total} đúng lớp · {scorePercent}%
@@ -196,7 +196,7 @@ export default function EncapsulationGameClient({
               {onBack && (
                 <button
                   onClick={onBack}
-                  className="rounded-full border border-ink/10 bg-white px-5 py-2 font-medium text-ink-soft transition hover:border-sea/40 hover:text-sea-deep"
+                  className="rounded-full border border-ink/10 bg-panel px-5 py-2 font-medium text-ink-soft transition hover:border-sea/40 hover:text-sea-deep"
                 >
                   ← Chọn phần khác
                 </button>
@@ -210,7 +210,7 @@ export default function EncapsulationGameClient({
           <LayerBox layer={ethernet}>
             <LayerBox layer={ip}>
               <LayerBox layer={tcp}>
-                <div className="rounded-xl border-2 border-dashed border-ink/15 bg-white/60 px-3 py-2 text-center font-mono text-xs text-ink-soft/70">
+                <div className="rounded-xl border-2 border-dashed border-ink/15 bg-panel/60 px-3 py-2 text-center font-mono text-xs text-ink-soft/90">
                   ✉️ {game.dataLabel}
                 </div>
               </LayerBox>
@@ -221,7 +221,7 @@ export default function EncapsulationGameClient({
         {/* Túi thẻ thông tin chưa xếp */}
         {!checked && (
           <div className="mt-5">
-            <p className="font-mono text-[11px] text-ink-soft/60">
+            <p className="font-mono text-[11px] text-ink-soft/80">
               {pool.length > 0
                 ? "Chạm chọn 1 thẻ rồi chạm vào đúng lớp phụ trách bên trên:"
                 : "Đã xếp hết — kiểm tra thôi!"}
@@ -231,7 +231,7 @@ export default function EncapsulationGameClient({
                 <button
                   key={item.id}
                   onClick={() => toggleSelect(item.id)}
-                  className={`rounded-2xl border-2 bg-white px-3.5 py-2.5 text-left text-sm font-medium text-ink shadow-card transition ${
+                  className={`rounded-2xl border-2 bg-panel px-3.5 py-2.5 text-left text-sm font-medium text-ink shadow-card transition ${
                     selectedId === item.id ? "border-sea bg-sea/10 scale-[1.03]" : "border-ink/10"
                   }`}
                 >
@@ -247,7 +247,7 @@ export default function EncapsulationGameClient({
           <div className="mt-4 space-y-2">
             <h3 className="font-display text-sm font-semibold text-ink">📌 Các mẩu cần ôn lại</h3>
             {wrongItems.map((it) => (
-              <div key={it.id} className="rounded-xl border border-ink/5 bg-white p-3.5 shadow-card">
+              <div key={it.id} className="rounded-xl border border-ink/5 bg-panel p-3.5 shadow-card">
                 <p className="text-sm font-medium text-ink">{it.label}</p>
                 <p className="mt-1 text-xs leading-relaxed text-ink-soft">{it.explain}</p>
               </div>

@@ -105,7 +105,7 @@ export default function RoutingGameClient({
     return (
       <main className="playground min-h-screen pb-16">
         <div className="mx-auto max-w-2xl px-5 pt-8 sm:px-8">
-          <div className="rounded-2xl border border-ink/5 bg-white p-5 text-center shadow-card">
+          <div className="rounded-2xl border border-ink/5 bg-panel p-5 text-center shadow-card">
             <p className="text-4xl">{scorePercent === 100 ? "🎉" : scorePercent >= 60 ? "💪" : "📖"}</p>
             <h2 className="mt-2 font-display text-xl font-bold text-ink">
               {correctCount}/{n} đúng cổng · {scorePercent}%
@@ -123,7 +123,7 @@ export default function RoutingGameClient({
               {onBack && (
                 <button
                   onClick={onBack}
-                  className="rounded-full border border-ink/10 bg-white px-6 py-2.5 font-medium text-ink-soft transition hover:border-sea/40 hover:text-sea-deep"
+                  className="rounded-full border border-ink/10 bg-panel px-6 py-2.5 font-medium text-ink-soft transition hover:border-sea/40 hover:text-sea-deep"
                 >
                   ← Chọn phần khác
                 </button>
@@ -135,7 +135,7 @@ export default function RoutingGameClient({
             <div className="mt-4 space-y-2">
               <h3 className="font-display text-sm font-semibold text-ink">📌 Các gói tin cần ôn lại</h3>
               {wrongItems.map((w) => (
-                <div key={w.id} className="rounded-xl border border-ink/5 bg-white p-3.5 shadow-card">
+                <div key={w.id} className="rounded-xl border border-ink/5 bg-panel p-3.5 shadow-card">
                   <p className="text-sm font-medium text-ink">{w.destination}</p>
                   <p className="mt-1 font-mono text-xs text-sea-deep">→ {ruleLabel(w.correctRuleId)}</p>
                   <p className="mt-1 text-xs leading-relaxed text-ink-soft">{w.explain}</p>
@@ -156,7 +156,7 @@ export default function RoutingGameClient({
             {onBack ? (
               <button
                 onClick={onBack}
-                className="rounded-full border border-ink/10 bg-white px-3 py-1.5 font-mono text-xs text-ink-soft transition hover:border-sea/40 hover:text-sea-deep"
+                className="rounded-full border border-ink/10 bg-panel px-3 py-1.5 font-mono text-xs text-ink-soft transition hover:border-sea/40 hover:text-sea-deep"
               >
                 ← Quay lại
               </button>
@@ -172,7 +172,7 @@ export default function RoutingGameClient({
         </header>
 
         {/* Bảng định tuyến cố định — luôn hiển thị làm tài liệu tra cứu */}
-        <div className="mt-4 rounded-2xl border border-ink/5 bg-white p-4 shadow-card">
+        <div className="mt-4 rounded-2xl border border-ink/5 bg-panel p-4 shadow-card">
           <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-sea-deep">🗂️ Bảng định tuyến — {game.routerName}</p>
           <div className="mt-2 divide-y divide-ink/5">
             {game.rules.map((r) => (
@@ -182,21 +182,21 @@ export default function RoutingGameClient({
               </div>
             ))}
             <div className="flex items-center justify-between py-1.5 text-sm">
-              <span className="text-ink-soft/70">Còn lại (không có trong bảng)</span>
+              <span className="text-ink-soft/90">Còn lại (không có trong bảng)</span>
               <span className="font-mono text-xs font-bold text-coral">{game.defaultPort}</span>
             </div>
           </div>
         </div>
 
-        <div className="mt-4 flex items-center justify-between font-mono text-[11px] text-ink-soft/60">
+        <div className="mt-4 flex items-center justify-between font-mono text-[11px] text-ink-soft/80">
           <span>Gói tin {current + 1}/{n}</span>
         </div>
 
         {/* Gói tin đang đến */}
-        <div className="mt-2 rounded-2xl border border-ink/5 bg-white p-5 text-center shadow-card">
+        <div className="mt-2 rounded-2xl border border-ink/5 bg-panel p-5 text-center shadow-card">
           <p className="text-3xl">📨</p>
           <p className="mt-2 text-base font-semibold text-ink">{q.destination}</p>
-          <p className="mt-1 font-mono text-[11px] text-ink-soft/60">Router này nên đẩy gói tin ra cổng nào?</p>
+          <p className="mt-1 font-mono text-[11px] text-ink-soft/80">Router này nên đẩy gói tin ra cổng nào?</p>
         </div>
 
         {/* Các lựa chọn cổng ra */}
@@ -215,7 +215,7 @@ export default function RoutingGameClient({
                     ? "border-leaf bg-leaf/10"
                     : showResult && isPicked && !isAnswer
                       ? "border-berry bg-berry/10"
-                      : "border-ink/10 bg-white hover:border-sea/40"
+                      : "border-ink/10 bg-panel hover:border-sea/40"
                 }`}
               >
                 <span className="text-sm font-medium text-ink">

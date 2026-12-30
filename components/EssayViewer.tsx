@@ -32,7 +32,7 @@ export default function EssayViewer({
         <div className="flex items-center justify-between gap-3">
           <button
             onClick={onBack}
-            className="rounded-full border border-ink/10 bg-white px-3 py-1.5 font-mono text-xs text-ink-soft transition hover:border-sea/40 hover:text-sea-deep"
+            className="rounded-full border border-ink/10 bg-panel px-3 py-1.5 font-mono text-xs text-ink-soft transition hover:border-sea/40 hover:text-sea-deep"
           >
             ← Quay lại
           </button>
@@ -46,10 +46,10 @@ export default function EssayViewer({
       </header>
 
       <div key={q.id} className="mt-6 animate-pop-in">
-        <div className="rounded-2xl border border-ink/5 bg-white p-5 shadow-card sm:p-6">
+        <div className="rounded-2xl border border-ink/5 bg-panel p-5 shadow-card sm:p-6">
           <p className="whitespace-pre-wrap text-[15px] leading-relaxed text-ink">{q.q}</p>
           {q.code && (
-            <pre className="mt-3 overflow-x-auto rounded-lg bg-ink/95 p-3.5 font-mono text-sm leading-relaxed text-green-300">
+            <pre className="mt-3 overflow-x-auto rounded-lg border border-ink/10 bg-code p-3.5 font-mono text-sm leading-relaxed text-green-300">
               {q.code}
             </pre>
           )}
@@ -60,7 +60,7 @@ export default function EssayViewer({
           onChange={(e) => setDraft(e.target.value)}
           placeholder="Em nháp câu trả lời ở đây trước khi xem gợi ý… (nội dung không bị lưu lại)"
           rows={5}
-          className="mt-4 w-full resize-y rounded-xl border border-ink/10 bg-white px-4 py-3 text-sm leading-relaxed placeholder:text-ink-soft/50 focus:border-sea"
+          className="mt-4 w-full resize-y rounded-xl border border-ink/10 bg-panel px-4 py-3 text-sm leading-relaxed placeholder:text-ink-soft/80 focus:border-sea"
         />
 
         {!revealed ? (
@@ -76,7 +76,7 @@ export default function EssayViewer({
             <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-ink">
               {q.answer}
             </p>
-            <p className="mt-3 font-mono text-xs text-ink-soft/60">
+            <p className="mt-3 font-mono text-xs text-ink-soft/80">
               Tự đối chiếu với phần nháp của em — diễn đạt khác nhưng đủ ý vẫn được điểm nhé!
             </p>
           </div>
@@ -86,14 +86,14 @@ export default function EssayViewer({
           <button
             onClick={() => go(-1)}
             disabled={current === 0}
-            className="rounded-full border border-ink/10 bg-white px-5 py-2 text-sm font-medium text-ink-soft transition hover:border-sea/40 disabled:opacity-40"
+            className="rounded-full border border-ink/10 bg-panel px-5 py-2 text-sm font-medium text-ink-soft transition hover:border-sea/40 disabled:opacity-40"
           >
             ← Câu trước
           </button>
           {current + 1 < questions.length ? (
             <button
               onClick={() => go(1)}
-              className="rounded-full border border-ink/10 bg-white px-5 py-2 text-sm font-medium text-ink-soft transition hover:border-sea/40"
+              className="rounded-full border border-ink/10 bg-panel px-5 py-2 text-sm font-medium text-ink-soft transition hover:border-sea/40"
             >
               Câu sau →
             </button>

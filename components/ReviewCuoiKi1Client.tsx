@@ -21,7 +21,7 @@ import { chuanHoa, getHocSinh, hopLe, saveHocSinh, type HocSinh } from "@/lib/ho
 import { tronPhuongAn } from "@/lib/tron-phuong-an";
 
 const button = "rounded-xl bg-sea-deep px-5 py-3 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-40";
-const input = "w-full rounded-xl border border-slate-300 bg-white p-3 text-ink focus:outline-sea";
+const input = "w-full rounded-xl border border-ink/15 bg-panel p-3 text-ink focus:outline-sea";
 
 function done(a: CK1Answers, q: (typeof CK1_QUESTIONS)[number]) {
   return q.kind === "mc" ? !!a.mc[q.id]?.checked : q.kind === "tf" ? !!a.tf[q.id]?.checked : !!a.essays[q.id]?.reviewed;
@@ -155,7 +155,7 @@ export default function ReviewCuoiKi1Client() {
   }
 
   return (
-    <main className="min-h-screen bg-cream pb-16 text-ink">
+    <main className="min-h-screen playground pb-16 text-ink">
       <div className="mx-auto max-w-6xl px-4 pt-7 sm:px-8">
         <Link href="/" className="text-sm font-semibold text-sea-deep">
           ← Trang chủ Tin học 12
@@ -181,7 +181,7 @@ export default function ReviewCuoiKi1Client() {
           </div>
         </header>
 
-        <section aria-label="Thông tin học sinh" className="mt-6 rounded-2xl border bg-white p-5">
+        <section aria-label="Thông tin học sinh" className="mt-6 rounded-2xl border bg-panel p-5">
           <div className="grid items-end gap-3 sm:grid-cols-[2fr_1fr_auto]">
             <label className="text-sm font-semibold">
               Họ và tên
@@ -221,7 +221,7 @@ export default function ReviewCuoiKi1Client() {
                 ["Ý Đúng/Sai đúng", `${summary.tfCorrect}/60`],
                 ["Tự luận đã đối chiếu", `${summary.essayDone}/10`],
               ].map(([label, value]) => (
-                <div key={label} className="rounded-2xl border bg-white p-4">
+                <div key={label} className="rounded-2xl border bg-panel p-4">
                   <p className="text-sm text-ink-soft">{label}</p>
                   <p className="mt-1 text-xl font-bold text-sea-deep">{value}</p>
                 </div>
@@ -232,7 +232,7 @@ export default function ReviewCuoiKi1Client() {
               <div className="h-full bg-sea" style={{ width: summary.completion + "%" }} />
             </div>
 
-            <section className="mt-4 rounded-2xl border bg-white p-5">
+            <section className="mt-4 rounded-2xl border bg-panel p-5">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
                   <p className="font-semibold">
@@ -252,7 +252,7 @@ export default function ReviewCuoiKi1Client() {
             </section>
 
             <div className="mt-6 grid gap-5 lg:grid-cols-[260px_minmax(0,1fr)]">
-              <aside className="self-start rounded-2xl border bg-white p-4">
+              <aside className="self-start rounded-2xl border bg-panel p-4">
                 <h2 className="font-bold">Chọn nội dung ôn</h2>
                 <label className="mt-4 block text-sm">
                   Bài học (1–14)
@@ -295,7 +295,7 @@ export default function ReviewCuoiKi1Client() {
                       aria-pressed={kind === id}
                       className={
                         "shrink-0 rounded-xl px-4 py-3 text-sm font-semibold " +
-                        (kind === id ? "bg-sea-deep text-white" : "border bg-white text-ink")
+                        (kind === id ? "bg-sea-deep text-white" : "border bg-panel text-ink")
                       }
                       onClick={() => setKind(id)}
                     >
@@ -305,7 +305,7 @@ export default function ReviewCuoiKi1Client() {
                 </div>
 
                 {q ? (
-                  <article key={q.id} className="mt-3 rounded-2xl border bg-white p-3.5 sm:p-7">
+                  <article key={q.id} className="mt-3 rounded-2xl border bg-panel p-3.5 sm:p-7">
                     <div className="flex flex-wrap justify-between gap-2 text-xs font-semibold text-sea-deep">
                       <span>
                         Bài {q.lesson} ({q.lesson <= 8 ? "Ôn GK1 · 20%" : "Trọng tâm CK1 · 80%"}) · {CK1_LEVELS[q.level as CK1Level]}
@@ -334,10 +334,10 @@ export default function ReviewCuoiKi1Client() {
                               className={
                                 "flex cursor-pointer gap-2.5 rounded-xl border p-2.5 text-xs leading-snug sm:gap-3 sm:p-4 sm:text-sm sm:leading-relaxed " +
                                 (checked && original === q.answer
-                                  ? "border-green-600 bg-green-50"
+                                  ? "border-emerald-500 bg-emerald-500/10"
                                   : a?.choice === original
                                     ? "border-sea bg-sea/10"
-                                    : "border-slate-200")
+                                    : "border-ink/15")
                               }
                             >
                               <input
@@ -500,7 +500,7 @@ export default function ReviewCuoiKi1Client() {
                     </nav>
                   </article>
                 ) : (
-                  <p className="mt-4 rounded-xl border bg-white p-6">Không có câu thuộc bộ lọc này. Em hãy đổi bài hoặc mức độ.</p>
+                  <p className="mt-4 rounded-xl border bg-panel p-6">Không có câu thuộc bộ lọc này. Em hãy đổi bài hoặc mức độ.</p>
                 )}
 
                 <div className="mt-4 flex flex-wrap gap-2" aria-label="Danh sách câu">
@@ -514,8 +514,8 @@ export default function ReviewCuoiKi1Client() {
                         (q?.id === item.id
                           ? "border-sea bg-sea-deep text-white"
                           : done(answers, item)
-                            ? "border-green-600 bg-green-50 text-green-800"
-                            : "bg-white")
+                            ? "border-emerald-500 bg-emerald-500/10 text-emerald-300"
+                            : "bg-panel")
                       }
                       onClick={() => setIndex(i)}
                     >
@@ -529,11 +529,11 @@ export default function ReviewCuoiKi1Client() {
           </>
         )}
 
-        <p role="status" aria-live="polite" className="mt-5 whitespace-pre-wrap rounded-xl bg-white p-4 text-sm text-sea-deep">
+        <p role="status" aria-live="polite" className="mt-5 whitespace-pre-wrap rounded-xl bg-panel p-4 text-sm text-sea-deep">
           {notice || "Nhập họ tên và lớp để bắt đầu. Kết quả chỉ gửi lên Google Sheets khi đã hoàn thành câu hỏi."}
         </p>
         {storageNotice && (
-          <p role="alert" className="mt-3 text-sm text-red-700">
+          <p role="alert" className="mt-3 text-sm text-rose-300">
             {storageNotice}
           </p>
         )}

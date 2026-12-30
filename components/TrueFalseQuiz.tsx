@@ -79,7 +79,7 @@ export default function TrueFalseQuiz({
     const emoji = percent >= 80 ? "🎉" : percent >= 50 ? "💪" : "📖";
     return (
       <div className="mx-auto max-w-2xl px-5 pt-12 sm:px-8">
-        <div className="animate-pop-in rounded-2xl border border-ink/5 bg-white p-8 text-center shadow-card">
+        <div className="animate-pop-in rounded-2xl border border-ink/5 bg-panel p-8 text-center shadow-card">
           <p className="text-6xl">{emoji}</p>
           <h1 className="mt-3 font-display text-2xl font-bold text-ink">
             {totalEarned.toFixed(2).replace(".", ",")}/{maxScore} điểm · {percent}%
@@ -97,7 +97,7 @@ export default function TrueFalseQuiz({
             </button>
             <button
               onClick={onBack}
-              className="rounded-full border border-ink/10 bg-white px-6 py-2.5 font-medium text-ink-soft transition hover:border-sea/40 hover:text-sea-deep"
+              className="rounded-full border border-ink/10 bg-panel px-6 py-2.5 font-medium text-ink-soft transition hover:border-sea/40 hover:text-sea-deep"
             >
               ← Chọn phần khác
             </button>
@@ -124,7 +124,7 @@ export default function TrueFalseQuiz({
         <div className="flex items-center justify-between gap-3">
           <button
             onClick={onBack}
-            className="rounded-full border border-ink/10 bg-white px-3 py-1.5 font-mono text-xs text-ink-soft transition hover:border-sea/40 hover:text-sea-deep"
+            className="rounded-full border border-ink/10 bg-panel px-3 py-1.5 font-mono text-xs text-ink-soft transition hover:border-sea/40 hover:text-sea-deep"
           >
             ← Quay lại
           </button>
@@ -144,16 +144,16 @@ export default function TrueFalseQuiz({
       </header>
 
       <div key={q.id} className="mt-6 animate-pop-in">
-        <div className="rounded-2xl border border-ink/5 bg-white p-5 shadow-card sm:p-6">
+        <div className="rounded-2xl border border-ink/5 bg-panel p-5 shadow-card sm:p-6">
           <p className="whitespace-pre-wrap text-[15px] leading-relaxed text-ink">
             {q.context}
           </p>
           {q.code && (
-            <pre className="mt-3 overflow-x-auto rounded-lg bg-ink/95 p-3.5 font-mono text-sm leading-relaxed text-green-300">
+            <pre className="mt-3 overflow-x-auto rounded-lg border border-ink/10 bg-code p-3.5 font-mono text-sm leading-relaxed text-green-300">
               {q.code}
             </pre>
           )}
-          <p className="mt-3 font-mono text-xs text-ink-soft/70">
+          <p className="mt-3 font-mono text-xs text-ink-soft/90">
             Chọn Đúng hoặc Sai cho TỪNG ý dưới đây:
           </p>
         </div>
@@ -166,7 +166,7 @@ export default function TrueFalseQuiz({
             return (
               <div
                 key={i}
-                className={`rounded-xl border-2 bg-white p-4 transition ${
+                className={`rounded-xl border-2 bg-panel p-4 transition ${
                   isCorrect
                     ? "border-leaf bg-leaf/5"
                     : isWrong
@@ -187,7 +187,7 @@ export default function TrueFalseQuiz({
                     className={`rounded-full border-2 px-4 py-1 text-xs font-semibold transition ${
                       chosen === true
                         ? "border-sea bg-sea text-white"
-                        : "border-ink/15 bg-white text-ink-soft hover:border-sea/50"
+                        : "border-ink/15 bg-panel text-ink-soft hover:border-sea/50"
                     }`}
                   >
                     Đúng
@@ -198,7 +198,7 @@ export default function TrueFalseQuiz({
                     className={`rounded-full border-2 px-4 py-1 text-xs font-semibold transition ${
                       chosen === false
                         ? "border-coral bg-coral text-white"
-                        : "border-ink/15 bg-white text-ink-soft hover:border-coral/50"
+                        : "border-ink/15 bg-panel text-ink-soft hover:border-coral/50"
                     }`}
                   >
                     Sai
@@ -234,7 +234,7 @@ export default function TrueFalseQuiz({
         ) : (
           <div
             ref={resultRef}
-            className="mt-4 animate-pop-in rounded-xl border border-ink/5 bg-white p-4 shadow-card"
+            className="mt-4 animate-pop-in rounded-xl border border-ink/5 bg-panel p-4 shadow-card"
           >
             <p className="font-display text-sm font-semibold text-ink">
               🎯 Em đúng {q.statements.filter((st, i) => answers[i] === st.answer).length}/4 ý —

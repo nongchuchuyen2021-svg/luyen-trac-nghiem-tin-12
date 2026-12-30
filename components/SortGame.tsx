@@ -130,7 +130,7 @@ export default function SortGame({
     return (
       <main className="playground min-h-screen pb-16">
         <div className="mx-auto max-w-2xl px-5 pt-12 sm:px-8">
-          <div className="animate-pop-in rounded-2xl border border-ink/5 bg-white p-8 text-center shadow-card">
+          <div className="animate-pop-in rounded-2xl border border-ink/5 bg-panel p-8 text-center shadow-card">
             <p className="text-6xl">{emoji}</p>
             <h1 className="mt-3 font-display text-2xl font-bold text-ink">
               {correctCount}/{deck.length} thẻ đúng · {scorePercent}%
@@ -151,7 +151,7 @@ export default function SortGame({
               {onBack && (
                 <button
                   onClick={onBack}
-                  className="rounded-full border border-ink/10 bg-white px-6 py-2.5 font-medium text-ink-soft transition hover:border-sea/40 hover:text-sea-deep"
+                  className="rounded-full border border-ink/10 bg-panel px-6 py-2.5 font-medium text-ink-soft transition hover:border-sea/40 hover:text-sea-deep"
                 >
                   ← Chọn phần khác
                 </button>
@@ -166,7 +166,7 @@ export default function SortGame({
               </h2>
               <ul className="mt-3 space-y-3">
                 {wrongList.map((w) => (
-                  <li key={w.id} className="rounded-xl border border-berry/20 bg-white p-4 shadow-card">
+                  <li key={w.id} className="rounded-xl border border-berry/20 bg-panel p-4 shadow-card">
                     <p className="text-sm font-medium text-ink">
                       {w.emoji} {w.label}
                     </p>
@@ -198,7 +198,7 @@ export default function SortGame({
             {onBack ? (
               <button
                 onClick={onBack}
-                className="rounded-full border border-ink/10 bg-white px-3 py-1.5 font-mono text-xs text-ink-soft transition hover:border-sea/40 hover:text-sea-deep"
+                className="rounded-full border border-ink/10 bg-panel px-3 py-1.5 font-mono text-xs text-ink-soft transition hover:border-sea/40 hover:text-sea-deep"
               >
                 ← Quay lại
               </button>
@@ -254,7 +254,7 @@ export default function SortGame({
               transition: draggingRef.current ? "none" : "transform 0.35s ease-out",
               touchAction: "pan-y",
             }}
-            className={`absolute inset-0 flex cursor-grab flex-col items-center justify-center gap-3 rounded-3xl border-2 bg-white p-6 text-center shadow-card-hover active:cursor-grabbing ${
+            className={`absolute inset-0 flex cursor-grab flex-col items-center justify-center gap-3 rounded-3xl border-2 bg-panel p-6 text-center shadow-card-hover active:cursor-grabbing ${
               answered
                 ? answered.correct
                   ? "border-leaf"
@@ -265,7 +265,7 @@ export default function SortGame({
             <span className="text-6xl">{item.emoji}</span>
             <p className="font-display text-lg font-semibold text-ink">{item.label}</p>
             {!answered && (
-              <p className="font-mono text-[11px] text-ink-soft/50">
+              <p className="font-mono text-[11px] text-ink-soft/80">
                 ← kéo hoặc bấm nút bên dưới →
               </p>
             )}
@@ -289,7 +289,7 @@ export default function SortGame({
             </button>
           </div>
         ) : (
-          <div className="mt-5 animate-pop-in rounded-xl border border-ink/5 bg-white p-4 shadow-card">
+          <div className="mt-5 animate-pop-in rounded-xl border border-ink/5 bg-panel p-4 shadow-card">
             <p className={`font-display text-sm font-semibold ${answered.correct ? "text-leaf" : "text-berry"}`}>
               {answered.correct ? "🎯 Chính xác!" : "😅 Chưa đúng rồi"}
             </p>

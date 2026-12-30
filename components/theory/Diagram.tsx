@@ -7,17 +7,18 @@
 // Thêm hình mới: viết một component rồi khai báo thêm một dòng trong DIAGRAMS.
 
 const C = {
-  ink: "#12212B",
-  inkSoft: "#4C5D6B",
-  sea: "#0D7C86",
-  seaDeep: "#075B63",
-  coral: "#F2683C",
-  leaf: "#0E9F6E",
-  leafDeep: "#0B6E4F",
-  gold: "#EFA31D",
-  goldDeep: "#8F5D02",
-  line: "#C9DDE0",
-  white: "#FFFFFF",
+  ink: "#F1F5F9",
+  inkSoft: "#A9B8CC",
+  sea: "#22B8D4",
+  seaDeep: "#67E8F9",
+  coral: "#FB8C5A",
+  leaf: "#22C58B",
+  leafDeep: "#6EE7B7",
+  gold: "#F5B53A",
+  goldDeep: "#FCD34D",
+  line: "#3B4E6E",
+  white: "#FFFFFF", // chữ trên nền đậm
+  panel: "#16213A", // nền các ô trong hình
 };
 
 // SVG không tự xuống dòng — mỗi phần tử của mảng là một dòng.
@@ -96,7 +97,7 @@ function TuringTest() {
       {/* Đường trao đổi */}
       <path d="M168 140 L 300 105 L 372 78" stroke={C.line} strokeWidth="2.5" fill="none" markerEnd="url(#arrow-soft)" />
       <path d="M168 180 L 300 215 L 372 242" stroke={C.line} strokeWidth="2.5" fill="none" markerEnd="url(#arrow-soft)" />
-      <rect x="228" y="140" width="146" height="40" rx="12" fill={C.white} stroke={C.line} strokeWidth="1.5" />
+      <rect x="228" y="140" width="146" height="40" rx="12" fill={C.panel} stroke={C.line} strokeWidth="1.5" />
       <Lines x={301} y={156} lines={["💬 chỉ nhắn tin,", "không nhìn thấy mặt"]} size={12} gap={14} />
 
       {/* Hai phòng kín */}
@@ -224,7 +225,7 @@ function AiLinhVuc() {
       {ys.map((y, i) => (
         <g key={`l${i}`}>
           <path d={`M198 ${y + 32} L 262 175`} stroke={C.line} strokeWidth="2" fill="none" />
-          <rect x="10" y={y} width="188" height="64" rx="16" fill={C.white} stroke={C.line} strokeWidth="2" />
+          <rect x="10" y={y} width="188" height="64" rx="16" fill={C.panel} stroke={C.line} strokeWidth="2" />
           <text x="38" y={y + 40} fontSize="22" textAnchor="middle">
             {left[i].emoji}
           </text>
@@ -236,7 +237,7 @@ function AiLinhVuc() {
       {ys.map((y, i) => (
         <g key={`r${i}`}>
           <path d={`M442 ${y + 32} L 378 175`} stroke={C.line} strokeWidth="2" fill="none" />
-          <rect x="442" y={y} width="188" height="64" rx="16" fill={C.white} stroke={C.line} strokeWidth="2" />
+          <rect x="442" y={y} width="188" height="64" rx="16" fill={C.panel} stroke={C.line} strokeWidth="2" />
           <text x="470" y={y + 40} fontSize="22" textAnchor="middle">
             {right[i].emoji}
           </text>
@@ -294,7 +295,7 @@ function ChatGptFlow() {
       <path d="M344 334 L 344 304" stroke={C.sea} strokeWidth="2.5" fill="none" markerEnd="url(#arrow)" />
       <Lines x={430} y={324} lines={["hỏi – đáp qua lại nhiều lượt"]} size={12} anchor="start" />
 
-      <rect x="60" y="338" width="520" height="56" rx="18" fill={C.white} stroke={C.line} strokeWidth="2" />
+      <rect x="60" y="338" width="520" height="56" rx="18" fill={C.panel} stroke={C.line} strokeWidth="2" />
       <text x="106" y="374" fontSize="26" textAnchor="middle">
         🧑‍🎓
       </text>
@@ -375,7 +376,7 @@ function HubSwitchPanel({
               width="58"
               height="52"
               rx="12"
-              fill={C.white}
+              fill={C.panel}
               stroke={active ? C.coral : C.line}
               strokeWidth="2"
             />
@@ -435,7 +436,7 @@ function RouterLanWan() {
       <path d="M240 58 L 274 58" stroke={C.coral} strokeWidth="3" fill="none" markerEnd="url(#arrow-coral)" />
 
       {/* Router bên gửi */}
-      <rect x="278" y="26" width="150" height="70" rx="14" fill={C.white} stroke={C.sea} strokeWidth="2.5" />
+      <rect x="278" y="26" width="150" height="70" rx="14" fill={C.panel} stroke={C.sea} strokeWidth="2.5" />
       <Lines x={353} y={46} lines={["ROUTER"]} size={13} weight={700} fill={C.seaDeep} />
       <rect x="288" y="56" width="62" height="30" rx="8" fill={C.leaf} fillOpacity="0.16" />
       <Lines x={319} y={70} lines={["cổng", "LAN"]} size={12} gap={13} weight={600} fill={C.leafDeep} />
@@ -455,7 +456,7 @@ function RouterLanWan() {
       <path d="M556 174 L 556 210" stroke={C.coral} strokeWidth="3" fill="none" markerEnd="url(#arrow-coral)" />
 
       {/* Router bên nhận */}
-      <rect x="352" y="214" width="150" height="70" rx="14" fill={C.white} stroke={C.sea} strokeWidth="2.5" />
+      <rect x="352" y="214" width="150" height="70" rx="14" fill={C.panel} stroke={C.sea} strokeWidth="2.5" />
       <Lines x={427} y={234} lines={["ROUTER"]} size={13} weight={700} fill={C.seaDeep} />
       <rect x="362" y="244" width="62" height="30" rx="8" fill={C.leaf} fillOpacity="0.16" />
       <Lines x={393} y={258} lines={["cổng", "LAN"]} size={12} gap={13} weight={600} fill={C.leafDeep} />
@@ -636,7 +637,7 @@ function BangDinhTuyen() {
               y={y}
               width="520"
               height="34"
-              fill={r.mac ? C.gold : C.white}
+              fill={r.mac ? C.gold : C.panel}
               fillOpacity={r.mac ? 0.18 : 1}
               stroke={C.line}
               strokeWidth="1.5"
@@ -769,7 +770,7 @@ function ChiaSeThuMuc() {
         { y: 116, ten: "MAY_3" },
       ].map((m) => (
         <g key={m.ten}>
-          <rect x="320" y={m.y} width="310" height="70" rx="16" fill={C.white} stroke={C.line} strokeWidth="2" />
+          <rect x="320" y={m.y} width="310" height="70" rx="16" fill={C.panel} stroke={C.line} strokeWidth="2" />
           <text x="352" y={m.y + 44} fontSize="24" textAnchor="middle">
             🖥️
           </text>
@@ -806,7 +807,7 @@ function MayInMang() {
     <Frame viewBox="0 0 640 370">
       {pcX.map((x, i) => (
         <g key={`pc${i}`}>
-          <rect x={x} y="8" width="170" height="58" rx="16" fill={C.white} stroke={C.line} strokeWidth="2" />
+          <rect x={x} y="8" width="170" height="58" rx="16" fill={C.panel} stroke={C.line} strokeWidth="2" />
           <text x={x + 32} y="44" fontSize="22" textAnchor="middle">
             💻
           </text>
@@ -828,7 +829,7 @@ function MayInMang() {
       <Lines x={320} y={150} lines={["nhận yêu cầu từ các máy khác, xếp thành hàng đợi"]} size={12} />
       {lenhX.map((x, i) => (
         <g key={`l${i}`}>
-          <rect x={x} y="162" width="150" height="34" rx="10" fill={C.white} stroke={C.sea} strokeWidth="1.5" />
+          <rect x={x} y="162" width="150" height="34" rx="10" fill={C.panel} stroke={C.sea} strokeWidth="1.5" />
           <Lines x={x + 75} y={184} lines={[`Lệnh in ${i + 1}`]} size={12} weight={600} fill={C.seaDeep} />
         </g>
       ))}
@@ -877,7 +878,7 @@ function UuNhuocGiaoTiepMang() {
       <Lines x={px + 152} y={38} lines={[tieuDe]} size={15} weight={700} fill={mauChu} />
       {items.map((dong, i) => (
         <g key={i}>
-          <rect x={px + 14} y={chipY[i]} width="276" height="50" rx="14" fill={C.white} stroke={mau} strokeWidth="1.5" />
+          <rect x={px + 14} y={chipY[i]} width="276" height="50" rx="14" fill={C.panel} stroke={mau} strokeWidth="1.5" />
           <Lines
             x={px + 152}
             y={dong.length === 1 ? chipY[i] + 31 : chipY[i] + 22}
@@ -924,7 +925,7 @@ function BonYeuToNhanVan() {
 
       {o.map((b) => (
         <g key={b.ten}>
-          <rect x={b.x} y={b.y} width="180" height="94" rx="18" fill={C.white} stroke={C.sea} strokeWidth="2" />
+          <rect x={b.x} y={b.y} width="180" height="94" rx="18" fill={C.panel} stroke={C.sea} strokeWidth="2" />
           <text x={b.x + 90} y={b.y + 30} fontSize="22" textAnchor="middle">
             {b.emoji}
           </text>
@@ -956,7 +957,7 @@ function PhanTuHtml() {
       ))}
 
       {/* Khối mã */}
-      <rect x="70" y="76" width="500" height="48" rx="12" fill={C.white} stroke={C.coral} strokeWidth="2.5" />
+      <rect x="70" y="76" width="500" height="48" rx="12" fill={C.panel} stroke={C.coral} strokeWidth="2.5" />
       <rect x="82" y="86" width="118" height="28" rx="8" fill={C.sea} fillOpacity="0.16" />
       <text
         x="141"
@@ -1051,7 +1052,7 @@ function CayHtml() {
             width="48"
             height="30"
             rx="9"
-            fill={n.goc ? C.sea : C.white}
+            fill={n.goc ? C.sea : C.panel}
             stroke={n.goc ? C.sea : C.line}
             strokeWidth="2"
           />
@@ -1155,7 +1156,7 @@ function DivVaSpan() {
       <Lines x={160} y={38} lines={["🧱 <div> — một KHỐI"]} size={14.5} weight={700} fill={C.seaDeep} />
       <Lines x={160} y={60} lines={["bắt đầu trên dòng mới,", "chiếm trọn bề ngang"]} size={12} gap={16} />
 
-      <rect x="24" y="102" width="272" height="126" rx="12" fill={C.white} stroke={C.line} strokeWidth="1.5" />
+      <rect x="24" y="102" width="272" height="126" rx="12" fill={C.panel} stroke={C.line} strokeWidth="1.5" />
       <rect x="40" y="118" width="180" height="12" rx="6" fill={C.line} />
       <rect x="40" y="142" width="240" height="42" rx="10" fill={C.sea} fillOpacity="0.18" stroke={C.sea} strokeWidth="2" />
       <Lines x={160} y={168} lines={["nội dung của div"]} size={12.5} weight={600} fill={C.seaDeep} />
@@ -1168,7 +1169,7 @@ function DivVaSpan() {
       <Lines x={480} y={38} lines={["🔤 <span> — TRONG DÒNG"]} size={14.5} weight={700} fill={C.coral} />
       <Lines x={480} y={60} lines={["nằm ngay trong dòng", "văn bản đang viết"]} size={12} gap={16} />
 
-      <rect x="344" y="102" width="272" height="126" rx="12" fill={C.white} stroke={C.line} strokeWidth="1.5" />
+      <rect x="344" y="102" width="272" height="126" rx="12" fill={C.panel} stroke={C.line} strokeWidth="1.5" />
       <rect x="360" y="118" width="180" height="12" rx="6" fill={C.line} />
       <rect x="360" y="146" width="64" height="12" rx="6" fill={C.line} />
       <rect x="432" y="138" width="96" height="28" rx="9" fill={C.coral} fillOpacity="0.2" stroke={C.coral} strokeWidth="2" />
@@ -1334,7 +1335,7 @@ function KichThuocAnh() {
       />
       {cols.map((c, i) => (
         <g key={i}>
-          <rect x={c.x - 95} y={42} width={190} height={200} rx={16} fill={C.white} stroke={C.line} strokeWidth={1.5} />
+          <rect x={c.x - 95} y={42} width={190} height={200} rx={16} fill={C.panel} stroke={C.line} strokeWidth={1.5} />
           <Lines x={c.x} y={64} lines={c.tag} size={12} weight={700} fill={c.tagColor} gap={14} />
           <g transform={`translate(${c.x} 150) scale(${c.sx} ${c.sy})`}>
             <path d={heart} fill={C.coral} fillOpacity={i === 2 ? 0.85 : 0.7} stroke={C.coral} strokeWidth={2} />
@@ -1366,7 +1367,7 @@ function IframeLienKet() {
       <Lines x={165} y={72} lines={["🏃 Câu lạc bộ Thể thao"]} size={12.5} weight={700} fill={C.coral} />
       <Lines x={165} y={94} lines={['href="the_thao.html"', 'target="iframe"']} size={12} gap={13} fill={C.inkSoft} />
 
-      <rect x={350} y={50} width={250} height={64} rx={14} fill={C.white} stroke={C.line} strokeWidth={2} />
+      <rect x={350} y={50} width={250} height={64} rx={14} fill={C.panel} stroke={C.line} strokeWidth={2} />
       <Lines x={475} y={72} lines={["🎨 Câu lạc bộ Nghệ thuật"]} size={12.5} weight={700} fill={C.inkSoft} />
       <Lines x={475} y={94} lines={['href="nghe_thuat.html"', 'target="iframe"']} size={12} gap={13} fill={C.inkSoft} />
 
@@ -1391,7 +1392,7 @@ function IframeLienKet() {
         {'<iframe id="iframe">'}
       </text>
 
-      <rect x={80} y={218} width={480} height={70} rx={10} fill={C.white} stroke={C.line} strokeWidth={1.5} />
+      <rect x={80} y={218} width={480} height={70} rx={10} fill={C.panel} stroke={C.line} strokeWidth={1.5} />
       <Lines x={320} y={248} lines={["⚽ Nội dung của the_thao.html", "hiển thị ngay trong khung này"]} size={12} gap={20} weight={600} fill={C.ink} />
 
       <Lines
@@ -1453,9 +1454,9 @@ function LabelForId() {
       />
 
       {/* ket qua that tren trinh duyet */}
-      <rect x={24} y={192} width={592} height={70} rx={14} fill={C.white} stroke={C.line} strokeWidth={1.5} />
+      <rect x={24} y={192} width={592} height={70} rx={14} fill={C.panel} stroke={C.line} strokeWidth={1.5} />
       <text x={70} y={234} fontSize={13.5} fill={C.ink} textAnchor="start">Tên món ăn</text>
-      <rect x={200} y={216} width={220} height={28} rx={5} fill={C.white} stroke={C.sea} strokeWidth={2} />
+      <rect x={200} y={216} width={220} height={28} rx={5} fill={C.panel} stroke={C.sea} strokeWidth={2} />
       <line x1={212} y1={222} x2={212} y2={238} stroke={C.ink} strokeWidth={1.5} />
       <path d="M 158 240 C 178 248, 190 240, 202 234" stroke={C.coral} strokeWidth={2} fill="none" markerEnd="url(#arrow-coral)" />
 
@@ -1492,9 +1493,9 @@ function RadioCheckboxSelect() {
       <rect x={20} y={44} width={190} height={224} rx={16} fill={C.sea} fillOpacity={0.06} stroke={C.sea} strokeWidth={2} />
       <text x={115} y={72} fontSize={13.5} fontWeight={700} fill={C.seaDeep} textAnchor="middle" style={mono}>radio</text>
 
-      <circle cx={70} cy={110} r={9} fill={C.white} stroke={C.line} strokeWidth={2} />
+      <circle cx={70} cy={110} r={9} fill={C.panel} stroke={C.line} strokeWidth={2} />
       <text x={90} y={115} fontSize={12.5} fill={C.inkSoft} textAnchor="start">Nam</text>
-      <circle cx={70} cy={142} r={9} fill={C.white} stroke={C.sea} strokeWidth={2.5} />
+      <circle cx={70} cy={142} r={9} fill={C.panel} stroke={C.sea} strokeWidth={2.5} />
       <circle cx={70} cy={142} r={4.5} fill={C.sea} />
       <text x={90} y={147} fontSize={12.5} fill={C.ink} fontWeight={600} textAnchor="start">Nữ</text>
 
@@ -1505,15 +1506,15 @@ function RadioCheckboxSelect() {
       <rect x={225} y={44} width={190} height={224} rx={16} fill={C.leaf} fillOpacity={0.07} stroke={C.leaf} strokeWidth={2} />
       <text x={320} y={72} fontSize={13.5} fontWeight={700} fill={C.leafDeep} textAnchor="middle" style={mono}>checkbox</text>
 
-      <rect x={268} y={96} width={18} height={18} rx={4} fill={C.white} stroke={C.line} strokeWidth={2} />
+      <rect x={268} y={96} width={18} height={18} rx={4} fill={C.panel} stroke={C.line} strokeWidth={2} />
       <text x={298} y={110} fontSize={12.5} fill={C.inkSoft} textAnchor="start">Toán</text>
 
       <rect x={268} y={124} width={18} height={18} rx={4} fill={C.leaf} stroke={C.leaf} strokeWidth={2} />
-      <path d={tick(268, 124)} stroke={C.white} strokeWidth={2.5} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <path d={tick(268, 124)} stroke={C.panel} strokeWidth={2.5} fill="none" strokeLinecap="round" strokeLinejoin="round" />
       <text x={298} y={138} fontSize={12.5} fill={C.ink} fontWeight={600} textAnchor="start">Văn</text>
 
       <rect x={268} y={152} width={18} height={18} rx={4} fill={C.leaf} stroke={C.leaf} strokeWidth={2} />
-      <path d={tick(268, 152)} stroke={C.white} strokeWidth={2.5} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <path d={tick(268, 152)} stroke={C.panel} strokeWidth={2.5} fill="none" strokeLinecap="round" strokeLinejoin="round" />
       <text x={298} y={166} fontSize={12.5} fill={C.ink} fontWeight={600} textAnchor="start">Ngoại ngữ</text>
 
       <Lines x={320} y={196} lines={["Mỗi ô hỏi riêng: có / không", "→ tích bao nhiêu ô cũng được"]} size={12} gap={17} fill={C.inkSoft} />
@@ -1523,11 +1524,11 @@ function RadioCheckboxSelect() {
       <rect x={430} y={44} width={190} height={224} rx={16} fill={C.gold} fillOpacity={0.1} stroke={C.gold} strokeWidth={2} />
       <text x={525} y={72} fontSize={13.5} fontWeight={700} fill={C.goldDeep} textAnchor="middle" style={mono}>select</text>
 
-      <rect x={462} y={94} width={126} height={26} rx={5} fill={C.white} stroke={C.line} strokeWidth={2} />
+      <rect x={462} y={94} width={126} height={26} rx={5} fill={C.panel} stroke={C.line} strokeWidth={2} />
       <text x={474} y={112} fontSize={12.5} fill={C.ink} textAnchor="start">Khoa học tự nhiên</text>
       <path d="M 570 104 L 580 104 L 575 111 Z" fill={C.inkSoft} />
 
-      <rect x={462} y={126} width={126} height={52} rx={5} fill={C.white} stroke={C.line} strokeWidth={1.5} />
+      <rect x={462} y={126} width={126} height={52} rx={5} fill={C.panel} stroke={C.line} strokeWidth={1.5} />
       <rect x={464} y={128} width={122} height={24} rx={4} fill={C.gold} fillOpacity={0.3} />
       <text x={474} y={144} fontSize={12} fill={C.ink} fontWeight={600} textAnchor="start">Khoa học tự nhiên</text>
       <text x={474} y={169} fontSize={12} fill={C.inkSoft} textAnchor="start">Khoa học xã hội</text>
@@ -1621,7 +1622,7 @@ function BaCachCss() {
       <Lines x={115} y={72} lines={["CSS trong"]} size={13.5} weight={700} fill={C.seaDeep} />
 
       <text x={115} y={98} fontSize={12} fill={C.inkSoft} textAnchor="middle" style={mono}>trang.html</text>
-      <rect x={48} y={106} width={134} height={72} rx={8} fill={C.white} stroke={C.line} strokeWidth={1.5} />
+      <rect x={48} y={106} width={134} height={72} rx={8} fill={C.panel} stroke={C.line} strokeWidth={1.5} />
       <rect x={54} y={145} width={104} height={15} rx={4} fill={C.gold} fillOpacity={0.35} />
       <text x={58} y={124} fontSize={12} fill={C.inkSoft} style={mono}>{"<head>"}</text>
       <text x={58} y={140} fontSize={12} fill={C.inkSoft} style={mono}>{" <style>"}</text>
@@ -1644,9 +1645,9 @@ function BaCachCss() {
       <line x1={320} y1={144} x2={320} y2={154} stroke={C.gold} strokeWidth={2} />
       <path d="M 330 144 C 344 150, 356 150, 362 154" stroke={C.gold} strokeWidth={2} fill="none" markerEnd="url(#arrow-soft)" />
 
-      <rect x={258} y={158} width={36} height={28} rx={5} fill={C.white} stroke={C.line} strokeWidth={1.5} />
-      <rect x={302} y={158} width={36} height={28} rx={5} fill={C.white} stroke={C.line} strokeWidth={1.5} />
-      <rect x={346} y={158} width={36} height={28} rx={5} fill={C.white} stroke={C.line} strokeWidth={1.5} />
+      <rect x={258} y={158} width={36} height={28} rx={5} fill={C.panel} stroke={C.line} strokeWidth={1.5} />
+      <rect x={302} y={158} width={36} height={28} rx={5} fill={C.panel} stroke={C.line} strokeWidth={1.5} />
+      <rect x={346} y={158} width={36} height={28} rx={5} fill={C.panel} stroke={C.line} strokeWidth={1.5} />
       <Lines x={276} y={177} lines={["1"]} size={12} fill={C.inkSoft} />
       <Lines x={320} y={177} lines={["2"]} size={12} fill={C.inkSoft} />
       <Lines x={364} y={177} lines={["3"]} size={12} fill={C.inkSoft} />
@@ -1660,7 +1661,7 @@ function BaCachCss() {
       <Lines x={525} y={72} lines={["CSS nội tuyến"]} size={13.5} weight={700} fill={C.coral} />
 
       <text x={525} y={98} fontSize={12} fill={C.inkSoft} textAnchor="middle" style={mono}>ngay trong thẻ</text>
-      <rect x={444} y={106} width={162} height={52} rx={8} fill={C.white} stroke={C.line} strokeWidth={1.5} />
+      <rect x={444} y={106} width={162} height={52} rx={8} fill={C.panel} stroke={C.line} strokeWidth={1.5} />
       <text x={456} y={128} fontSize={12} fill={C.inkSoft} style={mono}>{"<h1 "}</text>
       <text x={485} y={128} fontSize={12} fill={C.coral} fontWeight={700} style={mono}>{"style="}</text>
       <text x={456} y={146} fontSize={12} fill={C.coral} fontWeight={700} style={mono}>{'"color: red"'}</text>
@@ -1728,8 +1729,8 @@ function BaselineLineHeight() {
 // body xuống con cháu, và thấy phần tử nào có mẫu riêng thì chặn dòng chảy đó.
 function KeThuaCayHtml() {
   const mono = { fontFamily: "var(--font-mono)" } as const;
-  const DO = "#D12B2B";
-  const XANH = "#1D4ED8";
+  const DO = "#FF7B7B";
+  const XANH = "#7DB2FF";
   return (
     <Frame viewBox="0 0 640 340">
       <Lines x={320} y={24} lines={["Định dạng chảy từ phần tử cha xuống con cháu"]} size={13.5} weight={700} fill={C.ink} />
@@ -1751,18 +1752,18 @@ function KeThuaCayHtml() {
       <Lines x={130} y={206} lines={["có mẫu riêng"]} size={12} weight={600} fill={C.coral} />
 
       {/* con 2 va 3: ke thua */}
-      <rect x={245} y={150} width={150} height={62} rx={10} fill={C.white} stroke={C.line} strokeWidth={2} />
+      <rect x={245} y={150} width={150} height={62} rx={10} fill={C.panel} stroke={C.line} strokeWidth={2} />
       <text x={320} y={172} fontSize={13} fontWeight={700} fill={C.inkSoft} textAnchor="middle" style={mono}>{"<h2>"}</text>
       <text x={320} y={191} fontSize={12} fill={XANH} textAnchor="middle" style={mono}>color: blue</text>
       <Lines x={320} y={206} lines={["kế thừa từ body"]} size={12} fill={C.inkSoft} />
 
-      <rect x={435} y={150} width={150} height={62} rx={10} fill={C.white} stroke={C.line} strokeWidth={2} />
+      <rect x={435} y={150} width={150} height={62} rx={10} fill={C.panel} stroke={C.line} strokeWidth={2} />
       <text x={510} y={172} fontSize={13} fontWeight={700} fill={C.inkSoft} textAnchor="middle" style={mono}>{"<p>"}</text>
       <text x={510} y={191} fontSize={12} fill={XANH} textAnchor="middle" style={mono}>color: blue</text>
       <Lines x={510} y={206} lines={["kế thừa từ body"]} size={12} fill={C.inkSoft} />
 
       {/* ket qua tren trinh duyet */}
-      <rect x={24} y={232} width={592} height={72} rx={14} fill={C.white} stroke={C.line} strokeWidth={1.5} />
+      <rect x={24} y={232} width={592} height={72} rx={14} fill={C.panel} stroke={C.line} strokeWidth={1.5} />
       <text x={320} y={258} fontSize={15} fontWeight={700} fill={DO} textAnchor="middle">Tính kế thừa của CSS</text>
       <text x={320} y={280} fontSize={12.5} fontWeight={700} fill={XANH} textAnchor="middle">1. Mô hình cây html</text>
       <text x={320} y={298} fontSize={12} fill={XANH} textAnchor="middle">Đây là đoạn đầu tiên…</text>
@@ -1850,7 +1851,7 @@ function HeMauHsl() {
       <Lines x={320} y={24} lines={["Ba tham số của hệ màu HSL: Hue · Saturation · Lightness"]} size={13.5} weight={700} fill={C.ink} />
 
       {hues.map((col, i) => (
-        <path key={i} d={donutSlicePath(cx, cy, rO, rI, i * 30, (i + 1) * 30)} fill={col} stroke={C.white} strokeWidth={1} />
+        <path key={i} d={donutSlicePath(cx, cy, rO, rI, i * 30, (i + 1) * 30)} fill={col} stroke={C.panel} strokeWidth={1} />
       ))}
       {marks.map((deg, i) => {
         const p = polarPoint(cx, cy, rO + 16, deg);
@@ -1893,7 +1894,7 @@ function BoChonToHop() {
   function Node({ x, y, label }: { x: number; y: number; label: string }) {
     return (
       <g>
-        <rect x={x - 26} y={y - 20} width={52} height={40} rx={10} fill={C.white} stroke={C.sea} strokeWidth={2} />
+        <rect x={x - 26} y={y - 20} width={52} height={40} rx={10} fill={C.panel} stroke={C.sea} strokeWidth={2} />
         <text x={x} y={y + 6} fontSize={15} fontWeight={700} fill={C.seaDeep} textAnchor="middle" style={mono}>{label}</text>
       </g>
     );
@@ -1948,10 +1949,10 @@ function BoxModelKhung() {
     <Frame viewBox="0 0 640 300">
       <Lines x={320} y={22} lines={["Các thông số chính của khung một phần tử HTML"]} size={13.5} weight={700} fill={C.ink} />
 
-      <rect {...outer} fill="none" stroke={C.inkSoft} strokeWidth={1.5} strokeDasharray="5 4" />
-      <rect {...border} fill="none" stroke={C.sea} strokeWidth={4} />
-      <rect {...padding} fill={C.sea} fillOpacity={0.06} stroke={C.line} strokeWidth={1} strokeDasharray="3 3" />
-      <rect {...content} fill={C.white} stroke={C.coral} strokeWidth={2} />
+      <rect x={outer.x} y={outer.y} width={outer.w} height={outer.h} fill="none" stroke={C.inkSoft} strokeWidth={1.5} strokeDasharray="5 4" />
+      <rect x={border.x} y={border.y} width={border.w} height={border.h} fill="none" stroke={C.sea} strokeWidth={4} />
+      <rect x={padding.x} y={padding.y} width={padding.w} height={padding.h} fill={C.sea} fillOpacity={0.06} stroke={C.line} strokeWidth={1} strokeDasharray="3 3" />
+      <rect x={content.x} y={content.y} width={content.w} height={content.h} fill={C.panel} stroke={C.coral} strokeWidth={2} />
       <Lines x={content.x + content.w / 2} y={content.y + content.h / 2 - 4} lines={["Nội dung"]} size={13} weight={700} fill={C.coral} />
       <Lines x={content.x + content.w / 2} y={content.y + content.h / 2 + 14} lines={["width × height"]} size={12} fill={C.inkSoft} />
 
@@ -2058,7 +2059,7 @@ function TinhTrongSoBoChon() {
 function CauTrucDauTrang() {
   const badge = (cx: number, cy: number, n: string) => (
     <g>
-      <circle cx={cx} cy={cy} r={11} fill={C.gold} stroke={C.white} strokeWidth={2} />
+      <circle cx={cx} cy={cy} r={11} fill={C.gold} stroke={C.panel} strokeWidth={2} />
       <text x={cx} y={cy + 4} fontSize={12} fontWeight={700} fill={C.white} textAnchor="middle">
         {n}
       </text>
@@ -2079,7 +2080,7 @@ function CauTrucDauTrang() {
       <Lines x={116} y={84} lines={["Tên trang website"]} size={13} weight={700} anchor="start" fill={C.ink} />
       {badge(110, 52, "2")}
 
-      <rect x="300" y="58" width="200" height="30" rx="15" fill={C.white} stroke={C.line} strokeWidth="1.5" />
+      <rect x="300" y="58" width="200" height="30" rx="15" fill={C.panel} stroke={C.line} strokeWidth="1.5" />
       <text x="400" y="78" fontSize="12" textAnchor="middle" fill={C.inkSoft}>
         Trang chủ · Giới thiệu · Liên hệ
       </text>
@@ -2121,7 +2122,7 @@ function CauTrucDauTrang() {
 function CauTrucThanTrang() {
   const block = (x: number, y: number, w: number, h: number, label: string) => (
     <g key={label}>
-      <rect x={x} y={y} width={w} height={h} rx={14} fill={C.white} stroke={C.sea} strokeWidth={2} strokeDasharray="6 5" />
+      <rect x={x} y={y} width={w} height={h} rx={14} fill={C.panel} stroke={C.sea} strokeWidth={2} strokeDasharray="6 5" />
       <text x={x + w / 2} y={y + h / 2 - 4} fontSize={20} textAnchor="middle">
         🖼️
       </text>
@@ -2166,7 +2167,7 @@ function CauTrucThanTrang() {
 function BoCucWebsiteClb() {
   const cell = (x: number, y: number) => (
     <g key={`${x}-${y}`}>
-      <rect x={x} y={y} width={244} height={38} rx={8} fill={C.white} stroke={C.gold} strokeWidth={1.5} />
+      <rect x={x} y={y} width={244} height={38} rx={8} fill={C.panel} stroke={C.gold} strokeWidth={1.5} />
       <text x={x + 122} y={y + 24} fontSize={12} textAnchor="middle" fill={C.goldDeep} fontWeight={600}>
         Ảnh minh hoạ / Nội dung
       </text>
@@ -2178,11 +2179,11 @@ function BoCucWebsiteClb() {
 
       <rect x="40" y="40" width="560" height="90" rx="14" fill={C.sea} fillOpacity="0.1" stroke={C.sea} strokeWidth="2" />
       <Lines x={320} y={58} lines={["Đầu trang (Header)"]} size={13} weight={700} fill={C.seaDeep} />
-      <rect x="56" y="66" width="528" height="26" rx="8" fill={C.white} stroke={C.sea} strokeWidth="1.5" />
+      <rect x="56" y="66" width="528" height="26" rx="8" fill={C.panel} stroke={C.sea} strokeWidth="1.5" />
       <text x={320} y={83} fontSize={12.5} textAnchor="middle" fill={C.seaDeep} fontWeight={600}>
         Banner — .banner
       </text>
-      <rect x="56" y="96" width="528" height="24" rx="8" fill={C.white} stroke={C.sea} strokeWidth="1.5" />
+      <rect x="56" y="96" width="528" height="24" rx="8" fill={C.panel} stroke={C.sea} strokeWidth="1.5" />
       <text x={320} y={112} fontSize={12.5} textAnchor="middle" fill={C.seaDeep} fontWeight={600}>
         Khẩu hiệu — .slogan
       </text>

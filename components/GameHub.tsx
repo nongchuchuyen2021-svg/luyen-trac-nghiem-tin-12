@@ -83,7 +83,7 @@ export default function GameHub({
         {onBack && (
           <button
             onClick={onBack}
-            className="rounded-full border border-ink/10 bg-white px-3 py-1.5 font-mono text-xs text-ink-soft transition hover:border-sea/40 hover:text-sea-deep"
+            className="rounded-full border border-ink/10 bg-panel px-3 py-1.5 font-mono text-xs text-ink-soft transition hover:border-sea/40 hover:text-sea-deep"
           >
             ← Quay lại
           </button>
@@ -268,7 +268,7 @@ export default function GameHub({
               <button
                 key={g.id}
                 onClick={() => setActive(g)}
-                className="group flex w-full items-center gap-4 rounded-2xl border border-ink/5 bg-white p-5 text-left shadow-card transition hover:-translate-y-0.5 hover:border-sea/30 hover:shadow-card-hover"
+                className="group flex w-full items-center gap-4 rounded-2xl border border-ink/5 bg-panel p-5 text-left shadow-card transition hover:-translate-y-0.5 hover:border-sea/30 hover:shadow-card-hover"
               >
                 <span className="text-3xl">{g.emoji}</span>
                 <span className="min-w-0 flex-1">
@@ -287,7 +287,7 @@ export default function GameHub({
                     {best}%
                   </span>
                 )}
-                <span className="shrink-0 text-ink-soft/40 transition group-hover:translate-x-0.5 group-hover:text-sea">
+                <span className="shrink-0 text-ink-soft/80 transition group-hover:translate-x-0.5 group-hover:text-sea">
                   →
                 </span>
               </button>

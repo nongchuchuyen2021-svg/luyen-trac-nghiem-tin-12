@@ -104,7 +104,7 @@ export default function NopBai({
   }
 
   return (
-    <div className="mt-4 rounded-2xl border border-ink/10 bg-white p-5 text-left shadow-card">
+    <div className="mt-4 rounded-2xl border border-ink/10 bg-panel p-5 text-left shadow-card">
       <p className="text-center font-display text-base font-semibold text-ink">
         📨 Nộp kết quả cho thầy cô
       </p>
@@ -121,7 +121,7 @@ export default function NopBai({
             maxLength={MAX_HO_TEN}
             placeholder="Nông Thị Mai"
             disabled={trangThai === "danggui"}
-            className="mt-1 w-full rounded-xl border border-ink/15 bg-white px-3.5 py-2.5 text-[15px] placeholder:text-ink-soft/40 focus:border-sea disabled:opacity-60"
+            className="mt-1 w-full rounded-xl border border-ink/15 bg-panel px-3.5 py-2.5 text-[15px] placeholder:text-ink-soft/80 focus:border-sea disabled:opacity-60"
           />
         </label>
         <label className="block sm:w-28">
@@ -132,7 +132,7 @@ export default function NopBai({
             maxLength={MAX_LOP}
             placeholder="12A1"
             disabled={trangThai === "danggui"}
-            className="mt-1 w-full rounded-xl border border-ink/15 bg-white px-3.5 py-2.5 text-[15px] uppercase placeholder:text-ink-soft/40 focus:border-sea disabled:opacity-60"
+            className="mt-1 w-full rounded-xl border border-ink/15 bg-panel px-3.5 py-2.5 text-[15px] uppercase placeholder:text-ink-soft/80 focus:border-sea disabled:opacity-60"
           />
         </label>
       </div>
@@ -150,7 +150,7 @@ export default function NopBai({
       </button>
 
       {!dayDu && (hoTen !== "" || lop !== "") && (
-        <p className="mt-2 text-center font-mono text-xs text-ink-soft/70">
+        <p className="mt-2 text-center font-mono text-xs text-ink-soft/90">
           Em ghi đủ họ và tên (có dấu cách) và lớp, ví dụ 12A1
         </p>
       )}

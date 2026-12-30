@@ -259,14 +259,14 @@ export default function LessonClient({
       <div className="mx-auto max-w-2xl px-5 pt-10 sm:px-8">
         <Link
           href="/"
-          className="rounded-full border border-ink/10 bg-white px-3 py-1.5 font-mono text-xs text-ink-soft transition hover:border-sea/40 hover:text-sea-deep"
+          className="rounded-full border border-ink/10 bg-panel px-3 py-1.5 font-mono text-xs text-ink-soft transition hover:border-sea/40 hover:text-sea-deep"
         >
           ← Trang chủ
         </Link>
         <h1 className="mt-5 font-display text-2xl font-bold leading-snug text-ink">
           {lessonTitle}
         </h1>
-        <p className="mt-1 font-mono text-xs text-ink-soft/60">{topicName}</p>
+        <p className="mt-1 font-mono text-xs text-ink-soft/80">{topicName}</p>
 
         <div className="mt-6 space-y-3">
           {options
@@ -275,7 +275,7 @@ export default function LessonClient({
               <button
                 key={o.key}
                 onClick={() => setMode(o.key)}
-                className="group flex w-full items-start gap-4 rounded-2xl border border-ink/5 bg-white p-5 text-left shadow-card transition hover:-translate-y-0.5 hover:border-sea/30 hover:shadow-card-hover"
+                className="group flex w-full items-start gap-4 rounded-2xl border border-ink/5 bg-panel p-5 text-left shadow-card transition hover:-translate-y-0.5 hover:border-sea/30 hover:shadow-card-hover"
               >
                 <span className="shrink-0 text-3xl leading-none">{o.emoji}</span>
                 {/* Huy hiệu nằm CÙNG HÀNG với tên phần và được phép xuống dòng,
@@ -309,14 +309,14 @@ export default function LessonClient({
                   </span>
                   <span className="mt-1 block text-sm leading-relaxed text-ink-soft">{o.desc}</span>
                 </span>
-                <span className="shrink-0 self-center text-ink-soft/40 transition group-hover:translate-x-0.5 group-hover:text-sea">
+                <span className="shrink-0 self-center text-ink-soft/80 transition group-hover:translate-x-0.5 group-hover:text-sea">
                   →
                 </span>
               </button>
             ))}
         </div>
 
-        <div className="mt-6 rounded-xl border border-ink/10 bg-white/70 px-4 py-3 text-center font-mono text-xs text-ink-soft/75">
+        <div className="mt-6 rounded-xl border border-ink/10 bg-panel/70 px-4 py-3 text-center font-mono text-xs text-ink-soft/90">
           <span>Cần đối chiếu sách giáo khoa bản gốc? </span>
           <a
             href="https://hanhtrangso.nxbgd.vn/"

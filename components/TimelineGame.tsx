@@ -114,7 +114,7 @@ export default function TimelineGameClient({
             {onBack ? (
               <button
                 onClick={onBack}
-                className="rounded-full border border-ink/10 bg-white px-3 py-1.5 font-mono text-xs text-ink-soft transition hover:border-sea/40 hover:text-sea-deep"
+                className="rounded-full border border-ink/10 bg-panel px-3 py-1.5 font-mono text-xs text-ink-soft transition hover:border-sea/40 hover:text-sea-deep"
               >
                 ← Quay lại
               </button>
@@ -131,7 +131,7 @@ export default function TimelineGameClient({
 
         {/* 5 ô theo thứ tự thời gian */}
         <div className="mt-6 space-y-2.5">
-          <div className="flex items-center justify-between font-mono text-[11px] text-ink-soft/60">
+          <div className="flex items-center justify-between font-mono text-[11px] text-ink-soft/80">
             <span>⏪ Sớm nhất</span>
             <span>Gần đây nhất ⏩</span>
           </div>
@@ -159,10 +159,10 @@ export default function TimelineGameClient({
                     : isWrong
                       ? "border-berry bg-berry/10"
                       : s
-                        ? "border-sea/40 bg-white shadow-card"
+                        ? "border-sea/40 bg-panel shadow-card"
                         : dragOverIdx === i
                           ? "border-sea bg-sea/10 border-dashed"
-                          : "border-ink/15 border-dashed bg-white/50"
+                          : "border-ink/15 border-dashed bg-panel/50"
                 }`}
               >
                 <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink/5 font-mono text-xs font-bold text-ink-soft">
@@ -177,10 +177,10 @@ export default function TimelineGameClient({
                         {s.year}
                       </span>
                     )}
-                    {!checked && <span className="shrink-0 text-ink-soft/40">✕</span>}
+                    {!checked && <span className="shrink-0 text-ink-soft/80">✕</span>}
                   </>
                 ) : (
-                  <span className="text-sm text-ink-soft/50">Chạm để đặt thẻ vào đây…</span>
+                  <span className="text-sm text-ink-soft/80">Chạm để đặt thẻ vào đây…</span>
                 )}
               </div>
             );
@@ -190,7 +190,7 @@ export default function TimelineGameClient({
         {/* Thẻ chưa xếp */}
         {!checked && (
           <div className="mt-6">
-            <p className="font-mono text-[11px] text-ink-soft/60">
+            <p className="font-mono text-[11px] text-ink-soft/80">
               {pool.length > 0 ? "Chạm chọn 1 thẻ rồi chạm (hoặc kéo) vào ô muốn đặt:" : "Đã xếp hết — kiểm tra thôi!"}
             </p>
             <div className="mt-2 flex flex-wrap gap-2.5">
@@ -200,7 +200,7 @@ export default function TimelineGameClient({
                   draggable
                   onDragStart={() => setSelectedId(item.id)}
                   onClick={() => onCardTap(item)}
-                  className={`flex cursor-grab items-center gap-2 rounded-2xl border-2 bg-white px-3.5 py-2.5 text-sm font-medium text-ink shadow-card transition active:cursor-grabbing ${
+                  className={`flex cursor-grab items-center gap-2 rounded-2xl border-2 bg-panel px-3.5 py-2.5 text-sm font-medium text-ink shadow-card transition active:cursor-grabbing ${
                     selectedId === item.id ? "border-sea bg-sea/10 scale-[1.03]" : "border-ink/10"
                   }`}
                 >
@@ -227,7 +227,7 @@ export default function TimelineGameClient({
           </button>
         ) : (
           <div className="mt-6 animate-pop-in space-y-4">
-            <div className="rounded-2xl border border-ink/5 bg-white p-5 text-center shadow-card">
+            <div className="rounded-2xl border border-ink/5 bg-panel p-5 text-center shadow-card">
               <p className="text-4xl">{scorePercent === 100 ? "🎉" : scorePercent >= 60 ? "💪" : "📖"}</p>
               <h2 className="mt-2 font-display text-xl font-bold text-ink">
                 {correctCount}/{n} đúng vị trí · {scorePercent}%
@@ -245,7 +245,7 @@ export default function TimelineGameClient({
                 {onBack && (
                   <button
                     onClick={onBack}
-                    className="rounded-full border border-ink/10 bg-white px-6 py-2.5 font-medium text-ink-soft transition hover:border-sea/40 hover:text-sea-deep"
+                    className="rounded-full border border-ink/10 bg-panel px-6 py-2.5 font-medium text-ink-soft transition hover:border-sea/40 hover:text-sea-deep"
                   >
                     ← Chọn phần khác
                   </button>
@@ -257,7 +257,7 @@ export default function TimelineGameClient({
               <h3 className="font-display text-sm font-semibold text-ink">📌 Thứ tự đúng đầy đủ</h3>
               <ul className="mt-2 space-y-2">
                 {game.items.map((it) => (
-                  <li key={it.id} className="rounded-xl border border-ink/5 bg-white p-3.5 shadow-card">
+                  <li key={it.id} className="rounded-xl border border-ink/5 bg-panel p-3.5 shadow-card">
                     <p className="text-sm font-medium text-ink">
                       {it.emoji} {it.label} <span className="font-mono text-xs text-sea-deep">· {it.year}</span>
                     </p>

@@ -79,7 +79,7 @@ function QuickCheck({
                   ? "border-leaf bg-leaf/10 text-leaf-deep"
                   : chosen
                     ? "border-berry bg-berry/10 text-berry"
-                    : "border-ink/10 bg-white text-ink hover:border-sea/40"
+                    : "border-ink/10 bg-panel text-ink hover:border-sea/40"
               } ${picked === null ? "cursor-pointer" : "cursor-default"}`}
             >
               <span className="font-mono text-xs font-bold opacity-60">
@@ -93,7 +93,7 @@ function QuickCheck({
         })}
       </div>
       {picked !== null && (
-        <div className="mt-3 animate-pop-in rounded-xl bg-white/80 p-3.5">
+        <div className="mt-3 animate-pop-in rounded-xl bg-panel/80 p-3.5">
           <p className={`font-display text-sm font-semibold ${correct ? "text-leaf-deep" : "text-coral"}`}>
             {correct ? "🎉 Chính xác!" : "💡 Chưa đúng, em xem lại nhé"}
           </p>
@@ -121,11 +121,11 @@ function CodeBlock({
     <div>
       {caption && <p className="mb-2 font-mono text-xs text-ink-soft">{caption}</p>}
       <div className={preview ? "grid gap-3 sm:grid-cols-2" : ""}>
-        <pre className="overflow-x-auto rounded-xl bg-ink/95 p-4 font-mono text-[13px] leading-relaxed text-green-300">
+        <pre className="overflow-x-auto rounded-xl border border-ink/10 bg-code p-4 font-mono text-[13px] leading-relaxed text-green-300">
           {code}
         </pre>
         {preview && (
-          <div className="overflow-hidden rounded-xl border-2 border-ink/10 bg-white">
+          <div className="overflow-hidden rounded-xl border-2 border-ink/10 bg-panel">
             <p className="border-b border-ink/10 bg-cream px-3 py-1.5 font-mono text-[11px] text-ink-soft">
               👀 Trình duyệt hiện ra
             </p>
@@ -252,7 +252,7 @@ function Block({ block }: { block: TheoryBlock }) {
 
     case "figure":
       return (
-        <figure className="rounded-2xl border border-ink/5 bg-white p-3 shadow-card sm:p-4">
+        <figure className="rounded-2xl border border-ink/5 bg-panel p-3 shadow-card sm:p-4">
           {/* Trên điện thoại, ép hình giữ bề ngang tối thiểu rồi cho vuốt ngang.
               Nếu để hình co theo màn hình 375px thì chữ trong hình chỉ còn
               khoảng 6px — không đọc nổi. */}
@@ -261,7 +261,7 @@ function Block({ block }: { block: TheoryBlock }) {
               <Diagram name={block.diagram} />
             </div>
           </div>
-          <figcaption className="mt-2 text-center font-mono text-xs text-ink-soft/70">
+          <figcaption className="mt-2 text-center font-mono text-xs text-ink-soft/90">
             {block.caption}
           </figcaption>
           {/* Dòng nhắc này trước để màu quá nhạt (ink-soft/50), trên điện thoại
@@ -303,10 +303,10 @@ function Block({ block }: { block: TheoryBlock }) {
       return (
         <div className="rounded-2xl border-2 border-dashed border-ink/25 bg-ink/[0.04] p-4 sm:p-5">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-            <span className="rounded-full bg-ink px-2.5 py-1 font-mono text-[11px] font-semibold text-white">
+            <span className="rounded-full bg-slate-600 px-2.5 py-1 font-mono text-[11px] font-semibold text-white">
               🆕 Cập nhật 2026
             </span>
-            <span className="font-mono text-[11px] text-ink-soft/70">
+            <span className="font-mono text-[11px] text-ink-soft/90">
               ngoài SGK · đề thi không hỏi phần này
             </span>
           </div>
@@ -317,7 +317,7 @@ function Block({ block }: { block: TheoryBlock }) {
           {block.items && (
             <ul className="mt-3 space-y-2.5">
               {block.items.map((it, i) => (
-                <li key={i} className="flex gap-2.5 rounded-xl bg-white/70 p-3">
+                <li key={i} className="flex gap-2.5 rounded-xl bg-panel/70 p-3">
                   <span className="shrink-0 text-xl">{it.emoji}</span>
                   <span className="min-w-0">
                     <span className="block font-display text-sm font-semibold text-ink">{it.title}</span>
@@ -398,19 +398,19 @@ export default function TheoryViewer({
           <div className="flex items-center justify-between gap-3">
             <button
               onClick={onBack}
-              className="rounded-full border border-ink/10 bg-white px-3 py-1.5 font-mono text-xs text-ink-soft transition hover:border-sea/40 hover:text-sea-deep"
+              className="rounded-full border border-ink/10 bg-panel px-3 py-1.5 font-mono text-xs text-ink-soft transition hover:border-sea/40 hover:text-sea-deep"
             >
               ← Quay lại
             </button>
             <p className="font-mono text-xs text-ink-soft">📖 Lý thuyết · ~{theory.minutes} phút đọc</p>
           </div>
           <h1 className="mt-3 font-display text-2xl font-bold leading-snug text-ink">{lessonTitle}</h1>
-          <p className="mt-1 font-mono text-xs text-ink-soft/60">{topicName}</p>
-          <p className="mt-4 rounded-2xl bg-white p-4 text-[15px] leading-[1.7] text-ink-soft shadow-card">
+          <p className="mt-1 font-mono text-xs text-ink-soft/80">{topicName}</p>
+          <p className="mt-4 rounded-2xl bg-panel p-4 text-[15px] leading-[1.7] text-ink-soft shadow-card">
             <Rich text={theory.intro} />
           </p>
           {slideUrl && (
-            <div className="mt-4 flex flex-col gap-3 rounded-2xl border-2 border-sea/25 bg-gradient-to-r from-sea/10 via-white to-coral/10 p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+            <div className="mt-4 flex flex-col gap-3 rounded-2xl border-2 border-sea/25 bg-gradient-to-r from-sea/10 via-panel to-coral/10 p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-center gap-3">
                 <span className="text-3xl">📽️</span>
                 <div>
@@ -440,7 +440,7 @@ export default function TheoryViewer({
                 className={`whitespace-nowrap rounded-full border px-3 py-1.5 font-mono text-xs transition ${
                   activeId === s.id
                     ? "border-sea bg-sea text-white"
-                    : "border-ink/10 bg-white text-ink-soft hover:border-sea/40"
+                    : "border-ink/10 bg-panel text-ink-soft hover:border-sea/40"
                 }`}
               >
                 {i + 1}. {s.heading}
@@ -466,7 +466,7 @@ export default function TheoryViewer({
         </div>
 
         {/* Chốt bài */}
-        <div className="rounded-2xl border border-ink/5 bg-white p-5 shadow-card sm:p-6">
+        <div className="rounded-2xl border border-ink/5 bg-panel p-5 shadow-card sm:p-6">
           <p className="font-display text-lg font-bold text-ink">🎒 Ghi nhớ nhanh cả bài</p>
           <ul className="mt-3 space-y-2.5">
             {theory.summary.map((s, i) => (
@@ -488,7 +488,7 @@ export default function TheoryViewer({
         </button>
         <button
           onClick={onBack}
-          className="mt-2.5 w-full rounded-full border border-ink/10 bg-white px-5 py-2.5 text-sm font-medium text-ink-soft transition hover:border-sea/40"
+          className="mt-2.5 w-full rounded-full border border-ink/10 bg-panel px-5 py-2.5 text-sm font-medium text-ink-soft transition hover:border-sea/40"
         >
           ← Về danh sách phần luyện tập
         </button>
