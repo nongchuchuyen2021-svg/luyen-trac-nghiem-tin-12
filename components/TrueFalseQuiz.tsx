@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import type { TFQuestion } from "@/lib/types";
 import { saveAttempt, getLessonProgress } from "@/lib/progress";
+import { ghiKetQua } from "@/lib/cau-sai";
+import Ma from "@/components/Ma";
 import { scrollIntoViewIfNeeded } from "@/components/QuizClient";
 import NopBai from "@/components/NopBai";
 
@@ -15,11 +17,13 @@ export default function TrueFalseQuiz({
   lessonTitle,
   questions,
   onBack,
+  onCauSai = false,
 }: {
   lessonId: string;
   lessonTitle: string;
   questions: TFQuestion[];
   onBack: () => void;
+  onCauSai?: boolean; // đang ôn lại câu sai: không tính vào kỉ lục của bài
 }) {
   const [current, setCurrent] = useState(0);
   const [answers, setAnswers] = useState<(boolean | null)[]>([null, null, null, null]);
@@ -48,6 +52,7 @@ export default function TrueFalseQuiz({
     const correct = q.statements.filter((st, i) => answers[i] === st.answer).length;
     setEarned((prev) => [...prev, POINTS[correct]]);
     setSoYDung((s) => s + correct);
+    ghiKetQua(lessonId, "tf", q.id, correct === q.statements.length);
     setSubmitted(true);
   }
 
@@ -55,7 +60,7 @@ export default function TrueFalseQuiz({
     if (current + 1 >= questions.length) {
       const total = earned.reduce((s, x) => s + x, 0);
       const percent = Math.round((total / maxScore) * 100);
-      saveAttempt(`${lessonId}:ds`, percent);
+      if (!onCauSai) saveAttempt(`${lessonId}:ds`, percent);
       setFinished(true);
     } else {
       setCurrent((c) => c + 1);
@@ -104,14 +109,14 @@ export default function TrueFalseQuiz({
           </div>
         </div>
 
-        <NopBai
+        {!onCauSai && <NopBai
           baiId={lessonId}
           tenBai={lessonTitle}
           dang="Đúng/Sai"
           diem={percent}
           soCauDung={soYDung}
           tongSoCau={questions.length * 4}
-        />
+        />}
       </div>
     );
   }
@@ -146,7 +151,7 @@ export default function TrueFalseQuiz({
       <div key={q.id} className="mt-6 animate-pop-in">
         <div className="rounded-2xl border border-ink/5 bg-panel p-5 shadow-card sm:p-6">
           <p className="whitespace-pre-wrap text-[15px] leading-relaxed text-ink">
-            {q.context}
+            <Ma text={q.context} />
           </p>
           {q.code && (
             <pre className="mt-3 overflow-x-auto rounded-lg border border-ink/10 bg-code p-3.5 font-mono text-sm leading-relaxed text-green-300">
@@ -178,7 +183,7 @@ export default function TrueFalseQuiz({
                   <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-ink/5 font-mono text-xs font-semibold text-ink-soft">
                     {LABELS[i]}
                   </span>
-                  <p className="min-w-0 flex-1 text-sm leading-relaxed text-ink">{st.text}</p>
+                  <p className="min-w-0 flex-1 text-sm leading-relaxed text-ink"><Ma text={st.text} /></p>
                 </div>
                 <div className="mt-2.5 flex items-center gap-2 pl-9">
                   <button
@@ -215,7 +220,7 @@ export default function TrueFalseQuiz({
                 </div>
                 {submitted && (
                   <p className="mt-2 pl-9 text-xs leading-relaxed text-ink-soft">
-                    {st.explain}
+                    <Ma text={st.explain} />
                   </p>
                 )}
               </div>

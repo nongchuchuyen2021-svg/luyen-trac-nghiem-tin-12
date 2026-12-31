@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { CURRICULUM } from "@/data/curriculum";
 import { getProgress } from "@/lib/progress";
+import CauSaiTrangChu from "@/components/CauSaiTrangChu";
 import type { LessonCounts, ProgressMap } from "@/lib/types";
 
 function ScoreBadge({ best }: { best: number }) {
@@ -45,6 +46,7 @@ const LOI_VAO: {
   { href: "/on-tap/bai-1-8", icon: "📚", ten: "Đề cương ôn tập — Bài 1–8", mota: "60 TNKQ · 12 đúng–sai · 8 tự luận · Lưu kết quả Google Sheets", mau: "cyan" },
   { href: "/thi-thu", icon: "🎯", ten: "Bộ 10 Đề Thi Thử Tốt Nghiệp THPT (QĐ 764)", mota: "10 đề cố định có mã đề, lưu điểm từng đề + Trộn đề ngẫu nhiên vô hạn · Bấm giờ 50 phút", mau: "tim" },
   { href: "/dau-truong", icon: "🌐", ten: "Đấu Trường Trực Tuyến Nhiều Máy Tính", nhan: "MÃ PIN PHÒNG", mota: "Giáo viên làm Host trên máy chiếu · Các máy học sinh nhập mã PIN đấu trực tiếp thời gian thực", mau: "tim" },
+  { href: "/thuc-hanh", icon: "⌨️", ten: "Phòng thực hành HTML và CSS", nhan: "MỚI", mota: "12 bài tập · Gõ mã, xem trang web hiện ra ngay và chấm từng yêu cầu", mau: "cyan" },
 ];
 
 const MAU = {
@@ -170,6 +172,8 @@ export default function HomeClient({ counts }: { counts: Record<string, LessonCo
             </div>
           </div>
         )}
+
+        <CauSaiTrangChu />
 
         <div className="glow-line mx-auto mt-10 max-w-sm" />
 

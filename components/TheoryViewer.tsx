@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { LessonTheory, TheoryBlock, Tone } from "@/lib/types";
 import { markTheoryRead } from "@/lib/progress";
+import Ma from "@/components/Ma";
 import Diagram from "@/components/theory/Diagram";
 
 // Bảng lớp CSS theo tông màu — viết đủ chuỗi để Tailwind quét được,
@@ -20,14 +21,14 @@ const TONE: Record<Tone, { box: string; title: string }> = {
 // Nghiêng dùng cho câu ví dụ đi kèm một ý, để nó nhạt hơn phần định nghĩa.
 function Rich({ text }: { text: string }) {
   // Bắt **…** trước *…* để cụm in đậm không bị cắt nhầm thành hai cụm nghiêng.
-  const parts = text.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g);
+  const parts = text.split(/(`[^`\n]+`|\*\*[^*]+\*\*|\*[^*]+\*)/g);
   return (
     <>
       {parts.map((p, i) => {
         if (p.startsWith("**") && p.endsWith("**")) {
           return (
             <strong key={i} className="font-semibold text-ink">
-              {p.slice(2, -2)}
+              <Ma text={p.slice(2, -2)} />
             </strong>
           );
         }
@@ -38,7 +39,7 @@ function Rich({ text }: { text: string }) {
             </em>
           );
         }
-        return <span key={i}>{p}</span>;
+        return <Ma key={i} text={p} />;
       })}
     </>
   );
@@ -85,7 +86,7 @@ function QuickCheck({
               <span className="font-mono text-xs font-bold opacity-60">
                 {String.fromCharCode(65 + i)}
               </span>
-              <span className="flex-1">{o}</span>
+              <span className="flex-1"><Ma text={o} /></span>
               {reveal && isRight && <span>✓</span>}
               {reveal && chosen && !isRight && <span>✕</span>}
             </button>
@@ -119,7 +120,7 @@ function CodeBlock({
 }) {
   return (
     <div>
-      {caption && <p className="mb-2 font-mono text-xs text-ink-soft">{caption}</p>}
+      {caption && <p className="mb-2 font-mono text-xs text-ink-soft"><Ma text={caption} /></p>}
       <div className={preview ? "grid gap-3 sm:grid-cols-2" : ""}>
         <pre className="overflow-x-auto rounded-xl border border-ink/10 bg-code p-4 font-mono text-[13px] leading-relaxed text-green-300">
           {code}
@@ -193,7 +194,7 @@ function Block({ block }: { block: TheoryBlock }) {
           {block.items.map((c, i) => (
             <div key={i} className={`rounded-2xl border ${tone.box} p-4`}>
               <p className="text-2xl">{c.emoji}</p>
-              <p className={`mt-1.5 font-display text-[15px] font-semibold ${tone.title}`}>{c.title}</p>
+              <p className={`mt-1.5 font-display text-[15px] font-semibold ${tone.title}`}><Ma text={c.title} /></p>
               <p className="mt-1 text-sm leading-relaxed text-ink-soft">
                 <Rich text={c.text} />
               </p>
@@ -212,7 +213,7 @@ function Block({ block }: { block: TheoryBlock }) {
           ].map(({ pane, tone }, i) => (
             <div key={i} className={`rounded-2xl border ${tone.box} p-4`}>
               <p className={`font-display text-[15px] font-semibold ${tone.title}`}>
-                {pane.emoji} {pane.title}
+                {pane.emoji} <Ma text={pane.title} />
               </p>
               <ul className="mt-2.5 space-y-1.5">
                 {pane.items.map((it, j) => (
@@ -240,7 +241,7 @@ function Block({ block }: { block: TheoryBlock }) {
                 <span className="inline-flex items-center rounded-full bg-sea/15 px-2.5 py-0.5 font-mono text-xs font-bold text-sea-deep">
                   {s.label}
                 </span>
-                <p className="font-display text-[15px] font-semibold text-ink">{s.title}</p>
+                <p className="font-display text-[15px] font-semibold text-ink"><Ma text={s.title} /></p>
               </div>
               <p className="mt-1 text-sm leading-relaxed text-ink-soft">
                 <Rich text={s.text} />
@@ -443,7 +444,7 @@ export default function TheoryViewer({
                     : "border-ink/10 bg-panel text-ink-soft hover:border-sea/40"
                 }`}
               >
-                {i + 1}. {s.heading}
+                {i + 1}. {s.heading.replace(/`/g, "")}
               </a>
             ))}
           </div>
@@ -454,7 +455,7 @@ export default function TheoryViewer({
             <section key={s.id} id={s.id} className="scroll-mt-16">
               <h2 className="flex items-center gap-2.5 font-display text-xl font-bold text-ink">
                 <span className="text-2xl">{s.emoji}</span>
-                {s.heading}
+                <Ma text={s.heading} />
               </h2>
               <div className="mt-4 space-y-4">
                 {s.blocks.map((b, i) => (

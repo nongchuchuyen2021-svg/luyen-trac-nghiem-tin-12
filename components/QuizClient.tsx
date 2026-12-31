@@ -4,6 +4,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import type { Question } from "@/lib/types";
 import { getLessonProgress, saveAttempt } from "@/lib/progress";
+import { ghiKetQua } from "@/lib/cau-sai";
+import Ma from "@/components/Ma";
 import NopBai from "@/components/NopBai";
 
 // Cuộn phần vừa hiện ra vào tầm nhìn. Trên điện thoại, ô giải thích nằm dưới
@@ -51,12 +53,14 @@ export default function QuizClient({
   topicName,
   questions,
   onBack,
+  onCauSai = false,
 }: {
   lessonId: string;
   lessonTitle: string;
   topicName: string;
   questions: Question[];
   onBack?: () => void;
+  onCauSai?: boolean; // đang ôn lại câu sai: không tính vào kỉ lục của bài
 }) {
   const [quiz, setQuiz] = useState<ShuffledQuestion[]>([]);
   const [current, setCurrent] = useState(0);
@@ -88,6 +92,7 @@ export default function QuizClient({
   function pick(index: number) {
     if (picked !== null || !q) return;
     setPicked(index);
+    ghiKetQua(lessonId, "mcq", q.id, index === q.correctIndex);
     if (index === q.correctIndex) {
       setCorrectCount((c) => c + 1);
     } else {
@@ -99,7 +104,7 @@ export default function QuizClient({
     if (current + 1 >= quiz.length) {
       const finalCorrect = correctCount;
       const percent = Math.round((finalCorrect / quiz.length) * 100);
-      saveAttempt(lessonId, percent);
+      if (!onCauSai) saveAttempt(lessonId, percent);
       setFinished(true);
     } else {
       setCurrent((c) => c + 1);
@@ -154,7 +159,7 @@ export default function QuizClient({
                 onClick={retry}
                 className="rounded-full bg-gradient-to-r from-sea to-coral px-6 py-2.5 font-medium text-white shadow-card transition hover:opacity-90"
               >
-                Làm lại (trộn đề mới)
+                {onCauSai ? "Ôn lại lượt nữa" : "Làm lại (trộn đề mới)"}
               </button>
               {onBack ? (
                 <button
@@ -174,14 +179,14 @@ export default function QuizClient({
             </div>
           </div>
 
-          <NopBai
+          {!onCauSai && <NopBai
             baiId={lessonId}
             tenBai={lessonTitle}
             dang="Trắc nghiệm"
             diem={scorePercent}
             soCauDung={correctCount}
             tongSoCau={quiz.length}
-          />
+          />}
 
           {wrongQuestions.length > 0 && (
             <section className="mt-8">
@@ -194,16 +199,16 @@ export default function QuizClient({
                     key={item.id}
                     className="rounded-xl border border-berry/20 bg-panel p-4 shadow-card"
                   >
-                    <p className="text-sm font-medium text-ink">{item.q}</p>
+                    <p className="text-sm font-medium text-ink"><Ma text={item.q} /></p>
                     {item.code && item.code !== "?" && (
                       <pre className="mt-2 overflow-x-auto rounded-lg border border-ink/10 bg-code p-3 font-mono text-xs leading-relaxed text-green-300">
                         {item.code}
                       </pre>
                     )}
                     <p className="mt-2 text-sm text-leaf-deep">
-                      ✔ Đáp án đúng: {item.options[item.answer]}
+                      ✔ Đáp án đúng: <Ma text={item.options[item.answer]} />
                     </p>
-                    <p className="mt-1 text-sm leading-relaxed text-ink-soft">{item.explain}</p>
+                    <p className="mt-1 text-sm leading-relaxed text-ink-soft"><Ma text={item.explain} /></p>
                   </li>
                 ))}
               </ul>
@@ -256,7 +261,7 @@ export default function QuizClient({
 
         <div key={q.id} className="mt-6 animate-pop-in">
           <div className="rounded-2xl border border-ink/5 bg-panel p-5 shadow-card sm:p-6">
-            <p className="text-base font-medium leading-relaxed text-ink">{q.q}</p>
+            <p className="text-base font-medium leading-relaxed text-ink"><Ma text={q.q} /></p>
             {q.code && q.code !== "?" && (
               <pre className="mt-3 overflow-x-auto rounded-lg border border-ink/10 bg-code p-3.5 font-mono text-sm leading-relaxed text-green-300">
                 {q.code}
@@ -302,7 +307,7 @@ export default function QuizClient({
                         : OPTION_LABELS[i]}
                   </span>
                   <span className="whitespace-pre-wrap font-mono text-[13px] leading-relaxed text-ink sm:text-sm">
-                    {option}
+                    <Ma text={option} />
                   </span>
                 </button>
               );
@@ -321,7 +326,7 @@ export default function QuizClient({
               >
                 {picked === q.correctIndex ? "🎯 Chính xác!" : "😅 Chưa đúng rồi"}
               </p>
-              <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{q.explain}</p>
+              <p className="mt-1.5 text-sm leading-relaxed text-ink-soft"><Ma text={q.explain} /></p>
               <button
                 onClick={next}
                 className="mt-3 w-full rounded-full bg-gradient-to-r from-sea to-coral px-5 py-2.5 font-medium text-white transition hover:opacity-90"

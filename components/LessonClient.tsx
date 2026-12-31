@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import type { EssayQuestion, LessonGame, LessonReview, LessonTheory, Question, TFQuestion } from "@/lib/types";
 import { getLessonProgress, theoryKey } from "@/lib/progress";
+import LoiVaoThem, { type OnCauSai } from "@/components/LoiVaoThem";
 import QuizClient from "@/components/QuizClient";
 import TrueFalseQuiz from "@/components/TrueFalseQuiz";
 import EssayViewer from "@/components/EssayViewer";
@@ -63,6 +64,7 @@ export default function LessonClient({
   slideUrl?: string | null;
 }) {
   const [mode, setMode] = useState<Mode>("menu");
+  const [onSai, setOnSai] = useState<OnCauSai | null>(null);
   const [bestMcq, setBestMcq] = useState<number | null>(null);
   const [bestTf, setBestTf] = useState<number | null>(null);
   const [readTheory, setReadTheory] = useState(false);
@@ -80,6 +82,33 @@ export default function LessonClient({
   function leaveTheory(next: Mode) {
     window.scrollTo({ top: 0 });
     setMode(next);
+  }
+
+  if (onSai?.loai === "mcq") {
+    return (
+      <QuizClient
+        lessonId={lessonId}
+        lessonTitle={`${lessonTitle} · Ôn câu sai`}
+        topicName={topicName}
+        questions={onSai.ds}
+        onBack={() => setOnSai(null)}
+        onCauSai
+      />
+    );
+  }
+
+  if (onSai?.loai === "tf") {
+    return (
+      <main className="playground min-h-screen pb-16">
+        <TrueFalseQuiz
+          lessonId={lessonId}
+          lessonTitle={`${lessonTitle} · Ôn câu sai`}
+          questions={onSai.ds}
+          onBack={() => setOnSai(null)}
+          onCauSai
+        />
+      </main>
+    );
   }
 
   if (mode === "slides" && slideUrl) {
@@ -315,6 +344,8 @@ export default function LessonClient({
               </button>
             ))}
         </div>
+
+        <LoiVaoThem lessonId={lessonId} mcq={mcq} tf={tf} onOn={setOnSai} />
 
         <div className="mt-6 rounded-xl border border-ink/10 bg-panel/70 px-4 py-3 text-center font-mono text-xs text-ink-soft/90">
           <span>Cần đối chiếu sách giáo khoa bản gốc? </span>

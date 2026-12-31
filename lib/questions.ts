@@ -1,3 +1,4 @@
+import { VAN_DUNG } from "@/data/questions/van-dung";
 import type { Question } from "./types";
 import bai01 from "@/data/questions/bai-01";
 import bai02 from "@/data/questions/bai-02";
@@ -65,5 +66,8 @@ export const QUESTION_BANK: Record<string, Question[]> = {
 };
 
 export function getQuestions(lessonId: string): Question[] {
-  return QUESTION_BANK[lessonId] ?? [];
+  const goc = QUESTION_BANK[lessonId] ?? [];
+  // Câu vận dụng chỉ thêm vào phần luyện theo bài, không vào QUESTION_BANK
+  // (Phòng Kiểm Tra và đề thi thử rút câu từ QUESTION_BANK).
+  return goc.length ? [...goc, ...(VAN_DUNG[lessonId] ?? [])] : goc;
 }
